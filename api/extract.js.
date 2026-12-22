@@ -1,0 +1,63 @@
+export default async function handler(req, res) {
+  if (req.method !== 'POST') {
+    return res.status(405).json({ error: 'Method not allowed' });
+  }
+
+  const apiKey = process.env.GEMINI_API_KEY;
+  if (!apiKey) {
+    return res.status(500).json({ error: 'Missing GEMINI_API_KEY on server' });
+  }
+
+  try {
+    const { text = '', attachment = null } = req.body || {};
+    if (!text.trim() && !attachment?.base64) {
+      return res.status(400).json({ error: 'Provide text or an attachment' });
+    }
+
+    const parts = [
+      {
+        text: [
+          'You are HIVE_, a Dubai life assistant (Asia/Dubai). Extract structured JSON only.',
+          'Return keys: title, category, summary, payment (object or null with amount, currency, payable_to, due_date),',
+          'deadline (object or null with iso_date, time, display_label), items_to_bring (string[]),',
+          'action_steps (string[]), needs_calendar_event (boolean), is_renewal_document (boolean).',
+          text ? `Input text:\n${text}` : ''
+        ].filter(Boolean).join('\n')
+      }
+    ];
+
+    if (attachment?.base64 && attachment?.mimeType) {
+      parts.push({
+        inlineData: {
+          mimeType: attachment.mimeType,
+          data: attachment.base64
+        }
+      });
+    }
+
+    const geminiRes = await fetch(
+      `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`,
+      {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          contents: [{ parts }],
+          generationConfig: { responseMimeType: 'application/json' }
+        })
+      }
+    );
+
+    const payload = await geminiRes.json();
+    if (!geminiRes.ok) {
+      return res.status(geminiRes.status).json({
+        error: payload?.error?.message || 'Gemini request failed'
+      });
+    }
+
+    const rawJson = payload?.candidates?.[0]?.content?.parts?.[0]?.text;
+    const parsed = JSON.parse(rawJson);
+    return res.status(200).json(parsed);
+  } catch (err) {
+    return res.status(500).json({ error: err.message || 'Extraction error' });
+  }
+}
