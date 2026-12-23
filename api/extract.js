@@ -13,6 +13,21 @@ const FILES = {
 };
 const MAX_BYTES = 3 * 1024 * 1024;
 
+const BUSY = "AI is busy right now. Try again in a minute, or enter the details yourself.";
+export const config = { maxDuration: 60 };
+
+// Keep only the fields the form expects, in the right shape
+function clean(d) {
+  const str = (v, n) => typeof v === "string" ? v.trim().slice(0, n) : "";
+  const date = str(d.expiry_date, 10), real = /^\d{4}-\d{2}-\d{2}$/.test(date) && !isNaN(Date.parse(date)) && new Date(date + "T00:00:00Z").toISOString().slice(0, 10) === date;
+  const raw = String(d.amount ?? "").replace(/aed|,|\s/gi, ""), amount = raw === "" ? NaN : Number(raw);
+  return {
+    title: str(d.title, 200), document_type: TYPES.includes(d.document_type) ? d.document_type : "other",
+    expiry_date: real ? date : "", amount: Number.isFinite(amount) && amount >= 0 ? amount : null,
+    family_member: str(d.family_member, 100), notes: str(d.notes, 500)
+  };
+}
+
 export default async function handler(req, res) {
   const fail = (code, error) => res.status(code).json({ error });
   if (req.method !== "POST") return fail(405, "Use POST.");
@@ -52,19 +67,18 @@ ${text ? "Content:\n" + text : ""}` }];
     if (fileBase64) parts.push({ inlineData: { mimeType, data: fileBase64 } });
 
     const ai = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent`, {
-      method: "POST",
+      method: "POST", signal: AbortSignal.timeout(25000),
       headers: { "Content-Type": "application/json", "x-goog-api-key": key },
       body: JSON.stringify({ contents: [{ parts }], generationConfig: { responseMimeType: "application/json" } })
     });
-    if (ai.status === 429) return fail(429, "The AI is busy. Try again in a minute.");
+    if (!ai.ok) { console.error("extract gemini status", ai.status); return fail(503, BUSY); }
     const out = await ai.json();
-    if (!ai.ok) return fail(502, out?.error?.message || "AI error.");
 
     let data = JSON.parse((out.candidates?.[0]?.content?.parts || []).map(p => p.text || "").join(""));
     if (Array.isArray(data)) data = data[0] || {};
-    if (!TYPES.includes(data.document_type)) data.document_type = "other";
-    return res.status(200).json(data);
+    return res.status(200).json(clean(data || {}));
   } catch (e) {
-    return fail(500, "Could not read that. Try again or fill it in yourself.");
+    console.error("extract failed:", e.name);
+    return fail(503, e.name === "TimeoutError" ? BUSY : "Could not read that. Try again or enter the details yourself.");
   }
 }
