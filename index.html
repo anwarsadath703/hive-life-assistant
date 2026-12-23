@@ -260,6 +260,16 @@ function drawTasks(list, items) {
         say(t.repeat ? "Open the file and add it to your calendar. Add it only once: it repeats by itself." : "Open the file and add it to your calendar.");
       };
     }
+    if (!t.done && /iPhone|iPad|iPod/.test(navigator.userAgent)) {
+      const al = el("button", "⏰", row); al.setAttribute("aria-label", "Set alarm for " + t.title);
+      al.onclick = () => {
+        if (!t.due_date || !t.due_time) { ed.click(); return say("Add a date and time, save the task, then tap the alarm."); }
+        const time = t.due_time.slice(0, 5), wait = new Date(t.due_date + "T" + time) - new Date();
+        if (wait <= 0) return say("That time has already passed. Change the date or time first.");
+        if (wait > 864e5) return say("Phone alarms have no date. Tap ⏰ within 24 hours of the task.");
+        location.href = "shortcuts://run-shortcut?name=" + encodeURIComponent("HIVE Alarm") + "&input=text&text=" + encodeURIComponent(time + "|" + t.title.replace(/\|/g, " "));
+      };
+    }
     const ed = el("button", "✎", row); ed.setAttribute("aria-label", "Edit " + t.title);
     ed.onclick = () => { editTask = t.id; $("task").value = t.title; $("tdate").value = t.due_date || ""; $("ttime").value = (t.due_time || "").slice(0, 5); $("trepeat").value = t.repeat || ""; $("taskbtn").textContent = "Save task"; $("taskcancel").hidden = false; window.scrollTo(0, 0); };
     const x = el("button", "✕", row); x.setAttribute("aria-label", "Delete " + t.title);
@@ -301,7 +311,7 @@ function download(name, type, text) {
 function remindMe(t) {
   const d = t.date.replace(/-/g, ""), title = icsText(t.title);
   const start = t.time ? "DTSTART:" + d + "T" + t.time.replace(":", "") + "00" : "DTSTART;VALUE=DATE:" + d;
-  const alarm = m => ["BEGIN:VALARM", "ACTION:DISPLAY", "DESCRIPTION:" + title, "TRIGGER:-PT" + m + "M", "END:VALARM"];
+  const alarm = m => ["BEGIN:VALARM", "ACTION:DISPLAY", "DESCRIPTION:" + title, m ? "TRIGGER:-PT" + m + "M" : "TRIGGER:PT0S", "END:VALARM"];
   download("hive-reminder.ics", "text/calendar", ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//HIVE//EN", "BEGIN:VEVENT", "UID:" + Date.now() + "@hive",
     "DTSTAMP:" + new Date().toISOString().replace(/[-:]|\.\d+/g, ""), start, "SUMMARY:" + title, ...(t.repeat ? ["RRULE:FREQ=" + t.repeat.toUpperCase()] : []),
     ...(t.time && !t.repeat ? [...alarm(60), ...alarm(0)] : alarm(0)), "END:VEVENT", "END:VCALENDAR", ""].join("\r\n"));
