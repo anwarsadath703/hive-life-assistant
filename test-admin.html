@@ -1,0 +1,25 @@
+<!doctype html>
+<html>
+<body>
+<h2>Admin Test</h2>
+<pre id="out">Loading…</pre>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const sb = supabase.createClient(
+  "https://uyfktllbknsfeseapowe.supabase.co",
+  "sb_publishable_AatDmsvJB-JnjzZotBwXRg_XmnJMc8v"
+);
+const out = document.getElementById("out");
+
+(async () => {
+  const { data: { user }, error } = await sb.auth.getUser();
+  out.textContent = "Signed in: " + (user ? user.email : "NO") + "\n\n";
+  if (!user) return;
+
+  const { data, error: e } = await sb.from("admins").select("*").eq("user_id", user.id);
+  out.textContent += "Admin row found: " + (data && data.length ? "YES" : "NO") + "\n";
+  out.textContent += "Error: " + (e ? e.message : "none");
+})();
+</script>
+</body>
+</html>
