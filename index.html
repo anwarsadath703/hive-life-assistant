@@ -7,6 +7,12 @@
 <meta name="theme-color" content="#020d24">
 <link rel="manifest" href="/manifest.json">
 <link rel="apple-touch-icon" href="/icon-192.png">
+<script>
+(function () {
+  var t; try { t = localStorage.getItem("hive-theme"); } catch (e) {}
+  document.documentElement.dataset.theme = t || (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+})();
+</script>
 <title>HIVE_ Life Assistant</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
@@ -112,8 +118,25 @@ nav{background:#061a3cf2;border-color:#146c8f}nav button{color:#9fc0ff}nav svg{w
 details{margin-top:16px;color:var(--soft);font-size:.9rem}summary{color:var(--ink);padding:10px 0;cursor:pointer}
 .danger{border-color:var(--red);color:var(--red)}
 #taskList .task{flex-wrap:wrap;justify-content:flex-end;gap:6px}#taskList .task span{flex:1 1 calc(100% - 40px);min-width:0;overflow-wrap:anywhere}#taskList .task button{min-width:44px}
+/* light theme: overrides only, dark stays as before */
+#theme{width:40px;margin:0;padding:6px;background:none;border:0;font-size:1.25rem}
+html[data-theme=light]{--bg:#F4F7F9;--card:#fff;--ink:#0F172A;--soft:#475569;--blue:#0e7490;--line:#cbd5e1;--red:#dc2626;--amber:#b45309;--green:#047857;color-scheme:light;background:#F4F7F9}
+[data-theme=light] body{background:#F4F7F9}
+[data-theme=light] #hello b,[data-theme=light] #date,[data-theme=light] #bell{color:#0e7490}
+[data-theme=light] .greet .bot img{-webkit-mask-image:none;mask-image:none;clip-path:circle(40% at 60% 48%)}
+[data-theme=light] .bot{width:190px;right:-14px;top:10px}[data-theme=light] #digits{width:60px}
+[data-theme=light] .hero,[data-theme=light] .box,[data-theme=light] .item,[data-theme=light] .stats div,[data-theme=light] .card,[data-theme=light] .premium{background:#fff;border-color:#cbd5e1;box-shadow:0 1px 4px #0f172a14}
+[data-theme=light] .hero form{background:#eef4f7;border-color:#cbd5e1}[data-theme=light] .hero input{color:#0F172A}[data-theme=light] .hero input::placeholder{color:#475569}
+[data-theme=light] .chips button{background:#ecfeff;border-color:#a5d8e2}
+[data-theme=light] .cards button{background:#e6f6f8;border-color:#a5d8e2}[data-theme=light] .cards button:nth-child(even){background:#eef0ff;border-color:#c7cbf5}[data-theme=light] .cards button:last-child{background:#f3edff;border-color:#d6c6fb}
+[data-theme=light] .cards button>svg,[data-theme=light] .cards i{color:#0e7490}[data-theme=light] .cards button:last-child>svg{color:#6d28d9}
+[data-theme=light] .box .bar button{color:#0e7490}[data-theme=light] .premium b{color:#92600a}[data-theme=light] .premium span{color:#475569}
+[data-theme=light] .remind{background:#f3edff;border-color:#c4b5fd}[data-theme=light] .remind small,[data-theme=light] .remind>svg{color:#6d28d9}[data-theme=light] .remind span{color:#475569}[data-theme=light] .remind button{background:#fff}
+[data-theme=light] .task{border-color:#0f172a14}[data-theme=light] .task input{border-color:#64748b}[data-theme=light] .task small:not(:empty){background:#eef4f7;border-color:#cbd5e1}
+[data-theme=light] .bubble{background:#e8eef4}[data-theme=light] .bubble.user{background:#cff0f6}
+[data-theme=light] nav{background:#fffffff2;border-color:#cbd5e1}[data-theme=light] nav button{color:#475569}[data-theme=light] nav button[aria-current=page]{color:#0e7490;border-bottom-color:#0e7490}
 </style></head><body><main>
-<header><div class="logo"><svg viewBox="0 0 48 52" aria-hidden="true"><path d="M24 2l21 12v24L24 50 3 38V14Z" fill="#06284a" stroke="#22e6f5" stroke-width="4"/><path d="M16 15v22M32 15v22M16 26h16" stroke="#22e6f5" stroke-width="5"/></svg><div>HIVE<i>_</i><small>Life Assistant</small></div></div><div class="right"><button id="bell" aria-label="Due soon" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 9a6 6 0 00-12 0c0 7-3 8-3 8h18s-3-1-3-8M10 21h4"/></svg><b id="due" hidden></b></button><button class="avatar" id="avatar" aria-label="Profile" hidden>A</button></div></header>
+<header><div class="logo"><svg viewBox="0 0 48 52" aria-hidden="true"><path d="M24 2l21 12v24L24 50 3 38V14Z" fill="#06284a" stroke="#22e6f5" stroke-width="4"/><path d="M16 15v22M32 15v22M16 26h16" stroke="#22e6f5" stroke-width="5"/></svg><div>HIVE<i>_</i><small>Life Assistant</small></div></div><div class="right"><button type="button" id="theme"></button><button id="bell" aria-label="Due soon" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 9a6 6 0 00-12 0c0 7-3 8-3 8h18s-3-1-3-8M10 21h4"/></svg><b id="due" hidden></b></button><button class="avatar" id="avatar" aria-label="Profile" hidden>A</button></div></header>
 
 <form id="auth" hidden>
   <h1>Never miss a renewal.</h1>
@@ -544,4 +567,22 @@ sb.auth.onAuthStateChange((event, session) => setTimeout(() => {
   notifyButtons();
   if (session && canPush && Notification.permission === "granted") savePush().catch(() => {});
 }, 0));
+// Light and dark theme: follows the phone until the user taps the button
+const lightPhone = matchMedia("(prefers-color-scheme: light)");
+function paintTheme(t) {
+  document.documentElement.dataset.theme = t;
+  $("theme").textContent = t === "light" ? "🌙" : "☀️";
+  $("theme").setAttribute("aria-label", t === "light" ? "Switch to dark mode" : "Switch to light mode");
+  document.querySelector('meta[name="theme-color"]').content = t === "light" ? "#F4F7F9" : "#0B1120";
+}
+paintTheme(document.documentElement.dataset.theme);
+$("theme").onclick = () => {
+  const t = document.documentElement.dataset.theme === "light" ? "dark" : "light";
+  try { localStorage.setItem("hive-theme", t); } catch {}
+  paintTheme(t);
+};
+lightPhone.addEventListener("change", e => {
+  let saved; try { saved = localStorage.getItem("hive-theme"); } catch {}
+  if (!saved) paintTheme(e.matches ? "light" : "dark");
+});
 </script></body></html>
