@@ -174,3 +174,67 @@ details{margin-top:16px;color:var(--soft);font-size:.9rem}summary{color:var(--in
   font-size: 1.1rem;
   line-height: 1;
 }
+
+/* ===== Fluent-inspired Light Mode ===== */
+[data-theme="light"] body {
+  background: linear-gradient(180deg, #f0f4f8 0%, #e8eef5 50%, #f5f7fa 100%) !important;
+  background-attachment: fixed !important;
+}
+
+[data-theme="light"] .item,
+[data-theme="light"] .box,
+[data-theme="light"] .card,
+[data-theme="light"] .hero,
+[data-theme="light"] .remind,
+[data-theme="light"] .premium,
+[data-theme="light"] nav,
+[data-theme="light"] .cards button,
+[data-theme="light"] .bubble {
+  background: rgba(255, 255, 255, 0.72) !important;
+  backdrop-filter: blur(12px) saturate(140%);
+  -webkit-backdrop-filter: blur(12px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.6) !important;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06), inset 0 1px 0 rgba(255,255,255,0.7) !important;
+  color: var(--ink);
+}
+
+[data-theme="light"] .bubble.user {
+  background: rgba(8, 145, 178, 0.35) !important;
+}
+
+[data-theme="light"] input,
+[data-theme="light"] textarea,
+[data-theme="light"] select {
+  background: rgba(255, 255, 255, 0.8) !important;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  border: 1px solid rgba(200, 210, 220, 0.6);
+}
+
+/* Reduced transparency fallback */
+@media (prefers-reduced-transparency: reduce) {
+  [data-theme="light"] .item,
+  [data-theme="light"] .box,
+  [data-theme="light"] .card,
+  [data-theme="light"] .hero,
+  [data-theme="light"] nav,
+  [data-theme="light"] .bubble {
+    background: #ffffff !important;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}
+
+/* Fix bot overlap */
+[data-theme="light"] .greet .bot {
+  opacity: 0.9;
+  pointer-events: none;
+}
+
+[data-theme="light"] #hello,
+[data-theme="light"] .greet .sub {
+  position: relative;
+  z-index: 3;
+}
+  text-shadow: 0 1px 2px rgba(255,255,255,0.6);
+}

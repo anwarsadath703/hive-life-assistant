@@ -8,46 +8,10 @@
 <link rel="manifest" href="/manifest.json">
 <link rel="apple-touch-icon" href="/icon-192.png">
 <title>HIVE_ Life Assistant</title>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2">
-// Theme toggle
-const themeToggle = document.getElementById("themeToggle");
-const media = window.matchMedia("(prefers-color-scheme: dark)");
-const metaTheme = document.querySelector('meta[name="theme-color"]');
-
-function updateThemeColor(theme) {
-  if (metaTheme) metaTheme.content = theme === "light" ? "#F4F7F9" : "#020d24";
-}
-
-function setTheme(theme) {
-  document.documentElement.dataset.theme = theme;
-  localStorage.setItem("hive-theme", theme);
-  if (themeToggle) themeToggle.textContent = theme === "dark" ? "🌙" : "☀️";
-  updateThemeColor(theme);
-}
-
-function applyAuto() {
-  const saved = localStorage.getItem("hive-theme");
-  setTheme(saved || (media.matches ? "dark" : "light"));
-}
-
-applyAuto();
-
-media.addEventListener("change", () => {
-  if (!localStorage.getItem("hive-theme")) {
-    setTheme(media.matches ? "dark" : "light");
-  }
-});
-
-if (themeToggle) {
-  themeToggle.onclick = () => {
-    const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
-    setTheme(next);
-  };
-}
-
-</script>
-<link rel="stylesheet" href="styles.css"></head><body><main>
-<header><div class="logo"><svg viewBox="0 0 48 52" aria-hidden="true"><path d="M24 2l21 12v24L24 50 3 38V14Z" fill="#06284a" stroke="#22e6f5" stroke-width="4"/><path d="M16 15v22M32 15v22M16 26h16" stroke="#22e6f5" stroke-width="5"/></svg><div>HIVE<i>_</i><small>Life Assistant</small></div></div><div class="right"><button id="themeToggle" aria-label="Toggle theme">🌙</button><button id="bell" aria-label="Due soon" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 9a6 6 0 00-12 0c0 7-3 8-3 8h18s-3-1-3-8M10 21h4"/></svg><b id="due" hidden></b></button><button class="avatar" id="avatar" aria-label="Profile" hidden>A</button></div></header>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<link rel="stylesheet" href="styles.css">
+</head><body><main>
+<header><div class="logo"><svg viewBox="0 0 48 52" aria-hidden="true"><path d="M24 2l21 12v24L24 50 3 38V14Z" fill="#06284a" stroke="#22e6f5" stroke-width="4"/><path d="M16 15v22M32 15v22M16 26h16" stroke="#22e6f5" stroke-width="5"/></svg><div>HIVE<i>_</i><small>Life Assistant</small></div></div><div class="right"><button id="bell" aria-label="Due soon" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 9a6 6 0 00-12 0c0 7-3 8-3 8h18s-3-1-3-8M10 21h4"/></svg><b id="due" hidden></b></button><button class="avatar" id="avatar" aria-label="Profile" hidden>A</button></div></header>
 
 <form id="auth" hidden>
   <h1>Never miss a renewal.</h1>
@@ -478,41 +442,4 @@ sb.auth.onAuthStateChange((event, session) => setTimeout(() => {
   notifyButtons();
   if (session && canPush && Notification.permission === "granted") savePush().catch(() => {});
 }, 0));
-
-// Theme toggle
-const themeToggle = document.getElementById("themeToggle");
-const media = window.matchMedia("(prefers-color-scheme: dark)");
-const metaTheme = document.querySelector('meta[name="theme-color"]');
-
-function updateThemeColor(theme) {
-  if (metaTheme) metaTheme.content = theme === "light" ? "#F4F7F9" : "#020d24";
-}
-
-function setTheme(theme) {
-  document.documentElement.dataset.theme = theme;
-  localStorage.setItem("hive-theme", theme);
-  if (themeToggle) themeToggle.textContent = theme === "dark" ? "🌙" : "☀️";
-  updateThemeColor(theme);
-}
-
-function applyAuto() {
-  const saved = localStorage.getItem("hive-theme");
-  setTheme(saved || (media.matches ? "dark" : "light"));
-}
-
-applyAuto();
-
-media.addEventListener("change", () => {
-  if (!localStorage.getItem("hive-theme")) {
-    setTheme(media.matches ? "dark" : "light");
-  }
-});
-
-if (themeToggle) {
-  themeToggle.onclick = () => {
-    const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
-    setTheme(next);
-  };
-}
-
 </script></body></html>
