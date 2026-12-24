@@ -9,9 +9,75 @@
 <link rel="apple-touch-icon" href="/icon-192.png">
 <title>HIVE_ Life Assistant</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<link rel="stylesheet" href="styles.css">
-</head><body><main>
-<header><div class="logo"><svg viewBox="0 0 48 52" aria-hidden="true"><path d="M24 2l21 12v24L24 50 3 38V14Z" fill="#06284a" stroke="#22e6f5" stroke-width="4"/><path d="M16 15v22M32 15v22M16 26h16" stroke="#22e6f5" stroke-width="5"/></svg><div>HIVE<i>_</i><small>Life Assistant</small></div></div><div class="right"><button id="themeToggle" aria-label="Toggle theme" style="background:none;border:none;font-size:1.2rem;cursor:pointer;padding:0 8px;">🌙</button><button id="bell" aria-label="Due soon" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 9a6 6 0 00-12 0c0 7-3 8-3 8h18s-3-1-3-8M10 21h4"/></svg><b id="due" hidden></b></button><button class="avatar" id="avatar" aria-label="Profile" hidden>A</button></div></header>
+<style>
+:root{--bg:#0c1522;--card:#142235;--ink:#eef3ff;--soft:#9db0c2;--blue:#43dfc4;--line:#2a3d52;--red:#ff6b6b;--amber:#ffc14d;--green:#4fd1a1;color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.45 -apple-system,system-ui,sans-serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+main{max-width:480px;margin:auto;padding:20px 16px 40px}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+.logo{font-size:1.5rem;font-weight:800}.logo i{color:var(--blue);font-style:normal}
+.logo small{display:block;font-size:.7rem;color:var(--soft);font-weight:400}
+h1{font-size:1.9rem;line-height:1.15;margin-bottom:14px}
+input,textarea,select,button{font:inherit;width:100%;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:13px;margin-top:10px}
+textarea{min-height:110px}
+button{cursor:pointer;font-weight:600}
+.main{background:var(--blue);border-color:var(--blue);color:#04101f}
+.link{width:auto;background:none;border:0;color:var(--soft);padding:6px;margin:0}
+label{display:block;color:var(--soft);font-size:.85rem;margin-top:12px}label>*{margin-top:4px}
+.item{display:flex;gap:14px;background:var(--card);border-radius:18px;padding:14px;margin-top:12px}
+.days{min-width:66px;text-align:center;font-size:1.8rem;font-weight:800;line-height:1.1}
+.days small{display:block;font-size:.7rem;font-weight:400}
+.item p{color:var(--soft);font-size:.9rem}.item button{width:auto;padding:6px 12px;margin:8px 8px 0 0;font-size:.85rem}
+#msg{min-height:1.4em;margin-top:12px;color:var(--amber)}
+.stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:8px}
+.stats div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;font-size:.75rem;color:var(--soft)}
+.stats b{display:block;font-size:1.7rem;color:var(--ink)}
+main{padding-bottom:110px}
+nav{position:fixed;left:10px;right:10px;bottom:calc(8px + env(safe-area-inset-bottom));max-width:460px;margin:auto;display:flex;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:4px}
+nav button{margin:0;border:0;background:none;color:var(--soft);font-size:.8rem;padding:10px 2px}
+nav button[aria-current=page]{color:var(--blue);background:#1b3448}
+[hidden]{display:none!important}
+.orb{width:104px;height:104px;border-radius:50%;margin:0 auto 18px;background:radial-gradient(circle at 32% 26%,#eaffff,#5fd3e0 22%,#146072 58%,#062530);box-shadow:0 0 60px #43dfc466}
+#home h1{text-align:left;font-weight:500;font-size:2rem}
+.ask{display:flex;justify-content:space-between;align-items:center;text-align:left;border-radius:30px;padding:15px 18px;color:var(--soft);font-weight:400;margin:0 0 14px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.tiles button{margin:0;text-align:left;border-radius:20px;padding:16px;background:linear-gradient(150deg,#102331,#14414a);font-size:1rem}
+.tiles span{display:block;font-size:1.6rem;margin-bottom:6px}
+.item,.stats div,nav,.ask{background:#ffffff0d;border:1px solid #ffffff1a;backdrop-filter:blur(14px)}
+nav{background:#0d1d29e6}
+.main{background:linear-gradient(90deg,#a5ecf5,#43c6c9);border:0;border-radius:30px}
+
+/* Original Dark */
+@media (prefers-color-scheme: dark) {
+  :root{--bg:#0c1522;--card:#142235;--ink:#eef3ff;--soft:#9db0c2;--blue:#22d3ee;--line:#1f4374}
+  body{background:radial-gradient(circle at 80% 0,#0b4a86 0,#08183a 38%,#050d22) fixed}
+  nav button[aria-current=page]{background:#1b3448}
+}
+html[data-theme="dark"] {
+  --bg:#0c1522;--card:#142235;--ink:#eef3ff;--soft:#9db0c2;--blue:#22d3ee;--line:#1f4374;
+}
+html[data-theme="dark"] body{background:radial-gradient(circle at 80% 0,#0b4a86 0,#08183a 38%,#050d22) fixed}
+html[data-theme="dark"] nav button[aria-current=page]{background:#1b3448}
+
+/* Charcoal Soft */
+@media (prefers-color-scheme: light) {
+  :root{--bg:#1a1d24;--card:#242830;--ink:#eef3ff;--soft:#a8b4c0;--blue:#43dfc4;--line:#353b45}
+  body{background:radial-gradient(circle at 50% -5%,#2a3038 0,#1a1d24 42%,#121418) fixed}
+  .tiles button{background:linear-gradient(150deg,#2a3038,#323840)}
+  nav button[aria-current=page]{background:#2a3240}
+  .item,.stats div,nav,.ask{background:var(--card);border:1px solid var(--line);backdrop-filter:none}
+  nav{background:#242830ee}
+}
+html[data-theme="charcoal"] {
+  --bg:#1a1d24;--card:#242830;--ink:#eef3ff;--soft:#a8b4c0;--blue:#43dfc4;--line:#353b45;
+}
+html[data-theme="charcoal"] body{background:radial-gradient(circle at 50% -5%,#2a3038 0,#1a1d24 42%,#121418) fixed}
+html[data-theme="charcoal"] .tiles button{background:linear-gradient(150deg,#2a3038,#323840)}
+html[data-theme="charcoal"] nav button[aria-current=page]{background:#2a3240}
+html[data-theme="charcoal"] .item,html[data-theme="charcoal"] .stats div,html[data-theme="charcoal"] nav,html[data-theme="charcoal"] .ask{background:var(--card);border:1px solid var(--line);backdrop-filter:none}
+html[data-theme="charcoal"] nav{background:#242830ee}
+</style>
+<header><div class="logo"><svg viewBox="0 0 48 52" aria-hidden="true"><path d="M24 2l21 12v24L24 50 3 38V14Z" fill="#06284a" stroke="#22e6f5" stroke-width="4"/><path d="M16 15v22M32 15v22M16 26h16" stroke="#22e6f5" stroke-width="5"/></svg><div>HIVE<i>_</i><small>Life Assistant</small></div></div><div class="right"><button id="themeToggle" aria-label="Toggle theme" style="background:none;border:none;font-size:1.1rem;cursor:pointer;padding:0 8px;">◐</button><button id="bell" aria-label="Due soon" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 9a6 6 0 00-12 0c0 7-3 8-3 8h18s-3-1-3-8M10 21h4"/></svg><b id="due" hidden></b></button><button class="avatar" id="avatar" aria-label="Profile" hidden>A</button></div></header>
 
 <form id="auth" hidden>
   <h1>Never miss a renewal.</h1>
@@ -83,6 +149,10 @@
     <input id="delword" aria-label="Type DELETE" autocapitalize="characters" autocomplete="off">
     <button id="delacct" class="danger">Delete my account</button>
   </details>
+
+  <div style="text-align:center;margin:28px 0 16px;opacity:0.85">
+    <img src="hive-logo-3d.png" alt="HIVE_ by ANWAR" style="width:120px;height:auto;border-radius:14px">
+  </div>
 </section>
 
 <section id="add" hidden>
@@ -443,20 +513,27 @@ sb.auth.onAuthStateChange((event, session) => setTimeout(() => {
   if (session && canPush && Notification.permission === "granted") savePush().catch(() => {});
 }, 0));
 
-// Theme toggle (Fluent light / original dark)
+// Manual override for Original Dark / Charcoal Soft
 const themeToggle = document.getElementById("themeToggle");
-function applyTheme(theme) {
-  document.documentElement.setAttribute("data-theme", theme);
-  localStorage.setItem("hive-theme", theme);
-  const meta = document.querySelector('meta[name="theme-color"]');
-  if (meta) meta.content = theme === "light" ? "#f0f4f8" : "#020d24";
-  if (themeToggle) themeToggle.textContent = theme === "light" ? "☀️" : "🌙";
+function setTheme(mode) {
+  // mode: "dark" = original, "charcoal" = soft, "auto" = system
+  document.documentElement.setAttribute("data-theme", mode);
+  localStorage.setItem("hive-theme", mode);
+  const systemDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+  const useDark = mode === "dark" || (mode === "auto" && systemDark);
+  if (themeToggle) themeToggle.textContent = useDark ? "🌙" : "◐";
 }
-const saved = localStorage.getItem("hive-theme");
-const prefersLight = window.matchMedia("(prefers-color-scheme: light)").matches;
-applyTheme(saved || (prefersLight ? "light" : "dark"));
-if (themeToggle) themeToggle.onclick = () => {
-  const current = document.documentElement.getAttribute("data-theme") || "dark";
-  applyTheme(current === "dark" ? "light" : "dark");
-};
+const saved = localStorage.getItem("hive-theme") || "auto";
+setTheme(saved);
+if (themeToggle) {
+  themeToggle.onclick = () => {
+    const current = document.documentElement.getAttribute("data-theme") || "auto";
+    const next = current === "dark" ? "charcoal" : current === "charcoal" ? "auto" : "dark";
+    setTheme(next);
+  };
+}
+// Re-apply when system changes (if in auto)
+window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => {
+  if ((localStorage.getItem("hive-theme") || "auto") === "auto") setTheme("auto");
+});
 </script></body></html>
