@@ -112,18 +112,8 @@ nav{background:#061a3cf2;border-color:#146c8f}nav button{color:#9fc0ff}nav svg{w
 details{margin-top:16px;color:var(--soft);font-size:.9rem}summary{color:var(--ink);padding:10px 0;cursor:pointer}
 .danger{border-color:var(--red);color:var(--red)}
 #taskList .task{flex-wrap:wrap;justify-content:flex-end;gap:6px}#taskList .task span{flex:1 1 calc(100% - 40px);min-width:0;overflow-wrap:anywhere}#taskList .task button{min-width:44px}
-
-/* Charcoal Soft overrides */
-@media (prefers-color-scheme: light) {
-  :root{--bg:#1a1d24;--card:#242830;--ink:#eef3ff;--soft:#a8b4c0;--blue:#43dfc4;--line:#353b45}
-  body{background:radial-gradient(circle at 50% -5%,#2a3038 0,#1a1d24 42%,#121418) fixed !important}
-}
-html[data-theme="charcoal"] {
-  --bg:#1a1d24;--card:#242830;--ink:#eef3ff;--soft:#a8b4c0;--blue:#43dfc4;--line:#353b45;
-}
-html[data-theme="charcoal"] body{background:radial-gradient(circle at 50% -5%,#2a3038 0,#1a1d24 42%,#121418) fixed !important}
 </style></head><body><main>
-<header><div class="logo"><svg viewBox="0 0 48 52" aria-hidden="true"><path d="M24 2l21 12v24L24 50 3 38V14Z" fill="#06284a" stroke="#22e6f5" stroke-width="4"/><path d="M16 15v22M32 15v22M16 26h16" stroke="#22e6f5" stroke-width="5"/></svg><div>HIVE<i>_</i><small>Life Assistant</small></div></div><div class="right"><button id="themeToggle" aria-label="Toggle theme" style="background:none;border:none;font-size:1.1rem;cursor:pointer;padding:0 8px;">◐</button><button id="bell" aria-label="Due soon" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 9a6 6 0 00-12 0c0 7-3 8-3 8h18s-3-1-3-8M10 21h4"/></svg><b id="due" hidden></b></button><button class="avatar" id="avatar" aria-label="Profile" hidden>A</button></div></header>
+<header><div class="logo"><svg viewBox="0 0 48 52" aria-hidden="true"><path d="M24 2l21 12v24L24 50 3 38V14Z" fill="#06284a" stroke="#22e6f5" stroke-width="4"/><path d="M16 15v22M32 15v22M16 26h16" stroke="#22e6f5" stroke-width="5"/></svg><div>HIVE<i>_</i><small>Life Assistant</small></div></div><div class="right"><button id="bell" aria-label="Due soon" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 9a6 6 0 00-12 0c0 7-3 8-3 8h18s-3-1-3-8M10 21h4"/></svg><b id="due" hidden></b></button><button class="avatar" id="avatar" aria-label="Profile" hidden>A</button></div></header>
 
 <form id="auth" hidden>
   <h1>Never miss a renewal.</h1>
@@ -195,10 +185,6 @@ html[data-theme="charcoal"] body{background:radial-gradient(circle at 50% -5%,#2
     <input id="delword" aria-label="Type DELETE" autocapitalize="characters" autocomplete="off">
     <button id="delacct" class="danger">Delete my account</button>
   </details>
-
-  <div style="text-align:center;margin:28px 0 16px;opacity:0.85">
-    <img src="hive-logo-3d.png" alt="HIVE_ by ANWAR" style="width:120px;height:auto;border-radius:14px">
-  </div>
 </section>
 
 <section id="add" hidden>
@@ -558,26 +544,4 @@ sb.auth.onAuthStateChange((event, session) => setTimeout(() => {
   notifyButtons();
   if (session && canPush && Notification.permission === "granted") savePush().catch(() => {});
 }, 0));
-
-// Theme: auto (system), dark (original), charcoal
-const themeToggle = document.getElementById("themeToggle");
-function setTheme(mode) {
-  document.documentElement.setAttribute("data-theme", mode);
-  localStorage.setItem("hive-theme", mode);
-  const systemDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-  const useCharcoal = mode === "charcoal" || (mode === "auto" && !systemDark);
-  if (themeToggle) themeToggle.textContent = useCharcoal ? "◐" : "🌙";
-}
-const saved = localStorage.getItem("hive-theme") || "auto";
-setTheme(saved);
-if (themeToggle) {
-  themeToggle.onclick = () => {
-    const current = document.documentElement.getAttribute("data-theme") || "auto";
-    const next = current === "dark" ? "charcoal" : current === "charcoal" ? "auto" : "dark";
-    setTheme(next);
-  };
-}
-window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => {
-  if ((localStorage.getItem("hive-theme") || "auto") === "auto") setTheme("auto");
-});
 </script></body></html>
