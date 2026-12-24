@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HIVE_ Admin</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{--bg:#020d24;--card:#0d1f45;--ink:#eef3ff;--soft:#9db0c2;--blue:#22d3ee;--line:#1f4374}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.4 system-ui,sans-serif;padding:20px}
+main{max-width:900px;margin:auto}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px}
+h1{font-size:1.6rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.card b{display:block;font-size:1.8rem;color:var(--blue)}
+.section{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:16px}
+input,button{font:inherit;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:10px}
+button{background:var(--blue);color:#04101f;font-weight:600;cursor:pointer}
+#msg{color:#ffc14d;margin:12px 0}
+#denied{text-align:center;padding:60px 20px}
+</style>
+</head>
+<body>
+<main>
+  <div id="denied" hidden>
+    <h1>Access denied</h1>
+    <p>You are not an admin.</p>
+  </div>
+
+  <div id="app" hidden>
+    <header>
+      <h1>HIVE_ Admin</h1>
+      <button id="out">Sign out</button>
+    </header>
+    <div id="msg"></div>
+
+    <div class="grid">
+      <div class="card">Total Users<b id="total">–</b></div>
+      <div class="card">Today<b id="today">–</b></div>
+      <div class="card">This Week<b id="week">–</b></div>
+      <div class="card">AI Calls (24h)<b id="ai">–</b></div>
+    </div>
+
+    <div class="section">
+      <h3>Recent AI / Extract Events</h3>
+      <div id="events">Loading…</div>
+    </div>
+
+    <div class="section">
+      <h3>User Search</h3>
+      <input id="search" placeholder="Search by email…" style="width:100%;margin-bottom:8px">
+      <div id="users"></div>
+    </div>
+  </div>
+</main>
+
+<script>
+const SUPABASE_URL = "https://uyfktllbknsfeseapowe.supabase.co";
+const SUPABASE_KEY = "sb_publishable_AatDmsvJB-JnjzZotBwXRg_XmnJMc8v";
+const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+const $ = id => document.getElementById(id);
+
+async function checkAdmin() {
+  const { data: { user } } = await sb.auth.getUser();
+  if (!user) { location.href = "/"; return; }
+
+  const { data, error } = await sb.from("admins").select("user_id").eq("user_id", user.id).maybeSingle();
+  if (error || !data) {
+    $("denied").hidden = false;
+    return;
+  }
+  $("app").hidden = false;
+  loadStats();
+}
+
+async function loadStats() {
+  // Total users (via RPC or count if you have a view; using a simple approach)
+  const { count: total } = await sb.from("admins").select("*", { count: "exact", head: true }).limit(1);
+  // Note: real total users needs a secure RPC or view. This is a starter.
+  $("total").textContent = total ?? "–";
+
+  // Recent events
+  const { data: events } = await sb.from("usage_events")
+    .select("event_type, provider, success, created_at")
+    .order("created_at", { ascending: false })
+    .limit(20);
+  $("events").innerHTML = events?.length
+    ? events.map(e => `<div>${e.created_at.slice(0,16)} · ${e.event_type} · ${e.provider||""} · ${e.success?"ok":"fail"}</div>`).join("")
+    : "No events yet.";
+
+  // Simple AI count last 24h
+  const since = new Date(Date.now() - 86400000).toISOString();
+  const { count: aiCount } = await sb.from("usage_events")
+    .select("*", { count: "exact", head: true })
+    .gte("created_at", since);
+  $("ai").textContent = aiCount ?? 0;
+}
+
+$("out").onclick = () => sb.auth.signOut().then(() => location.href = "/");
+checkAdmin();
+</script>
+</body>
+</html>
