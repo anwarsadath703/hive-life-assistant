@@ -1,0 +1,111 @@
+/* HIVE_ Light + Dark Theme
+   Drop this file next to index.html and link it.
+*/
+
+:root, [data-theme="dark"] {
+  --bg: #020d24;
+  --card: #0d1f45;
+  --ink: #eef3ff;
+  --soft: #9db0c2;
+  --blue: #22d3ee;
+  --line: #1f4374;
+  --red: #ff6b6b;
+  --amber: #ffc14d;
+  --green: #4fd1a1;
+  color-scheme: dark;
+}
+
+[data-theme="light"] {
+  --bg: #F4F7F9;
+  --card: #FFFFFF;
+  --ink: #0F172A;
+  --soft: #64748B;
+  --blue: #0891B2;
+  --line: #E2E8F0;
+  --red: #ef4444;
+  --amber: #f59e0b;
+  --green: #10b981;
+  --accent-soft: #E6F6F5;
+  color-scheme: light;
+}
+
+* { box-sizing: border-box; margin: 0; }
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font: 17px/1.45 -apple-system, system-ui, sans-serif;
+  padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom);
+  transition: background-color 0.25s, color 0.25s;
+}
+
+main { max-width: 480px; margin: auto; padding: 20px 16px 110px; }
+
+header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+.logo { font-size: 1.5rem; font-weight: 800; }
+.logo i { color: var(--blue); font-style: normal; }
+.logo small { display: block; font-size: .7rem; color: var(--soft); font-weight: 400; }
+
+h1 { font-size: 1.9rem; line-height: 1.15; margin-bottom: 14px; }
+
+input, textarea, select, button {
+  font: inherit;
+  width: 100%;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--ink);
+  padding: 13px;
+  margin-top: 10px;
+}
+textarea { min-height: 110px; }
+button { cursor: pointer; font-weight: 600; }
+.main { background: var(--blue); border-color: var(--blue); color: #04101f; }
+.link { width: auto; background: none; border: 0; color: var(--soft); padding: 6px; margin: 0; }
+
+.item, .box, .card, nav, .ask {
+  background: var(--card);
+  border: 1px solid var(--line);
+}
+
+nav {
+  position: fixed;
+  left: 10px; right: 10px;
+  bottom: calc(8px + env(safe-area-inset-bottom));
+  max-width: 460px;
+  margin: auto;
+  display: flex;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 4px;
+}
+nav button {
+  margin: 0; border: 0; background: none;
+  color: var(--soft); font-size: .8rem; padding: 10px 2px;
+}
+nav button[aria-current=page] { color: var(--blue); }
+
+/* Theme toggle button */
+#themeToggle {
+  width: auto;
+  margin: 0;
+  padding: 8px 12px;
+  background: none;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  font-size: 1.2rem;
+  line-height: 1;
+}
+
+/* Light mode polish */
+[data-theme="light"] body {
+  background: radial-gradient(ellipse at 90% 8%, #e0f2fe 0%, #F4F7F9 45%);
+}
+[data-theme="light"] .main { color: #fff; }
+[data-theme="light"] nav { background: #ffffffee; }
+[data-theme="light"] .hero,
+[data-theme="light"] .cards button,
+[data-theme="light"] .box {
+  box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+}

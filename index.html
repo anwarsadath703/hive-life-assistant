@@ -8,112 +8,46 @@
 <link rel="manifest" href="/manifest.json">
 <link rel="apple-touch-icon" href="/icon-192.png">
 <title>HIVE_ Life Assistant</title>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<style>
-:root{--bg:#0c1522;--card:#142235;--ink:#eef3ff;--soft:#9db0c2;--blue:#43dfc4;--line:#2a3d52;--red:#ff6b6b;--amber:#ffc14d;--green:#4fd1a1;color-scheme:dark}
-*{box-sizing:border-box;margin:0}
-body{background:var(--bg);color:var(--ink);font:17px/1.45 -apple-system,system-ui,sans-serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
-main{max-width:480px;margin:auto;padding:20px 16px 40px}
-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
-.logo{font-size:1.5rem;font-weight:800}.logo i{color:var(--blue);font-style:normal}
-.logo small{display:block;font-size:.7rem;color:var(--soft);font-weight:400}
-h1{font-size:1.9rem;line-height:1.15;margin-bottom:14px}
-input,textarea,select,button{font:inherit;width:100%;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:13px;margin-top:10px}
-textarea{min-height:110px}
-button{cursor:pointer;font-weight:600}
-.main{background:var(--blue);border-color:var(--blue);color:#04101f}
-.link{width:auto;background:none;border:0;color:var(--soft);padding:6px;margin:0}
-label{display:block;color:var(--soft);font-size:.85rem;margin-top:12px}label>*{margin-top:4px}
-.item{display:flex;gap:14px;background:var(--card);border-radius:18px;padding:14px;margin-top:12px}
-.days{min-width:66px;text-align:center;font-size:1.8rem;font-weight:800;line-height:1.1}
-.days small{display:block;font-size:.7rem;font-weight:400}
-.item p{color:var(--soft);font-size:.9rem}.item button{width:auto;padding:6px 12px;margin:8px 8px 0 0;font-size:.85rem}
-#msg{min-height:1.4em;margin-top:12px;color:var(--amber)}
-.stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:8px}
-.stats div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;font-size:.75rem;color:var(--soft)}
-.stats b{display:block;font-size:1.7rem;color:var(--ink)}
-main{padding-bottom:110px}
-nav{position:fixed;left:10px;right:10px;bottom:calc(8px + env(safe-area-inset-bottom));max-width:460px;margin:auto;display:flex;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:4px}
-nav button{margin:0;border:0;background:none;color:var(--soft);font-size:.8rem;padding:10px 2px}
-nav button[aria-current=page]{color:var(--blue);background:#1b3448}
-[hidden]{display:none!important}
-body{background:radial-gradient(circle at 50% -5%,#14505a 0,#08131c 42%,#060c13) fixed;color:var(--ink)}
-.orb{width:104px;height:104px;border-radius:50%;margin:0 auto 18px;background:radial-gradient(circle at 32% 26%,#eaffff,#5fd3e0 22%,#146072 58%,#062530);box-shadow:0 0 60px #43dfc466}
-#home h1{text-align:left;font-weight:500;font-size:2rem}
-.ask{display:flex;justify-content:space-between;align-items:center;text-align:left;border-radius:30px;padding:15px 18px;color:var(--soft);font-weight:400;margin:0 0 14px}
-.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
-.tiles button{margin:0;text-align:left;border-radius:20px;padding:16px;background:linear-gradient(150deg,#102331,#14414a);font-size:1rem}
-.tiles span{display:block;font-size:1.6rem;margin-bottom:6px}
-.item,.stats div,nav,.ask{background:#ffffff0d;border:1px solid #ffffff1a;backdrop-filter:blur(14px)}
-nav{background:#0d1d29e6}
-.main{background:linear-gradient(90deg,#a5ecf5,#43c6c9);border:0;border-radius:30px}
-body{background:radial-gradient(circle at 80% 0,#0b4a86 0,#08183a 38%,#050d22) fixed}
-:root{--blue:#22d3ee;--card:#0d1f45;--line:#1f4374}
-#hello{font-size:1.9rem;margin-bottom:2px}#hello b{color:var(--blue)}.sub{color:var(--soft);margin-bottom:14px}
-.hero{border:1px solid #2a6fb0;border-radius:24px;padding:16px;background:linear-gradient(135deg,#0c3f8c,#071a3d);box-shadow:0 0 30px #22d3ee26;margin-bottom:12px}
-.hero div{display:flex;gap:12px;align-items:center}.hero svg{width:92px;flex:none}.hero h2{font-size:1.6rem}.hero p{color:#cfe0ff;font-size:.9rem}
-.hero form{display:flex;gap:6px;background:#f2f8ff;border-radius:30px;padding:5px;margin-top:12px}
-.hero input{margin:0;border:0;background:none;color:#0a1b3d;padding:8px 12px;min-width:0;font-size:16px}
-.hero form button{margin:0;width:44px;flex:none;border-radius:50%;padding:8px;background:var(--blue);border:0;color:#04101f}
-h3{margin:18px 0 8px;font-size:1.1rem}
-.tiles{grid-template-columns:repeat(4,1fr);gap:8px}.tiles button{text-align:center;padding:12px 2px;font-size:.75rem}
-nav button[data-go=none]{background:var(--blue);color:#04101f;border-radius:30px;transform:translateY(-14px);box-shadow:0 0 22px #22d3ee80;font-weight:800}
-nav button[data-go=none]{background:var(--blue);color:#04101f}
-.avatar{width:44px;height:44px;border-radius:50%;margin:0;padding:0;background:#0a84ff;border:0}
-.greet{display:flex;align-items:center}.greet div{flex:1}.greet svg{width:110px;flex:none}
-.chips{display:flex;gap:6px;margin-top:10px}.chips button{margin:0;padding:8px 4px;font-size:.78rem;border-radius:30px;background:#0b2350}
-.cards{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
-.cards button{margin:0;text-align:left;border-radius:20px;padding:14px;background:linear-gradient(140deg,#0b4a63,#0b2248)}
-.cards button:nth-child(even){background:linear-gradient(140deg,#35268a,#131b52)}
-.cards b{display:block;font-size:1.5rem}.cards small{display:block;color:var(--soft);font-weight:400;font-size:.75rem}
-.box{border:1px solid var(--line);border-radius:20px;padding:4px 14px 12px;margin-top:14px;background:#0a1a3c}
-.task{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid #ffffff14}
-.task input{width:24px;height:24px;margin:0;accent-color:#22d3ee;flex:none}.task span{flex:1}.task small{color:var(--soft)}.task.done span{text-decoration:line-through;color:var(--soft)}
-.task button{width:auto;margin:0;border:0;background:none;color:var(--soft)}
-.two{display:flex;gap:8px}
-.bubble{white-space:pre-wrap;padding:11px 14px;border-radius:18px;margin-top:8px;background:#0d2552;max-width:88%}.bubble.user{margin-left:auto;background:#0b6b86}
-nav button{padding:8px 0;font-size:.72rem}nav span{display:block;font-size:1.25rem}
-/* home v2 */
-body{background:#020d24;background-image:radial-gradient(ellipse at 90% 8%,#0a3560 0,#020d24 40%)}
-header .logo{display:flex;align-items:center;gap:10px;font-size:1.75rem;line-height:1.1}.logo>svg{width:48px}.logo i{display:inline}.logo small{font-size:.8rem}
-.right{display:flex;gap:12px;align-items:center}
-#bell{position:relative;width:40px;margin:0;padding:6px;background:none;border:0;color:#cfe0ff}#bell b{position:absolute;top:0;right:0;background:#ff2d55;color:#fff;border-radius:20px;font-size:.7rem;min-width:18px;line-height:18px}
-.greet{position:relative;min-height:176px;display:block}
-.greet div{position:relative;z-index:2;max-width:70%}.greet img{position:absolute;right:-18px;top:-6px;width:210px;-webkit-mask-image:radial-gradient(ellipse 62% 66% at 55% 52%,#000 62%,transparent 100%);mask-image:radial-gradient(ellipse 62% 66% at 55% 52%,#000 62%,transparent 100%)}
-#home h1#hello{font-weight:800;font-size:2rem;padding-top:18px}#hello b{display:block;color:#eef7ff}
-.greet .sub{font-size:.95rem;max-width:190px}
-.hero{position:relative;z-index:3;margin-top:-6px;padding:12px;border:1.500px solid #22d3ee;box-shadow:0 0 22px #22d3ee66,inset 0 0 30px #22d3ee22;background:#07244acc;display:grid;grid-template-columns:72px 1fr;gap:8px 10px;align-items:center}
-.hero #mic{grid-row:span 2;width:72px;height:72px;border-radius:50%;margin:0;padding:14px;color:#5eeaff;background:#03122b;border:4px solid #0e7fa8;box-shadow:0 0 20px #22d3ee}
-.hero form{display:flex;margin:0;background:#1a3a66;border:1px solid #4a76ad}.hero input{color:#fff}.hero input::placeholder{color:#cfe0ff}
-.hero .chips{margin:0;gap:5px}.chips button{flex:1;padding:8px 2px;font-size:.68rem;white-space:nowrap;border-color:#1b7f9e;background:#06203f}
-.cards button{position:relative;display:flex;align-items:center;gap:8px;padding:16px 10px;min-height:92px;border:1px solid #1b6f94;background:linear-gradient(135deg,#07475e,#062143)}
-.cards button:nth-child(even){border-color:#3b4fb0;background:linear-gradient(135deg,#0c2c78,#0a1a4c)}
-.cards button:last-child{border-color:#6a46c9;background:linear-gradient(135deg,#3b1d8f,#171450)}
-.cards button>svg{width:38px;flex:none;color:#22e6f5}.cards button:last-child>svg{color:#b794ff}
-.cards span{flex:1;font-size:1rem;font-weight:700}.cards small{font-size:.68rem;line-height:1.3}.cards i{font-style:normal;width:26px;height:26px;border:1px solid #5b8fd8;border-radius:50%;text-align:center;line-height:23px;color:#22e6f5;flex:none}
-.box{background:#06183a;border-color:#146c8f}.box .bar{display:flex;justify-content:space-between;align-items:center}.box .bar h3{margin:10px 0}.box .bar h3::before{content:"✓";display:inline-block;width:28px;height:28px;border-radius:50%;background:#22e6f5;color:#04101f;text-align:center;line-height:28px;margin-right:10px}.box .bar button{color:#22e6f5;margin:0}
-.task input{appearance:none;-webkit-appearance:none;border:2px solid #8fb0e6;border-radius:50%;padding:0;background:none}.task input:checked{background:#22e6f5;border-color:#22e6f5}.task input:checked::after{content:"✓";display:block;text-align:center;color:#04101f;font-weight:800;line-height:20px}
-.task small:not(:empty){border:1px solid #2c4a7c;background:#0d2552;border-radius:20px;padding:2px 10px}
-#todayList .task button{display:none}#todayList .task{padding:11px 0}
-.remind{display:flex;align-items:center;gap:12px;margin-top:14px;padding:14px;border-radius:20px;border:1px solid #8b5cf6;background:linear-gradient(110deg,#34157a,#12144a)}
-.remind>svg{width:42px;flex:none;color:#c4a5ff}.remind div{flex:1;min-width:0}.remind small{display:block;color:#c4a5ff}.remind span{display:block;color:#cfe0ff;font-size:.8rem}
-.remind button{width:auto;margin:0;border-radius:30px;background:#1c1552;border-color:#8b5cf6;padding:8px 14px}
-.premium{margin-top:14px;padding:14px 16px;border-radius:20px;border:1px solid #1b9fc4;background:linear-gradient(100deg,#0a2a55,#062040)}.premium b{color:#ffd84d;display:block}.premium span{font-size:.85rem;color:#cfe0ff}
-nav{background:#061a3cf2;border-color:#146c8f}nav button{color:#9fc0ff}nav svg{width:26px;display:block;margin:0 auto 2px}nav button[aria-current=page]{background:none;color:#22e6f5;border-bottom:3px solid #22e6f5;border-radius:0}
-.hero #mic svg{width:100%;height:100%;display:block}
-.bot{position:absolute;right:-18px;top:-6px;width:220px;margin:0}.greet .bot img{position:static;display:block;width:100%}
-#digits{position:absolute;left:55.500%;top:34.500%;width:70px;height:auto;overflow:visible;transform:translate(-50%,-50%) rotate(-14deg);filter:drop-shadow(0 0 2px #22d3ee) drop-shadow(0 0 5px #22d3ee)}
-#digits path,#digits circle{fill:#3fe6fa}
-.blink{animation:blink 2s steps(1,end) infinite}@keyframes blink{50%{opacity:0}}
-@media (prefers-reduced-motion:reduce){.blink{animation:none}}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-#date{color:#5eeaff;font-weight:600;margin-bottom:2px;font-size:.85rem}
-.item button,.task button{min-height:36px}.card{margin-top:10px;padding:12px 14px;border:1px solid #22d3ee;border-radius:16px;background:#06244a}.card p{color:var(--soft);font-size:.9rem}.card button{margin-top:8px}
-details{margin-top:16px;color:var(--soft);font-size:.9rem}summary{color:var(--ink);padding:10px 0;cursor:pointer}
-.danger{border-color:var(--red);color:var(--red)}
-#taskList .task{flex-wrap:wrap;justify-content:flex-end;gap:6px}#taskList .task span{flex:1 1 calc(100% - 40px);min-width:0;overflow-wrap:anywhere}#taskList .task button{min-width:44px}
-</style></head><body><main>
-<header><div class="logo"><svg viewBox="0 0 48 52" aria-hidden="true"><path d="M24 2l21 12v24L24 50 3 38V14Z" fill="#06284a" stroke="#22e6f5" stroke-width="4"/><path d="M16 15v22M32 15v22M16 26h16" stroke="#22e6f5" stroke-width="5"/></svg><div>HIVE<i>_</i><small>Life Assistant</small></div></div><div class="right"><button id="bell" aria-label="Due soon" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 9a6 6 0 00-12 0c0 7-3 8-3 8h18s-3-1-3-8M10 21h4"/></svg><b id="due" hidden></b></button><button class="avatar" id="avatar" aria-label="Profile" hidden>A</button></div></header>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2">
+// Theme toggle
+const themeToggle = document.getElementById("themeToggle");
+const media = window.matchMedia("(prefers-color-scheme: dark)");
+const metaTheme = document.querySelector('meta[name="theme-color"]');
+
+function updateThemeColor(theme) {
+  if (metaTheme) metaTheme.content = theme === "light" ? "#F4F7F9" : "#020d24";
+}
+
+function setTheme(theme) {
+  document.documentElement.dataset.theme = theme;
+  localStorage.setItem("hive-theme", theme);
+  if (themeToggle) themeToggle.textContent = theme === "dark" ? "🌙" : "☀️";
+  updateThemeColor(theme);
+}
+
+function applyAuto() {
+  const saved = localStorage.getItem("hive-theme");
+  setTheme(saved || (media.matches ? "dark" : "light"));
+}
+
+applyAuto();
+
+media.addEventListener("change", () => {
+  if (!localStorage.getItem("hive-theme")) {
+    setTheme(media.matches ? "dark" : "light");
+  }
+});
+
+if (themeToggle) {
+  themeToggle.onclick = () => {
+    const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+    setTheme(next);
+  };
+}
+
+</script>
+<link rel="stylesheet" href="styles.css"></head><body><main>
+<header><div class="logo"><svg viewBox="0 0 48 52" aria-hidden="true"><path d="M24 2l21 12v24L24 50 3 38V14Z" fill="#06284a" stroke="#22e6f5" stroke-width="4"/><path d="M16 15v22M32 15v22M16 26h16" stroke="#22e6f5" stroke-width="5"/></svg><div>HIVE<i>_</i><small>Life Assistant</small></div></div><div class="right"><button id="themeToggle" aria-label="Toggle theme">🌙</button><button id="bell" aria-label="Due soon" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 9a6 6 0 00-12 0c0 7-3 8-3 8h18s-3-1-3-8M10 21h4"/></svg><b id="due" hidden></b></button><button class="avatar" id="avatar" aria-label="Profile" hidden>A</button></div></header>
 
 <form id="auth" hidden>
   <h1>Never miss a renewal.</h1>
@@ -544,4 +478,41 @@ sb.auth.onAuthStateChange((event, session) => setTimeout(() => {
   notifyButtons();
   if (session && canPush && Notification.permission === "granted") savePush().catch(() => {});
 }, 0));
+
+// Theme toggle
+const themeToggle = document.getElementById("themeToggle");
+const media = window.matchMedia("(prefers-color-scheme: dark)");
+const metaTheme = document.querySelector('meta[name="theme-color"]');
+
+function updateThemeColor(theme) {
+  if (metaTheme) metaTheme.content = theme === "light" ? "#F4F7F9" : "#020d24";
+}
+
+function setTheme(theme) {
+  document.documentElement.dataset.theme = theme;
+  localStorage.setItem("hive-theme", theme);
+  if (themeToggle) themeToggle.textContent = theme === "dark" ? "🌙" : "☀️";
+  updateThemeColor(theme);
+}
+
+function applyAuto() {
+  const saved = localStorage.getItem("hive-theme");
+  setTheme(saved || (media.matches ? "dark" : "light"));
+}
+
+applyAuto();
+
+media.addEventListener("change", () => {
+  if (!localStorage.getItem("hive-theme")) {
+    setTheme(media.matches ? "dark" : "light");
+  }
+});
+
+if (themeToggle) {
+  themeToggle.onclick = () => {
+    const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+    setTheme(next);
+  };
+}
+
 </script></body></html>
