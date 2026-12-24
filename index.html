@@ -11,7 +11,7 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <link rel="stylesheet" href="styles.css">
 </head><body><main>
-<header><div class="logo"><svg viewBox="0 0 48 52" aria-hidden="true"><path d="M24 2l21 12v24L24 50 3 38V14Z" fill="#06284a" stroke="#22e6f5" stroke-width="4"/><path d="M16 15v22M32 15v22M16 26h16" stroke="#22e6f5" stroke-width="5"/></svg><div>HIVE<i>_</i><small>Life Assistant</small></div></div><div class="right"><button id="bell" aria-label="Due soon" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 9a6 6 0 00-12 0c0 7-3 8-3 8h18s-3-1-3-8M10 21h4"/></svg><b id="due" hidden></b></button><button class="avatar" id="avatar" aria-label="Profile" hidden>A</button></div></header>
+<header><div class="logo"><svg viewBox="0 0 48 52" aria-hidden="true"><path d="M24 2l21 12v24L24 50 3 38V14Z" fill="#06284a" stroke="#22e6f5" stroke-width="4"/><path d="M16 15v22M32 15v22M16 26h16" stroke="#22e6f5" stroke-width="5"/></svg><div>HIVE<i>_</i><small>Life Assistant</small></div></div><div class="right"><button id="themeToggle" aria-label="Toggle theme" style="background:none;border:none;font-size:1.2rem;cursor:pointer;padding:0 8px;">🌙</button><button id="bell" aria-label="Due soon" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 9a6 6 0 00-12 0c0 7-3 8-3 8h18s-3-1-3-8M10 21h4"/></svg><b id="due" hidden></b></button><button class="avatar" id="avatar" aria-label="Profile" hidden>A</button></div></header>
 
 <form id="auth" hidden>
   <h1>Never miss a renewal.</h1>
@@ -442,4 +442,21 @@ sb.auth.onAuthStateChange((event, session) => setTimeout(() => {
   notifyButtons();
   if (session && canPush && Notification.permission === "granted") savePush().catch(() => {});
 }, 0));
+
+// Theme toggle (Fluent light / original dark)
+const themeToggle = document.getElementById("themeToggle");
+function applyTheme(theme) {
+  document.documentElement.setAttribute("data-theme", theme);
+  localStorage.setItem("hive-theme", theme);
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) meta.content = theme === "light" ? "#f0f4f8" : "#020d24";
+  if (themeToggle) themeToggle.textContent = theme === "light" ? "☀️" : "🌙";
+}
+const saved = localStorage.getItem("hive-theme");
+const prefersLight = window.matchMedia("(prefers-color-scheme: light)").matches;
+applyTheme(saved || (prefersLight ? "light" : "dark"));
+if (themeToggle) themeToggle.onclick = () => {
+  const current = document.documentElement.getAttribute("data-theme") || "dark";
+  applyTheme(current === "dark" ? "light" : "dark");
+};
 </script></body></html>
