@@ -1,0 +1,2 @@
+/* Include in index.html after main app script. Handles return from Life Dashboard. */
+(()=>{let page='';try{page=new URL(location.href).searchParams.get('page')||sessionStorage.getItem('hive-return-page')||''}catch{}if(!['vault','home'].includes(page))return;let attempts=0;const timer=setInterval(()=>{attempts++;const logged=typeof user!=='undefined'&&!!user;if(logged&&typeof show==='function'){clearInterval(timer);show(page);try{sessionStorage.removeItem('hive-return-page')}catch{}}else if(attempts>=40)clearInterval(timer);},150);})();
