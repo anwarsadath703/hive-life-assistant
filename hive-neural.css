@@ -1,0 +1,7 @@
+/* Original subtle cyan node network; content stays readable */
+#brain{position:relative;isolation:isolate}
+#brainNeuralCanvas{position:absolute;inset:0;width:100%;height:100%;z-index:0;opacity:.34;pointer-events:none}
+#brain>*:not(#brainNeuralCanvas){position:relative;z-index:1}
+#neural{position:fixed;inset:0;width:100%;height:100%;z-index:0;opacity:.42;pointer-events:none}
+[data-mode=light] #neural,[data-mode=light] #brainNeuralCanvas{opacity:.22}
+@media(prefers-reduced-motion:reduce){#neural,#brainNeuralCanvas{display:none}}

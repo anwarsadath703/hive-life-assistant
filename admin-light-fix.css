@@ -1,0 +1,10 @@
+/* Overrides the admin demo's hard-coded dark backgrounds */
+:root[data-mode=light] body{background:#f4f7fb!important;color:#0f172a!important}
+:root[data-mode=light] .card,:root[data-mode=light] #status{background:#fff!important;color:#0f172a!important;border-color:#cbd5e1!important}
+:root[data-mode=light] button,:root[data-mode=light] input,:root[data-mode=light] textarea,:root[data-mode=light] select{background:#fff;color:#0f172a;border-color:#94a3b8}
+:root[data-mode=light] nav button{background:#e8f2f8!important;color:#164e63!important;border-color:#94a3b8!important}
+:root[data-mode=light] nav button[aria-selected=true]{background:#0e7490!important;color:#fff!important;border-color:#0e7490!important}
+:root[data-mode=light] .main{background:linear-gradient(135deg,#0891b2,#0e7490)!important;color:#fff!important}
+:root[data-mode=light] #theme,:root[data-mode=light] .mode{background:#e0f2fe!important;color:#0e7490!important}
+:root[data-mode=light] .soft,:root[data-mode=light] small{color:#475569}
+:root[data-mode=light] .card::before,:root[data-mode=light] button::before{opacity:.035!important}

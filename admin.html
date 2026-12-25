@@ -52,7 +52,9 @@ svg{width:100%;height:auto;display:block}
 .badge.warn{background:#ffc14d22;color:var(--warn)}
 .badge.bad{background:#ff6b6b22;color:var(--bad)}
 .activity{font-size:.85rem}.activity .row{padding:8px 0}
-</style></head><body>
+</style><link rel="stylesheet" href="./hive-neural.css">
+<link rel="stylesheet" href="./admin-light-fix.css">
+</head><body>
 <canvas id="neural"></canvas>
 <main>
 <div id="dash">
@@ -198,4 +200,5 @@ $('yes').onclick=()=>{$('confirm').hidden=true;$('nmsg').textContent='Model only
 document.querySelectorAll('[data-done]').forEach(b=>b.onclick=()=>$('smsg').textContent=b.dataset.done);
 
 </script><script src="./hive-neural.js" defer></script>
+<script src="./admin-local-fixes.js" defer></script>
 </body></html>
