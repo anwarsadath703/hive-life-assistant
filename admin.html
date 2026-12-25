@@ -142,6 +142,7 @@
 const SUPABASE_URL = "https://uyfktllbknsfeseapowe.supabase.co";
 const SUPABASE_KEY = "sb_publishable_AatDmsvJB-JnjzZotBwXRg_XmnJMc8v";
 const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+const escapeHtml = v => String(v).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const $ = id => document.getElementById(id);
 
 async function isAdmin() {
@@ -167,7 +168,7 @@ function showApp() {
 }
 
 async function loadDashboard() {
-  const { count } = await sb.from("admins").select("*", { count: "exact", head: true });
+  const count = null; // Registered user count requires server-side Auth admin API.
   $("totalUsers").textContent = count ?? "—";
 
   const since = new Date(Date.now() - 86400000).toISOString();
@@ -175,8 +176,8 @@ async function loadDashboard() {
   $("ai24").textContent = ai ?? 0;
 
   const { data: events } = await sb.from("usage_events").select("event_type, success, created_at").order("created_at", { ascending: false }).limit(15);
-  $("eventsList").innerHTML = events?.length ? events.map(e => `<div style="padding:6px 0;border-bottom:1px solid var(--border);font-size:13px;">${e.created_at.slice(0,16)} · ${e.event_type} · ${e.success?"ok":"fail"}</div>`).join("") : "No events yet.";
-  $("errorList").innerHTML = events?.filter(e => !e.success).length ? events.filter(e => !e.success).map(e => `<div style="padding:6px 0;">${e.created_at.slice(0,16)} · ${e.event_type}</div>`).join("") : "No errors.";
+  $("eventsList").innerHTML = events?.length ? events.map(e => `<div style="padding:6px 0;border-bottom:1px solid var(--border);font-size:13px;">${escapeHtml(String(e.created_at || "").slice(0,16))} · ${escapeHtml(e.event_type || "")} · ${e.success?"ok":"fail"}</div>`).join("") : "No events yet.";
+  $("errorList").innerHTML = events?.filter(e => !e.success).length ? events.filter(e => !e.success).map(e => `<div style="padding:6px 0;">${escapeHtml(String(e.created_at || "").slice(0,16))} · ${escapeHtml(e.event_type || "")}</div>`).join("") : "No errors.";
 }
 
 document.querySelectorAll(".nav-btn").forEach(btn => {
