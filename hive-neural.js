@@ -10,7 +10,7 @@ if(!canvas){canvas=document.createElement('canvas');canvas.id='neural';canvas.se
 // The animation covers the entire app, not just the Brain tab.
 const host=admin?document.body:brain;
 if(canvas.parentElement!==host)host.prepend(canvas);
-canvas.style.cssText=(admin?'position:fixed;':'position:absolute;')+'inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:'+(admin?'.45':'.72');
+canvas.style.cssText=(admin?'position:fixed;':'position:absolute;')+'inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:'+(admin?'.45':'.7');
 if(!admin){brain.style.position='relative';brain.style.isolation='isolate';}
 const ctx=canvas.getContext('2d');if(!ctx)return;
 let w=0,h=0,particles=[],frame=0,running=false,last=0;
@@ -25,11 +25,11 @@ for(let i=0;i<particles.length;i++){
 const a=particles[i];a.x+=a.vx;a.y+=a.vy;
 if(a.x<=0||a.x>=w)a.vx*=-1;if(a.y<=0||a.y>=h)a.vy*=-1;
 a.x=Math.max(0,Math.min(w,a.x));a.y=Math.max(0,Math.min(h,a.y));
-for(let j=i+1;j<particles.length;j++){const b=particles[j];const d=Math.hypot(a.x-b.x,a.y-b.y);if(d<140){ctx.strokeStyle=`rgba(${rgb},${(1-d/140)*(admin?.33:.48)})`;ctx.lineWidth=.8;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();}}
+for(let j=i+1;j<particles.length;j++){const b=particles[j];const d=Math.hypot(a.x-b.x,a.y-b.y);const maxD=admin?140:210;if(d<maxD){ctx.strokeStyle=`rgba(${rgb},${(1-d/maxD)*(admin?.33:.42)})`;ctx.lineWidth=.7;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();}}
 ctx.fillStyle=`rgba(${rgb},.78)`;ctx.beginPath();ctx.arc(a.x,a.y,2,0,Math.PI*2);ctx.fill();
 }}
 function stop(){running=false;if(frame)cancelAnimationFrame(frame);frame=0;last=0;}
-function sync(){if(document.hidden||reduce.matches||(!admin&&(brain.hidden||getComputedStyle(brain).display==='none'))){stop();canvas.style.opacity='0';return;}canvas.style.opacity=admin?'.45':'.72';if(!running){size();running=true;frame=requestAnimationFrame(draw);}}
+function sync(){if(document.hidden||reduce.matches||(!admin&&(brain.hidden||getComputedStyle(brain).display==='none'))){stop();canvas.style.opacity='0';return;}canvas.style.opacity=admin?'.45':'.7';if(!running){size();running=true;frame=requestAnimationFrame(draw);}}
 document.addEventListener('visibilitychange',sync);window.addEventListener('pagehide',stop);window.addEventListener('pageshow',sync);window.addEventListener('resize',()=>{if(running)size();});reduce.addEventListener?.('change',sync);
 if(!admin){new MutationObserver(sync).observe(brain,{attributes:true,attributeFilter:['hidden','style','class']});document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>setTimeout(sync,0)));}
 sync();
