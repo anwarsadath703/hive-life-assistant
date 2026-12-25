@@ -1,234 +1,39 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#F4F7F9" />
-  <title>HIVE_ Admin Dashboard</title>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <style>
-    :root {
-      --bg: #F4F7F9; --surface: #FFFFFF; --surface-alt: #F8FAFC; --border: #E2E8F0;
-      --text: #0F172A; --text-muted: #64748B; --violet: #7C3AED; --violet-soft: #F3E8FF;
-      --cobalt: #2563EB; --green: #16A34A; --green-soft: #DCFCE7; --red: #DC2626;
-      --radius: 14px; --shadow: 0 1px 3px rgba(15, 23, 42, 0.05); --sidebar-w: 248px;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: -apple-system, BlinkMacSystemFont, "Inter", system-ui, sans-serif; background: var(--bg); color: var(--text); }
-    #loginScreen { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px; }
-    .login-card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 32px; width: 100%; max-width: 400px; box-shadow: var(--shadow); }
-    .login-card input, .input { width: 100%; padding: 11px 12px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface-alt); margin-top: 4px; }
-    .login-card button, .btn { width: 100%; background: var(--violet); color: #fff; border: none; padding: 12px; border-radius: 10px; font-weight: 600; cursor: pointer; margin-top: 12px; }
-    .btn-sm { width: auto; padding: 8px 14px; }
-    #loginMsg { color: var(--red); font-size: 13px; margin-top: 12px; display: none; }
-    .app-shell { display: none; min-height: 100vh; }
-    .app-shell.show { display: flex; }
-    .sidebar { width: var(--sidebar-w); background: var(--surface); border-right: 1px solid var(--border); position: fixed; top: 0; left: 0; bottom: 0; display: flex; flex-direction: column; z-index: 40; }
-    .brand { padding: 20px; border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 12px; }
-    .brand-icon { width: 36px; height: 36px; background: var(--violet); color: #fff; border-radius: 10px; display: grid; place-items: center; font-weight: 800; }
-    .nav { flex: 1; padding: 12px; }
-    .nav-btn { width: 100%; text-align: left; padding: 10px 12px; border: none; background: transparent; border-radius: 10px; cursor: pointer; color: var(--text-muted); }
-    .nav-btn.active { background: var(--violet-soft); color: var(--violet); font-weight: 600; }
-    .main { margin-left: var(--sidebar-w); flex: 1; }
-    .topbar { padding: 16px 24px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; background: var(--bg); position: sticky; top: 0; }
-    .content { padding: 24px; }
-    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-bottom: 20px; }
-    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow); }
-    .kpi-value { font-size: 28px; font-weight: 800; }
-    .kpi-label { font-size: 13px; color: var(--text-muted); }
-    .view { display: none; }
-    .view.active { display: block; }
-    .empty-state { text-align: center; padding: 40px; color: var(--text-muted); }
-    @media (max-width: 768px) { .sidebar { transform: translateX(-100%); } .sidebar.open { transform: none; } .main { margin-left: 0; } }
-  </style>
-</head>
-<body>
-
-<div id="loginScreen">
-  <div class="login-card">
-    <h2 style="margin-bottom:6px;">HIVE_ Admin</h2>
-    <p style="color:var(--text-muted);font-size:13px;margin-bottom:20px;">Sign in with your admin account</p>
-    <form id="loginForm">
-      <div><label style="font-size:12px;font-weight:600;color:var(--text-muted);">Email</label><input type="email" id="email" required /></div>
-      <div style="margin-top:12px;"><label style="font-size:12px;font-weight:600;color:var(--text-muted);">Password</label><input type="password" id="password" required /></div>
-      <button type="submit">Sign In</button>
-    </form>
-    <div id="loginMsg"></div>
-  </div>
-</div>
-
-<div class="app-shell" id="appShell">
-  <aside class="sidebar" id="sidebar">
-    <div class="brand"><div class="brand-icon">H</div><div><strong>HIVE_</strong><br><span style="font-size:11px;color:var(--text-muted);">ADMIN CONSOLE</span></div></div>
-    <nav class="nav">
-      <button class="nav-btn active" data-view="dashboard">Dashboard</button>
-      <button class="nav-btn" data-view="users">Users</button>
-      <button class="nav-btn" data-view="ai">AI Usage</button>
-      <button class="nav-btn" data-view="errors">Errors</button>
-      <button class="nav-btn" data-view="push">Push Notifications</button>
-      <button class="nav-btn" data-view="health">Health</button>
-    </nav>
-  </aside>
-
-  <div class="main">
-    <header class="topbar">
-      <div style="display:flex;align-items:center;gap:12px;">
-        <button id="menuBtn" class="btn btn-sm" style="width:auto;background:#fff;border:1px solid var(--border);padding:8px 12px;">☰</button>
-        <h1 id="pageTitle">Dashboard</h1>
-      </div>
-      <button class="btn btn-sm" id="signOutBtn" style="width:auto;background:#fff;color:var(--text);border:1px solid var(--border);">Sign out</button>
-    </header>
-    <main class="content">
-
-      <section class="view active" id="view-dashboard">
-        <div class="kpi-grid">
-          <div class="card"><div class="kpi-label">Total Users</div><div class="kpi-value" id="totalUsers">—</div></div>
-          <div class="card"><div class="kpi-label">AI Calls (24h)</div><div class="kpi-value" id="ai24">—</div></div>
-          <div class="card"><div class="kpi-label">New Today</div><div class="kpi-value" id="newToday">—</div></div>
-        </div>
-        <div class="card">
-          <div style="font-weight:600;margin-bottom:10px;">Recent Events</div>
-          <div id="eventsList" class="empty-state">No events yet.</div>
-        </div>
-      </section>
-
-      <section class="view" id="view-users">
-        <div class="card">
-          <div style="font-weight:600;margin-bottom:10px;">Search Users</div>
-          <input class="input" id="userSearch" placeholder="Search by email..." />
-          <div id="userResults" style="margin-top:16px;" class="empty-state">Enter an email to search.</div>
-        </div>
-      </section>
-
-      <section class="view" id="view-ai">
-        <div class="card"><div class="empty-state">AI usage logs will appear here once logging is enabled in chat.js / extract.js.</div></div>
-      </section>
-
-      <section class="view" id="view-errors">
-        <div class="card"><div id="errorList" class="empty-state">No errors.</div></div>
-      </section>
-
-      <section class="view" id="view-push">
-        <div class="card">
-          <div style="font-weight:600;margin-bottom:12px;">Send Push Notification</div>
-          <input class="input" id="pushTitle" placeholder="Title" />
-          <textarea class="input" id="pushBody" placeholder="Message" rows="3" style="margin-top:8px;"></textarea>
-          <button class="btn" id="sendPushBtn">Send Notification</button>
-          <div id="pushStatus" style="margin-top:10px;font-size:13px;"></div>
-        </div>
-      </section>
-
-      <section class="view" id="view-health">
-        <div class="card">
-          <div style="font-weight:600;margin-bottom:10px;">System Health</div>
-          <div id="healthStatus" class="empty-state">—</div>
-          <button class="btn btn-sm" id="pingBtn" style="margin-top:12px;">Ping Supabase</button>
-        </div>
-
-        <div class="card" style="margin-top:20px;">
-          <div style="font-weight:600;margin-bottom:12px;">Change Password</div>
-          <input class="input" id="newPass" type="password" placeholder="New password" />
-          <input class="input" id="confirmPass" type="password" placeholder="Confirm new password" style="margin-top:8px;" />
-          <button class="btn" id="changePassBtn">Update Password</button>
-          <div id="passMsg" style="margin-top:10px;font-size:13px;"></div>
-        </div>
-      </section>
-
-    </main>
-  </div>
-</div>
-
+<html lang="en"><head><meta name="MSRAI_Label_c3feb43e-95d4-42a1-ae97-85d136991a95_AI_Disclosure" content="Made with AI"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f8fafc"><title>HIVE_ Admin Dashboard</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#14213c;background:#f7f9fc;font-synthesis:none}*{box-sizing:border-box}body{margin:0}button,input,textarea{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible{outline:3px solid #a78bfa;outline-offset:2px}.hidden{display:none!important}.login{min-height:100vh;display:grid;place-items:center;padding:20px}.login-card{width:min(420px,100%);padding:30px;background:white;border:1px solid #e1e7ee;border-radius:20px;box-shadow:0 15px 55px #14213c12}.login-card h1{margin:0 0 8px}.muted{color:#667184}.field{display:block;margin:15px 0 6px;font-size:13px;font-weight:650}.input{width:100%;padding:13px;border:1px solid #cbd5e1;border-radius:11px;background:white;color:#14213c}.primary{background:#6435d7;color:white;border:0;border-radius:11px;padding:12px 20px;font-weight:700}.outline{border:1px solid #b7c0d0;background:white;color:#14213c;border-radius:11px;padding:10px 16px}.login-card .primary{width:100%;margin-top:20px}.error{color:#c32e40}.shell{display:flex;min-height:100vh}.side{width:245px;background:#fff;border-right:1px solid #e6eaf0;padding:26px 12px;position:sticky;top:0;height:100vh;flex-shrink:0;display:flex;flex-direction:column}.brand{font-size:26px;font-weight:850;color:#25134f;padding:0 12px 28px}.brand span{color:#6e39db}.nav{display:grid;gap:6px}.nav button{border:0;background:transparent;text-align:left;border-radius:12px;padding:14px 16px;color:#25314a;font-weight:550}.nav button.active{background:#f0eafd;color:#5b2cc6;font-weight:750}.status{margin-top:auto;border:1px solid #e2e8f0;border-radius:14px;padding:14px;font-size:13px}.main{min-width:0;flex:1;padding:26px clamp(16px,2.4vw,38px) 48px}.top{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:25px}.top h1{font-size:clamp(25px,3vw,34px);margin:0}.top p{margin:7px 0 0}.top-actions{display:flex;align-items:center;gap:14px}.menu{display:none}.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px}.card{background:#fff;border:1px solid #e1e6ed;border-radius:16px;padding:22px;box-shadow:0 2px 8px #172b4d06;min-width:0}.metric{display:flex;align-items:center;gap:20px}.icon{height:68px;width:68px;border-radius:50%;background:#f0eafd;color:#6735d3;display:grid;place-items:center;font-size:30px;flex-shrink:0}.icon.teal{background:#e3f7f3;color:#119c8c}.metric-label{font-size:15px}.metric strong{display:block;font-size:35px;margin:3px 0}.metric small{color:#667184}.card h2{font-size:19px;margin:0 0 7px}.card p{margin:0 0 18px}.donuts{display:flex;align-items:center;justify-content:space-around;gap:18px;flex-wrap:wrap;padding:12px 0}.donut{--pct:0;--col:#6f43d9;position:relative;width:155px;aspect-ratio:1;border-radius:50%;background:conic-gradient(var(--col) calc(var(--pct)*1%),#e9ebf0 0);display:grid;place-items:center}.donut:before{content:"";position:absolute;inset:17px;background:white;border-radius:50%}.donut .center{position:relative;text-align:center}.center strong{font-size:29px;display:block}.center small{color:#64748b}.legend{text-align:center;margin-top:12px}.legend b{font-size:22px}.list{display:grid;gap:10px}.row{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid #edf0f4;padding:12px 0;font-size:14px}.row:last-child{border-bottom:0}.badge{border-radius:9px;padding:5px 10px;background:#e4f8f3;color:#008b7d;font-weight:650;white-space:nowrap}.badge.warn{background:#fff0d7;color:#a45b00}.badge.bad{background:#fde7e9;color:#b42337}.view{display:none}.view.active{display:block}.table-wrap{overflow:auto}table{border-collapse:collapse;width:100%;font-size:14px}td,th{padding:12px;text-align:left;border-bottom:1px solid #e8ecf1}th{color:#64748b;font-weight:600}.search{margin-top:12px}.hint{font-size:13px;color:#64748b;margin-top:12px}.button-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:15px}.pill{font-size:12px;color:#7045d4;background:#f2edff;border-radius:12px;padding:5px 10px}.empty{padding:18px 0;color:#64748b}.toast{margin:12px 0;color:#256d64}@media(max-width:1050px){.grid3{grid-template-columns:1fr}.grid2{grid-template-columns:1fr}}@media(max-width:750px){.side{position:fixed;z-index:5;transform:translateX(-105%);transition:transform .2s;box-shadow:8px 0 30px #1118271a}.side.open{transform:none}.menu{display:inline-block}.main{padding:18px 14px 40px}.top{padding:4px 0}.top h1{font-size:25px}.top p,.date{display:none}.grid3{gap:12px}.grid2{gap:12px;margin-top:12px}.card{padding:18px}.metric strong{font-size:30px}.icon{width:58px;height:58px}.donut{width:125px}.donut:before{inset:14px}}
+</style></head><body>
+<section id="login" class="login"><div class="login-card"><h1>⬡ HIVE_ Admin</h1><p class="muted">Sign in with your authorized administrator account.</p><form id="loginForm"><label class="field" for="email">Email</label><input class="input" id="email" type="email" autocomplete="username" required><label class="field" for="password">Password</label><input class="input" id="password" type="password" autocomplete="current-password" required><button class="primary" type="submit">Sign in</button></form><p id="loginMsg" class="error" role="alert"></p></div></section>
+<div id="shell" class="shell hidden"><aside id="sidebar" class="side"><div class="brand">⬡ HIVE<span>_</span></div><nav class="nav" aria-label="Admin navigation"><button class="active" data-view="dashboard">⌂ &nbsp; Dashboard</button><button data-view="users">♙ &nbsp; Users</button><button data-view="ai">✧ &nbsp; AI Usage</button><button data-view="documents">▤ &nbsp; Documents</button><button data-view="errors">◷ &nbsp; Errors</button><button data-view="analytics">▥ &nbsp; Analytics</button><button data-view="push">♧ &nbsp; Push Notifications</button><button data-view="settings">⚙ &nbsp; Settings</button><button data-view="audit">♧ &nbsp; Audit Logs</button></nav><div class="status">✧ System status<br><span id="systemStatus" class="muted">Checking data access…</span></div></aside>
+<main class="main"><header class="top"><div style="display:flex;align-items:center;gap:12px"><button class="outline menu" id="menuBtn" type="button" aria-label="Open menu">☰</button><div><h1 id="pageTitle">⬡ Admin Dashboard</h1><p class="muted">Overview and key metrics for HIVE Life Assistant</p></div></div><div class="top-actions"><span class="muted date" id="dateLabel"></span><button id="signOut" class="outline" type="button">Sign out</button></div></header>
+<section id="dashboard" class="view active"><div class="grid3"><div class="card metric"><div class="icon">♙</div><div><div class="metric-label">Total Users</div><strong id="totalUsers">—</strong><small>Registered accounts</small></div></div><div class="card metric"><div class="icon teal">⌁</div><div><div class="metric-label">Active Users</div><strong id="activeUsers">—</strong><small>DAU / MAU, tracking needed</small></div></div><div class="card metric"><div class="icon">♙+</div><div><div class="metric-label">New Registrations today</div><strong id="newUsers">—</strong><small>Today</small></div></div></div>
+<div class="grid2"><div class="card"><h2>✧ AI Usage (Today)</h2><p class="muted">Provider request counts, if logged</p><div class="donuts"><div><div id="geminiRing" class="donut" style="--col:#6e43d9"><div class="center"><strong id="geminiCount">—</strong><small>Gemini</small></div></div><div class="legend" id="geminiPct">—</div></div><div><div id="groqRing" class="donut" style="--col:#20a99b"><div class="center"><strong id="groqCount">—</strong><small>Groq</small></div></div><div class="legend" id="groqPct">—</div></div></div></div><div class="card"><h2>▤ Document Extractions (Today)</h2><p class="muted">Success, partial and failed</p><div class="list" id="extractSummary"><div class="empty">Extraction outcome tracking not connected.</div></div></div></div>
+<div class="grid2"><div class="card"><h2>⚠ Recent Errors</h2><p class="muted">Latest recorded failure events</p><div id="recentErrors" class="list"><div class="empty">Loading…</div></div><button class="outline" data-jump="errors" type="button">View all errors →</button></div><div class="card"><h2>⌕ User Search</h2><p class="muted">Search by email or user ID</p><input id="quickSearch" class="input" placeholder="Search users…" aria-label="Search users"><div class="hint" id="quickSearchHint">Requires a secure admin users API. No user data exposed in the browser.</div></div></div></section>
+<section id="users" class="view"><div class="card"><h2>User Management</h2><p class="muted">Search accounts and send password reset links once the admin backend is connected.</p><input id="userSearch" class="input" placeholder="Email or user ID" aria-label="User search"><div id="userResults" class="empty">User directory endpoint not configured.</div></div></section>
+<section id="ai" class="view"><div class="card"><h2>AI Usage</h2><p class="muted">Today’s recorded usage events</p><div id="aiDetails" class="empty">Loading…</div></div></section>
+<section id="documents" class="view"><div class="card"><h2>Document Extractions</h2><div id="documentDetails" class="empty">Outcome tracking not connected.</div></div></section>
+<section id="errors" class="view"><div class="card"><h2>Recent Errors</h2><div id="allErrors" class="list">Loading…</div></div></section>
+<section id="analytics" class="view"><div class="card"><h2>Analytics</h2><p class="muted">Registration and activity trends will appear when server-side analytics is configured.</p><div class="empty">No verified analytics source connected.</div></div></section>
+<section id="push" class="view"><div class="card"><h2>Push Notifications</h2><p class="muted">Scheduled reminder delivery is separate from sending an administrator announcement.</p><label class="field" for="pushTitle">Notification title</label><input class="input" id="pushTitle" maxlength="100" placeholder="HIVE_ update"><label class="field" for="pushBody">Message</label><textarea class="input" id="pushBody" maxlength="500" rows="4" placeholder="Write a message"></textarea><div class="button-row"><button id="sendPush" class="primary" type="button">Send notification</button></div><div id="pushStatus" class="hint" role="status">Admin broadcast API is not connected. This button will not send messages.</div></div></section>
+<section id="settings" class="view"><div class="card"><h2>Account Settings</h2><p class="muted">Change your own admin account password.</p><label class="field" for="newPass">New password</label><input id="newPass" class="input" type="password" autocomplete="new-password"><label class="field" for="confirmPass">Confirm password</label><input id="confirmPass" class="input" type="password" autocomplete="new-password"><div class="button-row"><button id="changePass" class="primary" type="button">Update password</button></div><div id="passMsg" class="hint" role="status"></div></div></section>
+<section id="audit" class="view"><div class="card"><h2>Audit Logs</h2><p class="muted">Admin actions must be recorded by a secure backend before audit history can be displayed.</p><div class="empty">Not connected.</div></div></section>
+</main></div>
 <script>
-const SUPABASE_URL = "https://uyfktllbknsfeseapowe.supabase.co";
-const SUPABASE_KEY = "sb_publishable_AatDmsvJB-JnjzZotBwXRg_XmnJMc8v";
-const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-const escapeHtml = v => String(v).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const $ = id => document.getElementById(id);
-
-async function isAdmin() {
-  const { data: { user } } = await sb.auth.getUser();
-  if (!user) return false;
-  const { data } = await sb.from("admins").select("user_id").eq("user_id", user.id).maybeSingle();
-  return !!data;
-}
-
-$("loginForm").onsubmit = async e => {
-  e.preventDefault();
-  $("loginMsg").style.display = "none";
-  const { error } = await sb.auth.signInWithPassword({ email: $("email").value.trim(), password: $("password").value });
-  if (error) { $("loginMsg").textContent = error.message; $("loginMsg").style.display = "block"; return; }
-  if (await isAdmin()) showApp();
-  else { $("loginMsg").textContent = "Access denied. Not an admin."; $("loginMsg").style.display = "block"; await sb.auth.signOut(); }
-};
-
-function showApp() {
-  $("loginScreen").style.display = "none";
-  $("appShell").classList.add("show");
-  loadDashboard();
-}
-
-async function loadDashboard() {
-  const count = null; // Registered user count requires server-side Auth admin API.
-  $("totalUsers").textContent = count ?? "—";
-
-  const since = new Date(Date.now() - 86400000).toISOString();
-  const { count: ai } = await sb.from("usage_events").select("*", { count: "exact", head: true }).gte("created_at", since);
-  $("ai24").textContent = ai ?? 0;
-
-  const { data: events } = await sb.from("usage_events").select("event_type, success, created_at").order("created_at", { ascending: false }).limit(15);
-  $("eventsList").innerHTML = events?.length ? events.map(e => `<div style="padding:6px 0;border-bottom:1px solid var(--border);font-size:13px;">${escapeHtml(String(e.created_at || "").slice(0,16))} · ${escapeHtml(e.event_type || "")} · ${e.success?"ok":"fail"}</div>`).join("") : "No events yet.";
-  $("errorList").innerHTML = events?.filter(e => !e.success).length ? events.filter(e => !e.success).map(e => `<div style="padding:6px 0;">${escapeHtml(String(e.created_at || "").slice(0,16))} · ${escapeHtml(e.event_type || "")}</div>`).join("") : "No errors.";
-}
-
-document.querySelectorAll(".nav-btn").forEach(btn => {
-  btn.onclick = () => {
-    document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
-    btn.classList.add("active");
-    document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
-    $("view-" + btn.dataset.view).classList.add("active");
-    $("pageTitle").textContent = btn.textContent;
-    $("sidebar").classList.remove("open");
-  };
-});
-
-$("menuBtn").onclick = () => {
-  $("sidebar").classList.toggle("open");
-};
-
-$("signOutBtn").onclick = async () => { await sb.auth.signOut(); location.reload(); };
-
-$("pingBtn").onclick = async () => {
-  const t = Date.now();
-  const { error } = await sb.from("admins").select("user_id").limit(1);
-  $("healthStatus").textContent = error ? "Error" : `Connected (${Date.now()-t} ms)`;
-};
-
-$("sendPushBtn").onclick = () => {
-  $("pushStatus").textContent = "Push sending requires a backend endpoint (coming in next update).";
-};
-
-$("userSearch").oninput = async e => {
-  const q = e.target.value.trim();
-  if (q.length < 3) { $("userResults").textContent = "Type at least 3 characters."; return; }
-  $("userResults").textContent = "Searching... (full user search needs backend)";
-};
-
-$("changePassBtn").onclick = async () => {
-  const p1 = $("newPass").value;
-  const p2 = $("confirmPass").value;
-  $("passMsg").textContent = "";
-  if (p1.length < 6) { $("passMsg").textContent = "Password must be at least 6 characters."; return; }
-  if (p1 !== p2) { $("passMsg").textContent = "Passwords do not match."; return; }
-  const { error } = await sb.auth.updateUser({ password: p1 });
-  if (error) $("passMsg").textContent = "Error: " + error.message;
-  else {
-    $("passMsg").textContent = "Password updated successfully.";
-    $("newPass").value = "";
-    $("confirmPass").value = "";
-  }
-};
-
-(async () => { if (await isAdmin()) showApp(); })();
-</script>
-</body>
-</html>
+(()=>{'use strict';
+const SUPABASE_URL='https://uyfktllbknsfeseapowe.supabase.co',SUPABASE_KEY='sb_publishable_AatDmsvJB-JnjzZotBwXRg_XmnJMc8v';
+const $=id=>document.getElementById(id);const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+let events=[];let authorized=false;
+function show(view){document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id===view));document.querySelectorAll('[data-view]').forEach(x=>x.classList.toggle('active',x.dataset.view===view));$('pageTitle').textContent=view==='dashboard'?'⬡ Admin Dashboard':view[0].toUpperCase()+view.slice(1).replace(/([A-Z])/g,' $1');$('sidebar').classList.remove('open')}
+function message(parent,text,kind=''){const d=document.createElement('div');d.className='row';const a=document.createElement('span');a.textContent=text;d.append(a);if(kind){const b=document.createElement('span');b.className='badge '+(kind==='Failed'?'bad':kind==='Warning'?'warn':'');b.textContent=kind;d.append(b)}parent.append(d)}
+async function isAdmin(){const {data:{user},error}=await sb.auth.getUser();if(error||!user)return false;const r=await sb.from('admins').select('user_id').eq('user_id',user.id).maybeSingle();return !r.error&&!!r.data}
+async function init(){authorized=await isAdmin();if(!authorized){$('shell').classList.add('hidden');$('login').classList.remove('hidden');return}$('login').classList.add('hidden');$('shell').classList.remove('hidden');await refresh()}
+function sinceToday(){const d=new Date();d.setHours(0,0,0,0);return d.toISOString()}
+async function refresh(){if(!authorized)return;$('dateLabel').textContent=new Date().toLocaleString();$('totalUsers').textContent='—';$('activeUsers').textContent='—';$('newUsers').textContent='—';const r=await sb.from('usage_events').select('event_type,success,created_at').order('created_at',{ascending:false}).limit(100);events=r.error?[]:r.data||[];$('systemStatus').textContent=r.error?'Event data unavailable':'Event data connected';const today=events.filter(e=>e.created_at>=sinceToday());const failures=events.filter(e=>e.success===false);for(const id of ['recentErrors','allErrors']){const p=$(id);p.replaceChildren();if(r.error)message(p,'Unable to read events: '+r.error.message);else if(!failures.length)message(p,'No recorded failures in the retrieved events.');else failures.slice(0,id==='recentErrors'?5:30).forEach(e=>message(p,`${String(e.created_at||'').slice(0,16)} · ${e.event_type||'Unknown event'}`,'Failed'))}const ai=$('aiDetails');ai.replaceChildren();message(ai,`${today.length} usage events in the latest 100 records (not necessarily all AI calls).`);for(const id of ['geminiCount','groqCount','geminiPct','groqPct'])$(id).textContent='—';$('geminiRing').style.setProperty('--pct',0);$('groqRing').style.setProperty('--pct',0);$('extractSummary').replaceChildren();message($('extractSummary'),'Extraction result categories are not available from the current event query.');$('documentDetails').textContent='No verified extraction outcome breakdown connected.'}
+$('loginForm').addEventListener('submit',async e=>{e.preventDefault();$('loginMsg').textContent='Signing in…';const {error}=await sb.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});if(error){$('loginMsg').textContent=error.message;return}if(!await isAdmin()){$('loginMsg').textContent='Access denied. Not an administrator.';await sb.auth.signOut();return}$('loginMsg').textContent='';await init()});
+document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.view)));document.querySelectorAll('[data-jump]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.jump)));$('menuBtn').addEventListener('click',()=>$('sidebar').classList.toggle('open'));$('signOut').addEventListener('click',async()=>{await sb.auth.signOut();authorized=false;events=[];show('dashboard');await init()});
+for(const id of ['quickSearch','userSearch'])$(id).addEventListener('input',()=>{const v=$(id).value.trim();const target=id==='quickSearch'?'quickSearchHint':'userResults';$(target).textContent=v?'User search requires a server-side admin API.':'User directory endpoint not configured.'});
+$('sendPush').addEventListener('click',()=>$('pushStatus').textContent='Not sent: a secure admin broadcast endpoint must be implemented first.');$('changePass').addEventListener('click',async()=>{const p=$('newPass').value;if(p.length<12){$('passMsg').textContent='Use at least 12 characters.';return}if(p!==$('confirmPass').value){$('passMsg').textContent='Passwords do not match.';return}const {error}=await sb.auth.updateUser({password:p});$('passMsg').textContent=error?'Unable to update password: '+error.message:'Password updated.';if(!error){$('newPass').value='';$('confirmPass').value=''}});
+init().catch(()=>{$('loginMsg').textContent='Could not verify admin access.'});
+})();
+</script></body></html>
