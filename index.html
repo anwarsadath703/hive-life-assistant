@@ -252,6 +252,7 @@ header .hive-header-brand{display:flex;align-items:center;gap:9px;font-size:1.6r
   <button class="main" id="saveName">Save name</button>
   <p class="sub" style="margin-top:14px">Brain sends your messages and task and renewal titles and dates to Google Gemini, or to Groq when Gemini is unavailable.</p>
   <button class="notify">🔔 Turn on notifications</button>
+  <button id="refreshApp" type="button">🔄 Refresh HIVE_</button><p class="sub" style="font-size:.78rem;margin-top:5px">Reload the app to check for the latest update. Save any unsaved changes first.</p>
   <button id="export">Export my data</button>
   <button id="out">Sign out</button>
   <details><summary>Privacy note</summary>
@@ -611,6 +612,13 @@ $("resetForm").onsubmit=async e=>{e.preventDefault();const p=$("resetPass").valu
 };
 $("magic").onclick = async () => { const { error } = await sb.auth.signInWithOtp({ email: creds().email, options: { emailRedirectTo: location.origin } }); say(error ? error.message : "Link sent. Check your email."); };
 $("attach").onclick = () => fresh();
+$("refreshApp").onclick = () => {
+  if (!confirm("Refresh HIVE_ now? Unsaved text or edits will be lost.")) return;
+  const url = new URL(location.href);
+  url.searchParams.set("hive_refresh", String(Date.now()));
+  url.hash = "";
+  location.replace(url.href);
+};
 $("export").onclick = async () => {
   const [r, t] = await Promise.all([sb.from("renewals").select("*").order("expiry_date"), sb.from("tasks").select("*").order("due_date")]);
   if (r.error || t.error) return say((r.error || t.error).message);
