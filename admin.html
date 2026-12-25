@@ -1,39 +1,201 @@
-<!DOCTYPE html>
-<html lang="en"><head><meta name="MSRAI_Label_c3feb43e-95d4-42a1-ae97-85d136991a95_AI_Disclosure" content="Made with AI"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f8fafc"><title>HIVE_ Admin Dashboard</title>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>HIVE_ Admin</title>
 <style>
-:root{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#14213c;background:#f7f9fc;font-synthesis:none}*{box-sizing:border-box}body{margin:0}button,input,textarea{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible{outline:3px solid #a78bfa;outline-offset:2px}.hidden{display:none!important}.login{min-height:100vh;display:grid;place-items:center;padding:20px}.login-card{width:min(420px,100%);padding:30px;background:white;border:1px solid #e1e7ee;border-radius:20px;box-shadow:0 15px 55px #14213c12}.login-card h1{margin:0 0 8px}.muted{color:#667184}.field{display:block;margin:15px 0 6px;font-size:13px;font-weight:650}.input{width:100%;padding:13px;border:1px solid #cbd5e1;border-radius:11px;background:white;color:#14213c}.primary{background:#6435d7;color:white;border:0;border-radius:11px;padding:12px 20px;font-weight:700}.outline{border:1px solid #b7c0d0;background:white;color:#14213c;border-radius:11px;padding:10px 16px}.login-card .primary{width:100%;margin-top:20px}.error{color:#c32e40}.shell{display:flex;min-height:100vh}.side{width:245px;background:#fff;border-right:1px solid #e6eaf0;padding:26px 12px;position:sticky;top:0;height:100vh;flex-shrink:0;display:flex;flex-direction:column}.brand{font-size:26px;font-weight:850;color:#25134f;padding:0 12px 28px}.brand span{color:#6e39db}.nav{display:grid;gap:6px}.nav button{border:0;background:transparent;text-align:left;border-radius:12px;padding:14px 16px;color:#25314a;font-weight:550}.nav button.active{background:#f0eafd;color:#5b2cc6;font-weight:750}.status{margin-top:auto;border:1px solid #e2e8f0;border-radius:14px;padding:14px;font-size:13px}.main{min-width:0;flex:1;padding:26px clamp(16px,2.4vw,38px) 48px}.top{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:25px}.top h1{font-size:clamp(25px,3vw,34px);margin:0}.top p{margin:7px 0 0}.top-actions{display:flex;align-items:center;gap:14px}.menu{display:none}.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px}.card{background:#fff;border:1px solid #e1e6ed;border-radius:16px;padding:22px;box-shadow:0 2px 8px #172b4d06;min-width:0}.metric{display:flex;align-items:center;gap:20px}.icon{height:68px;width:68px;border-radius:50%;background:#f0eafd;color:#6735d3;display:grid;place-items:center;font-size:30px;flex-shrink:0}.icon.teal{background:#e3f7f3;color:#119c8c}.metric-label{font-size:15px}.metric strong{display:block;font-size:35px;margin:3px 0}.metric small{color:#667184}.card h2{font-size:19px;margin:0 0 7px}.card p{margin:0 0 18px}.donuts{display:flex;align-items:center;justify-content:space-around;gap:18px;flex-wrap:wrap;padding:12px 0}.donut{--pct:0;--col:#6f43d9;position:relative;width:155px;aspect-ratio:1;border-radius:50%;background:conic-gradient(var(--col) calc(var(--pct)*1%),#e9ebf0 0);display:grid;place-items:center}.donut:before{content:"";position:absolute;inset:17px;background:white;border-radius:50%}.donut .center{position:relative;text-align:center}.center strong{font-size:29px;display:block}.center small{color:#64748b}.legend{text-align:center;margin-top:12px}.legend b{font-size:22px}.list{display:grid;gap:10px}.row{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid #edf0f4;padding:12px 0;font-size:14px}.row:last-child{border-bottom:0}.badge{border-radius:9px;padding:5px 10px;background:#e4f8f3;color:#008b7d;font-weight:650;white-space:nowrap}.badge.warn{background:#fff0d7;color:#a45b00}.badge.bad{background:#fde7e9;color:#b42337}.view{display:none}.view.active{display:block}.table-wrap{overflow:auto}table{border-collapse:collapse;width:100%;font-size:14px}td,th{padding:12px;text-align:left;border-bottom:1px solid #e8ecf1}th{color:#64748b;font-weight:600}.search{margin-top:12px}.hint{font-size:13px;color:#64748b;margin-top:12px}.button-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:15px}.pill{font-size:12px;color:#7045d4;background:#f2edff;border-radius:12px;padding:5px 10px}.empty{padding:18px 0;color:#64748b}.toast{margin:12px 0;color:#256d64}@media(max-width:1050px){.grid3{grid-template-columns:1fr}.grid2{grid-template-columns:1fr}}@media(max-width:750px){.side{position:fixed;z-index:5;transform:translateX(-105%);transition:transform .2s;box-shadow:8px 0 30px #1118271a}.side.open{transform:none}.menu{display:inline-block}.main{padding:18px 14px 40px}.top{padding:4px 0}.top h1{font-size:25px}.top p,.date{display:none}.grid3{gap:12px}.grid2{gap:12px;margin-top:12px}.card{padding:18px}.metric strong{font-size:30px}.icon{width:58px;height:58px}.donut{width:125px}.donut:before{inset:14px}}
+:root{--bg:#020d24;--card:#0a1a3c;--ink:#eef3ff;--soft:#9fb0d0;--line:#1f4374;--teal:#22d3ee;--ok:#4fd1a1;--warn:#ffc14d;--bad:#ff6b6b;color-scheme:dark}
+:root[data-mode=light]{--bg:#f4f7f9;--card:#fff;--ink:#0f172a;--soft:#475569;--line:#e2e8f0;--teal:#0e7490;--ok:#047857;--warn:#b45309;--bad:#dc2626;color-scheme:light}
+*{box-sizing:border-box;margin:0}
+body{background:#020d24;color:var(--ink);font:15px/1.45 -apple-system,system-ui,sans-serif;min-height:100vh;position:relative}
+#neural{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.65}
+main{position:relative;z-index:1;max-width:780px;margin:auto;padding:16px 16px 40px}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}
+h1{font-size:1.4rem;font-weight:700}h1 i{color:var(--teal);font-style:normal}
+h2{font-size:1.05rem;margin-bottom:10px;font-weight:650}
+button,input,textarea,select{font:inherit;color:var(--ink);background:#0b1e3a;border:1px solid #1b4a6e;border-radius:14px;padding:11px 14px}
+button{cursor:pointer;transition:all .16s ease}
+button:active{transform:scale(.97)}
+nav button{flex:1 1 30%;padding:10px 4px;font-size:.85rem;border-radius:14px;background:#061a36;border:1px solid #146c8f;color:#9fc0ff}
+nav button[aria-selected=true]{background:#0a2a4a;border-color:#22d3ee;color:#22e6f5;font-weight:700;box-shadow:0 0 12px #22d3ee44,inset 0 0 0 1px #22d3ee}
+.main{background:linear-gradient(135deg,#22d3ee,#0891b2);border:0;color:#04101f;font-weight:700;border-radius:30px;width:100%;margin-top:10px;box-shadow:0 0 18px #22d3ee66}
+.main:hover{box-shadow:0 0 24px #22d3ee99}
+#theme,.mode{background:#03122b;border:1.5px solid #22d3ee;color:#22e6f5;border-radius:50%;width:40px;height:40px;padding:0;display:grid;place-items:center;box-shadow:0 0 12px #22d3ee55}
+#theme:hover,.mode:hover{box-shadow:0 0 18px #22d3ee88}
+input,textarea{width:100%}textarea{min-height:80px;margin-top:8px}
+small,.soft{color:var(--soft);font-size:.82rem}
+.note{color:var(--warn);font-size:.8rem;margin:4px 0 10px}
+#status{border-left:4px solid var(--warn);background:var(--card);border-radius:12px;padding:12px 14px;margin:10px 0;font-size:.9rem}
+nav{display:flex;gap:6px;margin:12px 0;flex-wrap:wrap}
+nav button{flex:1 1 30%;padding:10px 4px;font-size:.85rem;border-radius:12px}
+nav button[aria-selected=true]{background:var(--teal);border-color:var(--teal);color:#04101f;font-weight:700}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card,button,.row{position:relative;overflow:hidden}
+.card::before,button::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.18;background-image:url('./brain-neural.png');background-size:420px auto;background-position:center;mix-blend-mode:screen;filter:brightness(1.4)}
+[data-mode=light] .card::before,[data-mode=light] button::before{opacity:.08;mix-blend-mode:multiply;filter:none}
+.grid .card{margin:0}
+.card b.n{display:block;font-size:2rem;line-height:1.15;font-weight:800}
+.trend{font-size:.75rem;margin-top:2px}.trend.up{color:var(--ok)}.trend.down{color:var(--bad)}
+.bar{height:7px;border-radius:8px;background:var(--line);overflow:hidden;margin:6px 0 12px}.bar span{display:block;height:100%;background:var(--teal);border-radius:8px}
+.row{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-top:1px solid var(--line);align-items:center}
+.row span:first-child{min-width:0;overflow-wrap:anywhere}
+.ok{color:var(--ok)}.warn{color:var(--warn)}.bad{color:var(--bad)}
+svg{width:100%;height:auto;display:block}
+[hidden]{display:none!important}
+[data-mode=light] body{background:#f4f7f9}
+.donut{width:120px;height:120px;border-radius:50%;margin:6px auto;display:grid;place-items:center;background:conic-gradient(var(--teal) 0 var(--p),#8b5cf6 var(--p) 100%)}
+.donut div{width:86px;height:86px;border-radius:50%;background:var(--card);display:grid;place-items:center;text-align:center;font-size:.72rem}.donut b{font-size:1.45rem;display:block}
+.key{text-align:center;font-size:.82rem;margin-top:6px}.key i{font-style:normal;color:var(--teal)}.key em{font-style:normal;color:#8b5cf6}
+.preview{border:1px dashed var(--teal);border-radius:14px;padding:12px;margin-top:10px;background:#22d3ee0d}
+.badge{display:inline-block;padding:2px 8px;border-radius:20px;font-size:.7rem;font-weight:600}
+.badge.ok{background:#4fd1a122;color:var(--ok)}
+.badge.warn{background:#ffc14d22;color:var(--warn)}
+.badge.bad{background:#ff6b6b22;color:var(--bad)}
+.activity{font-size:.85rem}.activity .row{padding:8px 0}
 </style></head><body>
-<section id="login" class="login"><div class="login-card"><h1>⬡ HIVE_ Admin</h1><p class="muted">Sign in with your authorized administrator account.</p><form id="loginForm"><label class="field" for="email">Email</label><input class="input" id="email" type="email" autocomplete="username" required><label class="field" for="password">Password</label><input class="input" id="password" type="password" autocomplete="current-password" required><button class="primary" type="submit">Sign in</button></form><p id="loginMsg" class="error" role="alert"></p></div></section>
-<div id="shell" class="shell hidden"><aside id="sidebar" class="side"><div class="brand">⬡ HIVE<span>_</span></div><nav class="nav" aria-label="Admin navigation"><button class="active" data-view="dashboard">⌂ &nbsp; Dashboard</button><button data-view="users">♙ &nbsp; Users</button><button data-view="ai">✧ &nbsp; AI Usage</button><button data-view="documents">▤ &nbsp; Documents</button><button data-view="errors">◷ &nbsp; Errors</button><button data-view="analytics">▥ &nbsp; Analytics</button><button data-view="push">♧ &nbsp; Push Notifications</button><button data-view="settings">⚙ &nbsp; Settings</button><button data-view="audit">♧ &nbsp; Audit Logs</button></nav><div class="status">✧ System status<br><span id="systemStatus" class="muted">Checking data access…</span></div></aside>
-<main class="main"><header class="top"><div style="display:flex;align-items:center;gap:12px"><button class="outline menu" id="menuBtn" type="button" aria-label="Open menu">☰</button><div><h1 id="pageTitle">⬡ Admin Dashboard</h1><p class="muted">Overview and key metrics for HIVE Life Assistant</p></div></div><div class="top-actions"><span class="muted date" id="dateLabel"></span><button id="signOut" class="outline" type="button">Sign out</button></div></header>
-<section id="dashboard" class="view active"><div class="grid3"><div class="card metric"><div class="icon">♙</div><div><div class="metric-label">Total Users</div><strong id="totalUsers">—</strong><small>Registered accounts</small></div></div><div class="card metric"><div class="icon teal">⌁</div><div><div class="metric-label">Active Users</div><strong id="activeUsers">—</strong><small>DAU / MAU, tracking needed</small></div></div><div class="card metric"><div class="icon">♙+</div><div><div class="metric-label">New Registrations today</div><strong id="newUsers">—</strong><small>Today</small></div></div></div>
-<div class="grid2"><div class="card"><h2>✧ AI Usage (Today)</h2><p class="muted">Provider request counts, if logged</p><div class="donuts"><div><div id="geminiRing" class="donut" style="--col:#6e43d9"><div class="center"><strong id="geminiCount">—</strong><small>Gemini</small></div></div><div class="legend" id="geminiPct">—</div></div><div><div id="groqRing" class="donut" style="--col:#20a99b"><div class="center"><strong id="groqCount">—</strong><small>Groq</small></div></div><div class="legend" id="groqPct">—</div></div></div></div><div class="card"><h2>▤ Document Extractions (Today)</h2><p class="muted">Success, partial and failed</p><div class="list" id="extractSummary"><div class="empty">Extraction outcome tracking not connected.</div></div></div></div>
-<div class="grid2"><div class="card"><h2>⚠ Recent Errors</h2><p class="muted">Latest recorded failure events</p><div id="recentErrors" class="list"><div class="empty">Loading…</div></div><button class="outline" data-jump="errors" type="button">View all errors →</button></div><div class="card"><h2>⌕ User Search</h2><p class="muted">Search by email or user ID</p><input id="quickSearch" class="input" placeholder="Search users…" aria-label="Search users"><div class="hint" id="quickSearchHint">Requires a secure admin users API. No user data exposed in the browser.</div></div></div></section>
-<section id="users" class="view"><div class="card"><h2>User Management</h2><p class="muted">Search accounts and send password reset links once the admin backend is connected.</p><input id="userSearch" class="input" placeholder="Email or user ID" aria-label="User search"><div id="userResults" class="empty">User directory endpoint not configured.</div></div></section>
-<section id="ai" class="view"><div class="card"><h2>AI Usage</h2><p class="muted">Today’s recorded usage events</p><div id="aiDetails" class="empty">Loading…</div></div></section>
-<section id="documents" class="view"><div class="card"><h2>Document Extractions</h2><div id="documentDetails" class="empty">Outcome tracking not connected.</div></div></section>
-<section id="errors" class="view"><div class="card"><h2>Recent Errors</h2><div id="allErrors" class="list">Loading…</div></div></section>
-<section id="analytics" class="view"><div class="card"><h2>Analytics</h2><p class="muted">Registration and activity trends will appear when server-side analytics is configured.</p><div class="empty">No verified analytics source connected.</div></div></section>
-<section id="push" class="view"><div class="card"><h2>Push Notifications</h2><p class="muted">Scheduled reminder delivery is separate from sending an administrator announcement.</p><label class="field" for="pushTitle">Notification title</label><input class="input" id="pushTitle" maxlength="100" placeholder="HIVE_ update"><label class="field" for="pushBody">Message</label><textarea class="input" id="pushBody" maxlength="500" rows="4" placeholder="Write a message"></textarea><div class="button-row"><button id="sendPush" class="primary" type="button">Send notification</button></div><div id="pushStatus" class="hint" role="status">Admin broadcast API is not connected. This button will not send messages.</div></div></section>
-<section id="settings" class="view"><div class="card"><h2>Account Settings</h2><p class="muted">Change your own admin account password.</p><label class="field" for="newPass">New password</label><input id="newPass" class="input" type="password" autocomplete="new-password"><label class="field" for="confirmPass">Confirm password</label><input id="confirmPass" class="input" type="password" autocomplete="new-password"><div class="button-row"><button id="changePass" class="primary" type="button">Update password</button></div><div id="passMsg" class="hint" role="status"></div></div></section>
-<section id="audit" class="view"><div class="card"><h2>Audit Logs</h2><p class="muted">Admin actions must be recorded by a secure backend before audit history can be displayed.</p><div class="empty">Not connected.</div></div></section>
-</main></div>
+<canvas id="neural"></canvas>
+<main>
+<div id="dash">
+<header><h1><i>⬢</i> HIVE_ Admin</h1><button id="theme" aria-label="Switch light or dark">🌙</button></header>
+<p class="note">Improved model · sample data only</p>
+<div id="status"><b class="warn">1 alert:</b> Gemini has used 82% of today’s limit.</div>
+<nav role="tablist">
+  <button data-t="over" aria-selected="true">Overview</button>
+  <button data-t="ai" aria-selected="false">AI</button>
+  <button data-t="users" aria-selected="false">Users</button>
+  <button data-t="health" aria-selected="false">Health</button>
+  <button data-t="notify" aria-selected="false">Notify</button>
+  <button data-t="settings" aria-selected="false">Settings</button>
+</nav>
+
+<section id="over">
+  <div class="grid">
+    <div class="card"><small>Total users</small><b class="n">25</b><div class="trend up">+3 this week</div></div>
+    <div class="card"><small>Active today</small><b class="n">9</b><div class="trend">18 WAU · 23 MAU</div></div>
+    <div class="card"><small>New today</small><b class="n">2</b><div class="trend up">+2 vs yesterday</div></div>
+    <div class="card"><small>Errors today</small><b class="n warn">3</b><div class="trend">0 critical</div></div>
+  </div>
+  <div class="card" style="margin-top:12px">
+    <h2>Activity · last 7 days</h2>
+    <svg viewBox="0 0 320 120" role="img" aria-label="Sample chart">
+      <g fill="var(--line)" opacity=".7">
+        <rect x="12" y="78" width="28" height="18"/><rect x="56" y="62" width="28" height="34"/>
+        <rect x="100" y="68" width="28" height="28"/><rect x="144" y="48" width="28" height="48"/>
+        <rect x="188" y="40" width="28" height="56"/><rect x="232" y="44" width="28" height="52"/>
+        <rect x="276" y="22" width="28" height="74"/>
+      </g>
+      <polyline points="26,60 70,46 114,52 158,32 202,24 246,28 290,10" fill="none" stroke="var(--teal)" stroke-width="2.5" stroke-linecap="round"/>
+      <text x="12" y="112" font-size="10" fill="var(--soft)">Bars: new users · Line: daily active</text>
+    </svg>
+    <div class="row"><span>7-day retention</span><b class="ok">48%</b></div>
+    <div class="row"><span>Avg tasks per active user</span><b>6.4</b></div>
+  </div>
+  <div class="card activity">
+    <h2>Recent activity</h2>
+    <div class="row"><span>New signup · maya@example.com</span><small>2m ago</small></div>
+    <div class="row"><span>Document extracted · visa</span><small>14m ago</small></div>
+    <div class="row"><span>AI limit near · Gemini</span><small>1h ago</small></div>
+  </div>
+</section>
+
+<section id="ai" hidden>
+  <div class="grid" style="margin-bottom:12px">
+    <div class="card"><h2>AI requests</h2><div class="donut" style="--p:97%"><div><span><b>422</b>today</span></div></div><p class="key"><i>● Gemini 410</i><br><em>● Groq 12</em></p></div>
+    <div class="card"><h2>Extractions</h2><div class="donut" style="--p:95%"><div><span><b>121</b>today</span></div></div><p class="key"><i>● Success 115</i><br><em>● Failed 6</em></p></div>
+  </div>
+  <div class="card"><h2>Daily limits</h2>
+    <div>Gemini <b class="warn">410 / 500</b></div><div class="bar"><span style="width:82%;background:var(--warn)"></span></div>
+    <div>Groq <b>12 / 100</b></div><div class="bar"><span style="width:12%"></span></div>
+    <small>Limits are set by you. Not live provider quota.</small>
+  </div>
+  <div class="card"><h2>By feature</h2>
+    <div class="row"><span>Brain chats</span><b>301</b></div>
+    <div class="row"><span>Local answers (no AI)</span><b class="ok">146</b></div>
+    <div class="row"><span>Limit reached</span><b class="warn">4</b></div>
+    <div class="row"><span>Failover to Groq</span><b>12</b></div>
+  </div>
+</section>
+
+<section id="users" hidden>
+  <div class="card">
+    <input id="q" type="search" placeholder="Search by email" aria-label="Search by email">
+    <div id="list"></div>
+    <p id="msg" class="soft" role="status"></p>
+  </div>
+  <div class="card">
+    <h2>User actions</h2>
+    <div class="row"><span>Export user list</span><button style="width:auto;padding:6px 12px;font-size:.85rem">CSV</button></div>
+    <div class="row"><span>View last login</span><small class="soft">Enabled in model</small></div>
+  </div>
+  <small>Admins see account status only. No tasks, renewals or chats.</small>
+</section>
+
+<section id="health" hidden>
+  <div class="card"><h2>System</h2>
+    <div class="row"><span>App & API</span><b class="ok">● Working</b></div>
+    <div class="row"><span>Database</span><b class="ok">● Connected</b></div>
+    <div class="row"><span>Notification job</span><b class="ok">● Ran 1 min ago</b></div>
+    <div class="row"><span>Push delivery</span><b class="ok">● Healthy</b></div>
+  </div>
+  <div class="card"><h2>Recent errors</h2>
+    <div class="row"><span>Capture: AI timeout<br><small>Today 14:12</small></span><span class="badge warn">Warning</span></div>
+    <div class="row"><span>Brain: Gemini limit, backup used<br><small>Today 11:40</small></span><span class="badge ok">Handled</span></div>
+    <div class="row"><span>Capture: file too large<br><small>Today 09:05</small></span><span class="badge">User</span></div>
+  </div>
+</section>
+
+<section id="notify" hidden>
+  <div class="card"><h2>Send a message</h2>
+    <input id="nt" value="HIVE_ maintenance" maxlength="60" aria-label="Title">
+    <textarea id="nb" maxlength="180" aria-label="Message">The app will be unavailable tonight from 11 PM to 12 AM (Dubai time).</textarea>
+    <div class="preview"><b id="pt"></b><br><span id="pb"></span></div>
+    <button class="main" id="test">Send test to my phone</button>
+    <button class="main" id="all">Send to all</button>
+    <div id="confirm" hidden><p class="warn">Send to 14 phones? This can’t be undone.</p><button id="yes">Yes, send</button> <button id="no">Cancel</button></div>
+    <p id="nmsg" role="status" class="soft"></p>
+  </div>
+  <div class="card"><h2>Notifications</h2>
+    <div class="row"><span>Phones with notifications on</span><b>14</b></div>
+    <div class="row"><span>Reminders sent today</span><b>22</b></div>
+    <div class="row"><span>Last broadcast<br><small>20 Dec 21:00</small></span><b class="soft">14 phones</b></div>
+  </div>
+</section>
+
+<section id="settings" hidden>
+  <div class="card"><h2>Daily limits shown on charts</h2>
+    <label>Gemini<input type="number" value="500"></label>
+    <label>Groq<input type="number" value="100"></label>
+    <button class="main" data-done="Limits saved (model only).">Save limits</button>
+  </div>
+  <div class="card"><h2>Change password</h2>
+    <input type="password" placeholder="New password" aria-label="New password">
+    <input type="password" placeholder="Type it again" aria-label="Type it again">
+    <button class="main" data-done="Model only: password was not changed.">Change password</button>
+  </div>
+  <div class="card"><h2>Appearance</h2><button class="mode" type="button"></button></div>
+  <p id="smsg" role="status" class="soft"></p>
+</section>
+</div>
+</main>
 <script>
-(()=>{'use strict';
-const SUPABASE_URL='https://uyfktllbknsfeseapowe.supabase.co',SUPABASE_KEY='sb_publishable_AatDmsvJB-JnjzZotBwXRg_XmnJMc8v';
-const $=id=>document.getElementById(id);const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
-let events=[];let authorized=false;
-function show(view){document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id===view));document.querySelectorAll('[data-view]').forEach(x=>x.classList.toggle('active',x.dataset.view===view));$('pageTitle').textContent=view==='dashboard'?'⬡ Admin Dashboard':view[0].toUpperCase()+view.slice(1).replace(/([A-Z])/g,' $1');$('sidebar').classList.remove('open')}
-function message(parent,text,kind=''){const d=document.createElement('div');d.className='row';const a=document.createElement('span');a.textContent=text;d.append(a);if(kind){const b=document.createElement('span');b.className='badge '+(kind==='Failed'?'bad':kind==='Warning'?'warn':'');b.textContent=kind;d.append(b)}parent.append(d)}
-async function isAdmin(){const {data:{user},error}=await sb.auth.getUser();if(error||!user)return false;const r=await sb.from('admins').select('user_id').eq('user_id',user.id).maybeSingle();return !r.error&&!!r.data}
-async function init(){authorized=await isAdmin();if(!authorized){$('shell').classList.add('hidden');$('login').classList.remove('hidden');return}$('login').classList.add('hidden');$('shell').classList.remove('hidden');await refresh()}
-function sinceToday(){const d=new Date();d.setHours(0,0,0,0);return d.toISOString()}
-async function refresh(){if(!authorized)return;$('dateLabel').textContent=new Date().toLocaleString();$('totalUsers').textContent='—';$('activeUsers').textContent='—';$('newUsers').textContent='—';const r=await sb.from('usage_events').select('event_type,success,created_at').order('created_at',{ascending:false}).limit(100);events=r.error?[]:r.data||[];$('systemStatus').textContent=r.error?'Event data unavailable':'Event data connected';const today=events.filter(e=>e.created_at>=sinceToday());const failures=events.filter(e=>e.success===false);for(const id of ['recentErrors','allErrors']){const p=$(id);p.replaceChildren();if(r.error)message(p,'Unable to read events: '+r.error.message);else if(!failures.length)message(p,'No recorded failures in the retrieved events.');else failures.slice(0,id==='recentErrors'?5:30).forEach(e=>message(p,`${String(e.created_at||'').slice(0,16)} · ${e.event_type||'Unknown event'}`,'Failed'))}const ai=$('aiDetails');ai.replaceChildren();message(ai,`${today.length} usage events in the latest 100 records (not necessarily all AI calls).`);for(const id of ['geminiCount','groqCount','geminiPct','groqPct'])$(id).textContent='—';$('geminiRing').style.setProperty('--pct',0);$('groqRing').style.setProperty('--pct',0);$('extractSummary').replaceChildren();message($('extractSummary'),'Extraction result categories are not available from the current event query.');$('documentDetails').textContent='No verified extraction outcome breakdown connected.'}
-$('loginForm').addEventListener('submit',async e=>{e.preventDefault();$('loginMsg').textContent='Signing in…';const {error}=await sb.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});if(error){$('loginMsg').textContent=error.message;return}if(!await isAdmin()){$('loginMsg').textContent='Access denied. Not an administrator.';await sb.auth.signOut();return}$('loginMsg').textContent='';await init()});
-document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.view)));document.querySelectorAll('[data-jump]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.jump)));$('menuBtn').addEventListener('click',()=>$('sidebar').classList.toggle('open'));$('signOut').addEventListener('click',async()=>{await sb.auth.signOut();authorized=false;events=[];show('dashboard');await init()});
-for(const id of ['quickSearch','userSearch'])$(id).addEventListener('input',()=>{const v=$(id).value.trim();const target=id==='quickSearch'?'quickSearchHint':'userResults';$(target).textContent=v?'User search requires a server-side admin API.':'User directory endpoint not configured.'});
-$('sendPush').addEventListener('click',()=>$('pushStatus').textContent='Not sent: a secure admin broadcast endpoint must be implemented first.');$('changePass').addEventListener('click',async()=>{const p=$('newPass').value;if(p.length<12){$('passMsg').textContent='Use at least 12 characters.';return}if(p!==$('confirmPass').value){$('passMsg').textContent='Passwords do not match.';return}const {error}=await sb.auth.updateUser({password:p});$('passMsg').textContent=error?'Unable to update password: '+error.message:'Password updated.';if(!error){$('newPass').value='';$('confirmPass').value=''}});
-init().catch(()=>{$('loginMsg').textContent='Could not verify admin access.'});
-})();
-</script></body></html>
+const $=id=>document.getElementById(id),root=document.documentElement;
+const paint=()=>{const light=root.dataset.mode==='light';$('theme').textContent=light?'🌙':'☀️';document.querySelectorAll('.mode').forEach(b=>b.textContent=light?'🌙 Dark mode':'☀️ Light mode')};
+const flip=()=>{root.dataset.mode=root.dataset.mode==='light'?'dark':'light';paint()};
+$('theme').onclick=flip;document.querySelectorAll('.mode').forEach(b=>b.onclick=flip);paint();
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>document.querySelectorAll('nav button').forEach(x=>{x.setAttribute('aria-selected',x===b);$(x.dataset.t).hidden=x!==b}));
+const users=[['sara@example.com','Active today'],['omar@example.com','Active this week'],['test.user@example.com','Email not confirmed'],['maya@example.com','Inactive 30 days']];
+function draw(){const q=$('q').value.toLowerCase();$('list').textContent='';
+users.filter(u=>u[0].includes(q)).forEach(([mail,state])=>{const r=document.createElement('div');r.className='row';const t=document.createElement('span');t.textContent=mail;const s=document.createElement('small');s.textContent=state;t.append(document.createElement('br'),s);const b=document.createElement('button');b.textContent='Reset';b.style.cssText='width:auto;padding:6px 10px;font-size:.8rem';b.onclick=()=>$('msg').textContent='Model only: no email sent to '+mail;r.append(t,b);$('list').append(r)});
+if(!$('list').children.length)$('list').textContent='No users found.'}
+$('q').oninput=draw;draw();
+const preview=()=>{$('pt').textContent=$('nt').value;$('pb').textContent=$('nb').value};
+$('nt').oninput=$('nb').oninput=preview;preview();
+const filled=()=>{if($('nt').value.trim()&&$('nb').value.trim())return true;$('nmsg').textContent='Add a title and a message first.';return false};
+$('test').onclick=()=>{if(filled())$('nmsg').textContent='Model only: would send to your phone.'};
+$('all').onclick=()=>{if(filled())$('confirm').hidden=false};
+$('no').onclick=()=>$('confirm').hidden=true;
+$('yes').onclick=()=>{$('confirm').hidden=true;$('nmsg').textContent='Model only: nothing was sent.'};
+document.querySelectorAll('[data-done]').forEach(b=>b.onclick=()=>$('smsg').textContent=b.dataset.done);
+
+</script><script src="./hive-neural.js" defer></script>
+</body></html>

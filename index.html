@@ -190,6 +190,7 @@ header .hive-header-brand{display:flex;align-items:center;gap:9px;font-size:1.6r
 #settings .profile-footer .profile-brand-compact .brand{width:90px;max-width:100%;margin:0 auto}
 #settings .profile-footer-links input,#settings .profile-footer-links button{width:100%}
 @media(max-width:365px){#settings .profile-footer{grid-template-columns:minmax(0,1fr) 94px;gap:7px}#settings .profile-footer .profile-brand-compact{width:94px}#settings .profile-footer .profile-brand-compact .brand{width:76px}}
+#brain{position:relative;isolation:isolate}#brainNeuralCanvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;opacity:.45}#brain>*:not(#brainNeuralCanvas){position:relative;z-index:1} @media(prefers-reduced-motion:reduce){#brainNeuralCanvas{display:none}}
 </style>
 <link rel="stylesheet" href="./hive-brain-neural.css">
 <style>
@@ -282,6 +283,7 @@ header .hive-header-brand{display:flex;align-items:center;gap:9px;font-size:1.6r
 </section>
 
 <section id="brain" hidden>
+  <canvas id="brainNeuralCanvas" aria-hidden="true"></canvas>
   <h1>HIVE Brain</h1>
   <p class="sub">Your futuristic UAE knowledge hub.</p>
   <div id="chat"></div>
@@ -877,4 +879,5 @@ $("alarmReady").onclick = () => { try { localStorage.setItem("hive-alarm-ok", "1
   });
 })();
 </script>
-<script src="./brain-live.js" defer></script></body></html>
+<script src="./brain-live.js" defer></script><script src="./hive-neural.js" defer></script>
+</body></html>
