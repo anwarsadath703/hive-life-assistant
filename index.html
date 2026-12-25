@@ -771,4 +771,5 @@ lightPhone.addEventListener("change", e => {
 });
 $("alarmHelp").hidden = !/iPhone|iPad|iPod/.test(navigator.userAgent);
 $("alarmReady").onclick = () => { try { localStorage.setItem("hive-alarm-ok", "1"); } catch {} $("alarmHelp").open = false; say("Now tap ⏰ on your task."); };
-</script></body></html>
+</script><script src="./hive-dashboard-icon.js" defer></script>
+</body></html>
