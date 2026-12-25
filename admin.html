@@ -121,6 +121,14 @@
           <div id="healthStatus" class="empty-state">—</div>
           <button class="btn btn-sm" id="pingBtn" style="margin-top:12px;">Ping Supabase</button>
         </div>
+
+        <div class="card" style="margin-top:20px;">
+          <div style="font-weight:600;margin-bottom:12px;">Change Password</div>
+          <input class="input" id="newPass" type="password" placeholder="New password" />
+          <input class="input" id="confirmPass" type="password" placeholder="Confirm new password" style="margin-top:8px;" />
+          <button class="btn" id="changePassBtn">Update Password</button>
+          <div id="passMsg" style="margin-top:10px;font-size:13px;"></div>
+        </div>
       </section>
 
     </main>
@@ -194,6 +202,21 @@ $("userSearch").oninput = async e => {
   const q = e.target.value.trim();
   if (q.length < 3) { $("userResults").textContent = "Type at least 3 characters."; return; }
   $("userResults").textContent = "Searching... (full user search needs backend)";
+};
+
+$("changePassBtn").onclick = async () => {
+  const p1 = $("newPass").value;
+  const p2 = $("confirmPass").value;
+  $("passMsg").textContent = "";
+  if (p1.length < 6) { $("passMsg").textContent = "Password must be at least 6 characters."; return; }
+  if (p1 !== p2) { $("passMsg").textContent = "Passwords do not match."; return; }
+  const { error } = await sb.auth.updateUser({ password: p1 });
+  if (error) $("passMsg").textContent = "Error: " + error.message;
+  else {
+    $("passMsg").textContent = "Password updated successfully.";
+    $("newPass").value = "";
+    $("confirmPass").value = "";
+  }
 };
 
 (async () => { if (await isAdmin()) showApp(); })();
