@@ -3,129 +3,205 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>HIVE_ Admin Console</title>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <meta name="theme-color" content="#F4F7F9" />
+  <title>HIVE_ Admin Dashboard</title>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
-    body { font-family: 'Inter', system-ui, sans-serif; background: #F4F7F9; }
-    .card { background: #fff; border: 1px solid #E2E8F0; border-radius: 14px; }
-    .nav-item { padding: 10px 14px; border-radius: 10px; cursor: pointer; }
-    .nav-item.active { background: #F3E8FF; color: #7C3AED; font-weight: 600; }
-    .tab { display: none; }
-    .tab.active { display: block; }
+    :root {
+      --bg: #F4F7F9;
+      --surface: #FFFFFF;
+      --surface-alt: #F8FAFC;
+      --border: #E2E8F0;
+      --text: #0F172A;
+      --text-muted: #64748B;
+      --violet: #7C3AED;
+      --violet-soft: #F3E8FF;
+      --cobalt: #2563EB;
+      --cobalt-soft: #EFF6FF;
+      --green: #16A34A;
+      --green-soft: #DCFCE7;
+      --amber: #D97706;
+      --amber-soft: #FEF3C7;
+      --red: #DC2626;
+      --red-soft: #FEE2E2;
+      --radius: 14px;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+      --sidebar-w: 248px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; -webkit-font-smoothing: antialiased; }
+    button, input, select, textarea { font-family: inherit; font-size: 14px; }
+
+    /* Login */
+    #loginScreen { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px; }
+    .login-card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 32px; width: 100%; max-width: 400px; box-shadow: var(--shadow); }
+    .login-card h2 { font-size: 22px; margin-bottom: 6px; }
+    .login-card p { color: var(--text-muted); font-size: 13px; margin-bottom: 24px; }
+    .login-card .field { margin-bottom: 14px; }
+    .login-card label { display: block; font-size: 12px; font-weight: 600; color: var(--text-muted); margin-bottom: 5px; }
+    .login-card input { width: 100%; padding: 11px 12px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface-alt); }
+    .login-card button { width: 100%; background: var(--violet); color: #fff; border: none; padding: 12px; border-radius: 10px; font-weight: 600; cursor: pointer; margin-top: 8px; }
+    #loginMsg { color: var(--red); font-size: 13px; margin-top: 12px; display: none; }
+
+    /* App */
+    .app-shell { display: none; min-height: 100vh; }
+    .app-shell.show { display: flex; }
+
+    .sidebar { width: var(--sidebar-w); background: var(--surface); border-right: 1px solid var(--border); display: flex; flex-direction: column; position: fixed; top: 0; left: 0; bottom: 0; z-index: 40; transition: transform 0.25s ease; }
+    .brand { display: flex; align-items: center; gap: 12px; padding: 20px 20px 18px; border-bottom: 1px solid var(--border); }
+    .brand-icon { width: 36px; height: 36px; border-radius: 10px; background: var(--violet); display: grid; place-items: center; color: #fff; font-weight: 800; font-size: 16px; }
+    .brand-text strong { display: block; font-size: 16px; }
+    .brand-text span { font-size: 11px; color: var(--text-muted); letter-spacing: 0.8px; text-transform: uppercase; }
+    .nav { flex: 1; padding: 14px 12px; display: flex; flex-direction: column; gap: 4px; overflow-y: auto; }
+    .nav-btn { width: 100%; display: flex; align-items: center; gap: 10px; padding: 10px 12px; border: none; border-radius: 10px; background: transparent; color: var(--text-muted); font-weight: 500; text-align: left; cursor: pointer; }
+    .nav-btn:hover { background: var(--surface-alt); color: var(--text); }
+    .nav-btn.active { background: var(--violet-soft); color: var(--violet); font-weight: 600; }
+    .nav-btn svg { width: 18px; height: 18px; flex-shrink: 0; }
+    .sidebar-footer { padding: 14px 16px; border-top: 1px solid var(--border); }
+    .status-pill { display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 600; color: var(--green); background: var(--green-soft); padding: 8px 10px; border-radius: 8px; margin-bottom: 12px; }
+    .status-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); }
+    .admin-profile { display: flex; align-items: center; gap: 10px; font-size: 13px; }
+    .avatar { width: 34px; height: 34px; border-radius: 50%; background: var(--cobalt-soft); color: var(--cobalt); display: grid; place-items: center; font-weight: 700; }
+
+    .main { flex: 1; margin-left: var(--sidebar-w); display: flex; flex-direction: column; min-width: 0; }
+    .topbar { position: sticky; top: 0; z-index: 30; background: var(--bg); border-bottom: 1px solid var(--border); padding: 16px 24px; display: flex; align-items: center; justify-content: space-between; }
+    .topbar h1 { font-size: 20px; font-weight: 700; }
+    .topbar p { font-size: 13px; color: var(--text-muted); }
+    .icon-btn { height: 36px; padding: 0 12px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); font-weight: 500; cursor: pointer; }
+    .content { padding: 24px; display: flex; flex-direction: column; gap: 20px; max-width: 1400px; width: 100%; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow); }
+    .kpi-value { font-size: 28px; font-weight: 800; }
+    .kpi-label { font-size: 13px; color: var(--text-muted); }
+    .view { display: none; flex-direction: column; gap: 20px; }
+    .view.active { display: flex; }
+    .empty-state { text-align: center; padding: 32px 16px; color: var(--text-muted); font-size: 13px; }
+    .backdrop { display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.35); z-index: 35; }
+    .backdrop.show { display: block; }
+    .menu-btn { display: none; width: 38px; height: 38px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); cursor: pointer; }
+
+    @media (max-width: 768px) {
+      .sidebar { transform: translateX(-100%); }
+      .sidebar.open { transform: translateX(0); }
+      .main { margin-left: 0; }
+      .menu-btn { display: inline-flex; }
+      .kpi-grid { grid-template-columns: 1fr; }
+    }
   </style>
 </head>
-<body class="antialiased text-slate-900">
+<body>
 
-  <!-- Login -->
-  <div id="login" class="min-h-screen flex items-center justify-center p-6">
-    <div class="w-full max-w-md card p-8">
-      <div class="text-center mb-6">
-        <div class="text-3xl font-extrabold">HIVE_</div>
-        <div class="text-xs uppercase tracking-widest text-slate-500">Admin Console</div>
-      </div>
-      <form id="loginForm" class="space-y-4">
-        <div>
-          <label class="text-xs font-semibold text-slate-500">Email</label>
-          <input type="email" id="email" required class="w-full mt-1 px-3 py-2.5 border border-slate-200 rounded-lg text-sm" />
+  <!-- LOGIN -->
+  <div id="loginScreen">
+    <div class="login-card">
+      <h2>HIVE_ Admin</h2>
+      <p>Sign in with your admin account</p>
+      <form id="loginForm">
+        <div class="field">
+          <label>Email</label>
+          <input type="email" id="email" required />
         </div>
-        <div>
-          <label class="text-xs font-semibold text-slate-500">Password</label>
-          <input type="password" id="password" required class="w-full mt-1 px-3 py-2.5 border border-slate-200 rounded-lg text-sm" />
+        <div class="field">
+          <label>Password</label>
+          <input type="password" id="password" required />
         </div>
-        <button class="w-full bg-purple-600 text-white py-2.5 rounded-lg font-semibold">Sign In</button>
+        <button type="submit">Sign In</button>
       </form>
-      <p id="loginMsg" class="text-xs text-red-600 mt-3 hidden"></p>
+      <div id="loginMsg"></div>
     </div>
   </div>
 
-  <!-- App -->
-  <div id="app" class="hidden min-h-screen flex">
-    <aside class="w-64 bg-white border-r border-slate-200 p-5 hidden lg:block">
-      <div class="font-extrabold text-lg mb-8">HIVE_ Admin</div>
-      <nav class="space-y-1 text-sm">
-        <div class="nav-item active" data-tab="dashboard">Dashboard</div>
-        <div class="nav-item" data-tab="users">Users</div>
-        <div class="nav-item" data-tab="ai">AI Usage</div>
-        <div class="nav-item" data-tab="docs">Documents</div>
-        <div class="nav-item" data-tab="errors">Errors</div>
-        <div class="nav-item" data-tab="analytics">Analytics</div>
-        <div class="nav-item" data-tab="push">Push & Updates</div>
-        <div class="nav-item" data-tab="health">Health</div>
+  <!-- APP -->
+  <div class="backdrop" id="backdrop"></div>
+  <div class="app-shell" id="appShell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-icon">H</div>
+        <div class="brand-text">
+          <strong>HIVE_</strong>
+          <span>Admin Console</span>
+        </div>
+      </div>
+      <nav class="nav">
+        <button class="nav-btn active" data-view="dashboard">Dashboard</button>
+        <button class="nav-btn" data-view="users">Users</button>
+        <button class="nav-btn" data-view="ai">AI Usage</button>
+        <button class="nav-btn" data-view="documents">Documents</button>
+        <button class="nav-btn" data-view="errors">Errors</button>
+        <button class="nav-btn" data-view="announcements">Announcements</button>
+        <button class="nav-btn" data-view="health">System Health</button>
       </nav>
+      <div class="sidebar-footer">
+        <div class="status-pill"><span class="status-dot"></span> All Systems Operational</div>
+        <div class="admin-profile">
+          <div class="avatar">A</div>
+          <div><strong>Admin</strong><small id="adminEmail">—</small></div>
+        </div>
+      </div>
     </aside>
 
-    <main class="flex-1 p-6">
-      <div class="flex justify-between items-center mb-6">
-        <h1 class="text-2xl font-bold" id="pageTitle">Dashboard</h1>
-        <button id="out" class="text-sm border border-slate-200 px-4 py-2 rounded-lg">Sign out</button>
-      </div>
-
-      <!-- Dashboard -->
-      <div id="dashboard" class="tab active">
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
-          <div class="card p-5"><div class="text-xs text-slate-500">Total Users</div><div class="text-3xl font-bold" id="total">–</div></div>
-          <div class="card p-5"><div class="text-xs text-slate-500">AI Calls (24h)</div><div class="text-3xl font-bold" id="ai24">–</div></div>
-          <div class="card p-5"><div class="text-xs text-slate-500">New Today</div><div class="text-3xl font-bold" id="newToday">–</div></div>
+    <div class="main">
+      <header class="topbar">
+        <div style="display:flex;align-items:center;gap:12px;">
+          <button class="menu-btn" id="menuBtn">☰</button>
+          <div>
+            <h1 id="pageTitle">Dashboard</h1>
+            <p>Overview and key metrics</p>
+          </div>
         </div>
-        <div class="card p-5"><h3 class="font-semibold mb-3">Recent Events</h3><div id="events" class="text-sm"></div></div>
-      </div>
+        <button class="icon-btn" id="signOutBtn">Sign out</button>
+      </header>
 
-      <!-- Users -->
-      <div id="users" class="tab">
-        <div class="card p-5">
-          <input id="userSearch" placeholder="Search by email…" class="w-full mb-4 px-3 py-2 border border-slate-200 rounded-lg text-sm" />
-          <div id="userList" class="text-sm text-slate-600">User search will appear here.</div>
-        </div>
-      </div>
+      <main class="content">
+        <section class="view active" id="view-dashboard">
+          <div class="kpi-grid">
+            <div class="card">
+              <div class="kpi-label">Total Users</div>
+              <div class="kpi-value" id="kpiTotalUsers">—</div>
+            </div>
+            <div class="card">
+              <div class="kpi-label">AI Calls (24h)</div>
+              <div class="kpi-value" id="kpiAi24">—</div>
+            </div>
+            <div class="card">
+              <div class="kpi-label">New Today</div>
+              <div class="kpi-value" id="kpiNewToday">—</div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="kpi-label" style="margin-bottom:8px;font-weight:600;">Recent Events</div>
+            <div id="eventsList" class="empty-state">No events yet.</div>
+          </div>
+        </section>
 
-      <!-- AI Usage -->
-      <div id="ai" class="tab">
-        <div class="card p-5"><h3 class="font-semibold mb-2">AI Usage</h3><div id="aiDetail" class="text-sm text-slate-600">Loading…</div></div>
-      </div>
+        <section class="view" id="view-users">
+          <div class="card">
+            <div style="margin-bottom:12px;font-weight:600;">User Search</div>
+            <input class="input" id="userSearch" placeholder="Search by email..." style="width:100%;padding:10px;border:1px solid var(--border);border-radius:10px;" />
+            <div id="userResults" class="empty-state">Enter a search query.</div>
+          </div>
+        </section>
 
-      <!-- Documents -->
-      <div id="docs" class="tab">
-        <div class="card p-5"><h3 class="font-semibold">Document Extractions</h3><p class="text-sm text-slate-500 mt-2">Logging not fully enabled yet.</p></div>
-      </div>
-
-      <!-- Errors -->
-      <div id="errors" class="tab">
-        <div class="card p-5"><h3 class="font-semibold mb-3">Recent Errors</h3><div id="errorList" class="text-sm"></div></div>
-      </div>
-
-      <!-- Analytics -->
-      <div id="analytics" class="tab">
-        <div class="card p-5"><h3 class="font-semibold">User Growth</h3><canvas id="growthChart" height="120" class="mt-4"></canvas></div>
-      </div>
-
-      <!-- Push -->
-      <div id="push" class="tab">
-        <div class="card p-5">
-          <h3 class="font-semibold mb-3">Send Notification</h3>
-          <input id="pushTitle" placeholder="Title" class="w-full mb-2 px-3 py-2 border rounded-lg text-sm" />
-          <textarea id="pushBody" placeholder="Message" class="w-full mb-3 px-3 py-2 border rounded-lg text-sm" rows="3"></textarea>
-          <button id="sendPush" class="bg-purple-600 text-white px-4 py-2 rounded-lg text-sm font-semibold">Send (coming soon)</button>
-        </div>
-      </div>
-
-      <!-- Health -->
-      <div id="health" class="tab">
-        <div class="card p-5">
-          <h3 class="font-semibold">System Health</h3>
-          <p class="text-sm text-slate-600 mt-2" id="healthStatus">Checking…</p>
-          <button id="ping" class="mt-3 text-sm border px-3 py-1.5 rounded-lg">Ping Supabase</button>
-        </div>
-      </div>
-    </main>
+        <section class="view" id="view-ai"><div class="card"><div class="empty-state">AI usage details will appear here once logging is active.</div></div></section>
+        <section class="view" id="view-documents"><div class="card"><div class="empty-state">Document extraction logs will appear here.</div></div></section>
+        <section class="view" id="view-errors"><div class="card"><div id="errorList" class="empty-state">No errors.</div></div></section>
+        <section class="view" id="view-announcements"><div class="card"><div class="empty-state">Announcement tools coming soon.</div></div></section>
+        <section class="view" id="view-health">
+          <div class="card">
+            <div style="margin-bottom:12px;font-weight:600;">System Health</div>
+            <div id="healthStatus" class="empty-state">Checking...</div>
+            <button class="icon-btn" id="pingBtn" style="margin-top:12px;">Ping Supabase</button>
+          </div>
+        </section>
+      </main>
+    </div>
   </div>
 
 <script>
 const SUPABASE_URL = "https://uyfktllbknsfeseapowe.supabase.co";
 const SUPABASE_KEY = "sb_publishable_AatDmsvJB-JnjzZotBwXRg_XmnJMc8v";
 const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
 const $ = id => document.getElementById(id);
 
 async function isAdmin() {
@@ -135,70 +211,96 @@ async function isAdmin() {
   return !!data;
 }
 
-$("loginForm").onsubmit = async e => {
+$("loginForm").onsubmit = async (e) => {
   e.preventDefault();
+  $("loginMsg").style.display = "none";
   const { error } = await sb.auth.signInWithPassword({
     email: $("email").value.trim(),
     password: $("password").value
   });
   if (error) {
     $("loginMsg").textContent = error.message;
-    $("loginMsg").classList.remove("hidden");
+    $("loginMsg").style.display = "block";
     return;
   }
-  if (await isAdmin()) showApp();
-  else {
-    $("loginMsg").textContent = "Access denied. Not an admin.";
-    $("loginMsg").classList.remove("hidden");
+  if (await isAdmin()) {
+    showApp();
+  } else {
+    $("loginMsg").textContent = "Access denied. You are not an admin.";
+    $("loginMsg").style.display = "block";
     await sb.auth.signOut();
   }
 };
 
 function showApp() {
-  $("login").classList.add("hidden");
-  $("app").classList.remove("hidden");
+  $("loginScreen").style.display = "none";
+  $("appShell").classList.add("show");
   loadDashboard();
 }
 
 async function loadDashboard() {
-  const { count } = await sb.from("admins").select("*", { count: "exact", head: true });
-  $("total").textContent = count ?? "–";
+  const { data: { user } } = await sb.auth.getUser();
+  if (user) $("adminEmail").textContent = user.email || "—";
 
-  const since = new Date(Date.now() - 864e5).toISOString();
-  const { count: ai } = await sb.from("usage_events").select("*", { count: "exact", head: true }).gte("created_at", since);
-  $("ai24").textContent = ai ?? 0;
+  const { count } = await sb.from("admins").select("*", { count: "exact", head: true });
+  $("kpiTotalUsers").textContent = count ?? "—";
+
+  const since = new Date(Date.now() - 86400000).toISOString();
+  const { count: aiCount } = await sb.from("usage_events").select("*", { count: "exact", head: true }).gte("created_at", since);
+  $("kpiAi24").textContent = aiCount ?? 0;
 
   const { data: events } = await sb.from("usage_events")
-    .select("event_type, provider, success, created_at")
-    .order("created_at", { ascending: false }).limit(15);
+    .select("event_type, success, created_at")
+    .order("created_at", { ascending: false })
+    .limit(12);
 
-  $("events").innerHTML = events?.length
-    ? events.map(e => `<div class="py-1 border-b border-slate-100">${e.created_at.slice(0,16)} · ${e.event_type} · ${e.success?"ok":"fail"}</div>`).join("")
+  $("eventsList").innerHTML = events?.length
+    ? events.map(e => `<div style="padding:6px 0;border-bottom:1px solid var(--border);font-size:13px;">${e.created_at.slice(0,16)} · ${e.event_type} · ${e.success ? "ok" : "fail"}</div>`).join("")
     : "No events yet.";
 
   $("errorList").innerHTML = events?.filter(e => !e.success).length
-    ? events.filter(e => !e.success).map(e => `<div class="py-1">${e.created_at.slice(0,16)} · ${e.event_type}</div>`).join("")
+    ? events.filter(e => !e.success).map(e => `<div style="padding:6px 0;">${e.created_at.slice(0,16)} · ${e.event_type}</div>`).join("")
     : "No errors.";
 }
 
-document.querySelectorAll(".nav-item").forEach(el => {
-  el.onclick = () => {
-    document.querySelectorAll(".nav-item").forEach(n => n.classList.remove("active"));
-    el.classList.add("active");
-    document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
-    $(el.dataset.tab).classList.add("active");
-    $("pageTitle").textContent = el.textContent;
+// Navigation
+document.querySelectorAll(".nav-btn").forEach(btn => {
+  btn.onclick = () => {
+    document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+    $("view-" + btn.dataset.view).classList.add("active");
+    $("pageTitle").textContent = btn.textContent;
   };
 });
 
-$("out").onclick = async () => { await sb.auth.signOut(); location.reload(); };
-$("ping").onclick = async () => {
-  const t = Date.now();
-  const { error } = await sb.from("admins").select("user_id").limit(1);
-  $("healthStatus").textContent = error ? "Error" : `Connected (${Date.now()-t} ms)`;
+// Mobile menu
+const sidebar = $("sidebar");
+const backdrop = $("backdrop");
+$("menuBtn").onclick = () => {
+  sidebar.classList.toggle("open");
+  backdrop.classList.toggle("show");
+};
+backdrop.onclick = () => {
+  sidebar.classList.remove("open");
+  backdrop.classList.remove("show");
 };
 
-(async () => { if (await isAdmin()) showApp(); })();
+$("signOutBtn").onclick = async () => {
+  await sb.auth.signOut();
+  location.reload();
+};
+
+$("pingBtn").onclick = async () => {
+  const t = Date.now();
+  const { error } = await sb.from("admins").select("user_id").limit(1);
+  $("healthStatus").textContent = error ? "Error connecting" : `Connected (${Date.now() - t} ms)`;
+};
+
+// Auto-login check
+(async () => {
+  if (await isAdmin()) showApp();
+})();
 </script>
 </body>
 </html>
