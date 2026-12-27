@@ -1,0 +1,21 @@
+(()=>{'use strict';
+const specs={petrol:[['special95','Special 95'],['super98','Super 98'],['eplus91','E-Plus 91'],['diesel','Diesel']],gold:[['24k','24K Gold'],['22k','22K Gold'],['18k','18K Gold'],['silver','Silver']]};
+const stores={petrol:'hiveFuelChoice',gold:'hiveMetalChoice'};
+for(const kind of Object.keys(specs)){
+ const card=document.querySelector('#brain .hive-intel-card[data-intel="'+kind+'"]');if(!card)continue;
+ const value=card.querySelector('.intel-value')||[...card.querySelectorAll('b')].find(el=>/AED/.test(el.textContent));
+ const select=document.createElement('select');select.className='hive-v221-select';select.setAttribute('aria-label',kind==='petrol'?'Fuel type':'Metal type');
+ for(const [id,label] of specs[kind]){const o=document.createElement('option');o.value=id;o.textContent=label;select.append(o)}
+ const saved=localStorage.getItem(stores[kind]);select.value=specs[kind].some(x=>x[0]===saved)?saved:specs[kind][0][0];
+ const hint=document.createElement('small');hint.className='hive-v221-status';card.append(select,hint);
+ let request=0;
+ async function update(){const current=++request;localStorage.setItem(stores[kind],select.value);if(value)value.textContent='Loading…';hint.textContent='Checking source';
+ try{const response=await fetch('/api/brain-prices?type='+(kind==='petrol'?'fuel':'metal')+'&grade='+encodeURIComponent(select.value));const data=await response.json();if(current!==request)return;
+ if(!response.ok||!Number.isFinite(Number(data.price))||Number(data.price)<=0)throw Error('unavailable');
+ if(value)value.textContent='AED '+Number(data.price).toFixed(2);hint.textContent=(kind==='petrol'?'December 2026 reference':'Spot reference')+' · '+data.unit+(data.updatedAt?' · '+new Date(data.updatedAt).toLocaleDateString():'');
+ }catch{if(current!==request)return;if(value)value.textContent='Rate unavailable';hint.textContent='Source not connected or unavailable';}}
+ select.addEventListener('click',e=>{e.stopPropagation();e.preventDefault()});select.addEventListener('change',e=>{e.stopPropagation();update()});
+ card.addEventListener('click',e=>{if(e.target===select||select.contains(e.target))e.preventDefault()});
+ update();
+}
+})();

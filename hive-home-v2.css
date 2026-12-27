@@ -12,3 +12,38 @@
 #home input:focus-visible,#planner input:focus-visible,#vault input:focus-visible{outline:2px solid #22d3ee;outline-offset:2px}
 [data-theme=light] #home .hive-v22-hero{border:1px solid #83c7e0}
 @media(max-width:365px){#home .hive-v22-hero{min-height:128px}#home .hive-v22-hero .hive-v22-copy{max-width:53%}}
+
+/* V2.2.1 single integrated greeting hero */
+#home .hive-v22-hero{display:none!important}
+#home .greet{position:relative;min-height:190px;display:flex;align-items:center;padding:22px 42% 20px 14px;overflow:hidden;border-radius:22px;background:linear-gradient(90deg,#031126 0%,#031126e8 35%,#03112638 78%),url('./home-hero.png') right center/cover no-repeat}
+#home .greet .bot{display:none!important}
+#home .greet h1{font-size:clamp(1.4rem,5vw,2rem);line-height:1.13;margin:0 0 8px}
+#home .greet .sub{font-size:.82rem;line-height:1.35;margin:4px 0;color:#d4e7f6}
+#home .hive-v22-copy{display:none}
+#home .hive-v22-hero+ .greet{margin-top:0}
+#home .hive-v22-hero{margin:0}
+#home .hive-v221-select{display:block;max-width:100%;width:100%;margin-top:3px;background:#102849;color:#e8f8ff;border:1px solid #287ea0;border-radius:9px;padding:5px;font-size:12px}
+#brain .hive-intel-card[data-intel=petrol],#brain .hive-intel-card[data-intel=gold]{cursor:default}
+#brain .hive-intel-card .hive-v221-status{font-size:11px;color:#a7c2d6}
+@media(max-width:390px){#home .greet{min-height:165px;padding-right:37%;background-position:62% center}#home .greet h1{font-size:1.35rem}}
+[data-theme=light] #home .greet h1{color:#fff}
+
+/* Compact Home V2.2.2: single user-approved robot and skyline */
+#home .hive-v22-hero{display:none!important}
+#home .greet{min-height:155px!important;margin:6px 0 10px!important;padding:16px 43% 16px 12px!important;background:linear-gradient(90deg,#031126 0%,#031126f5 32%,#03112620 78%),url('./hive-home-reference.jpg') 68% center/cover no-repeat!important;border-radius:18px!important}
+#home .greet .bot{display:none!important}
+#home .greet h1{font-size:clamp(1.25rem,5vw,1.7rem)!important;line-height:1.15!important}
+#home .greet .sub{font-size:.75rem!important;line-height:1.25!important;margin:3px 0!important}
+#home .hero{padding:12px!important;margin:0 0 10px!important;border-radius:20px!important}
+#home .hero .voice-hint{font-size:.76rem;margin:0 0 7px!important}
+#home .hero #mic{width:54px!important;height:54px!important;min-width:54px!important;box-shadow:none!important}
+#home .hero .chips{gap:5px!important;margin-top:7px!important}
+#home .hero .chips button{font-size:.73rem!important;padding:7px 9px!important}
+#home .cards{margin:8px 0!important;gap:8px!important}
+#home .cards button{min-height:78px!important;padding:10px!important}
+#home .box{margin:9px 0!important;padding:12px!important}
+#home .daily-stats{margin:8px 0!important}
+#home .daily-stats button{padding:9px 5px!important}
+#home #next{margin:8px 0!important}
+#home{padding-bottom:calc(150px + env(safe-area-inset-bottom,0px))!important}
+@media(max-width:380px){#home .greet{padding-right:40%!important;background-position:64% center!important}#home .greet h1{font-size:1.2rem!important}}
