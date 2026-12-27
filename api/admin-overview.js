@@ -32,12 +32,40 @@ export default async function handler(req, res) {
     }
     const today=new Date().toISOString().slice(0,10);
     const list=users.map(u=>({id:u.id,email:u.email||'',createdAt:u.created_at||null,lastSignInAt:u.last_sign_in_at||null,confirmed:!!u.email_confirmed_at}));
+    // Read-only telemetry: these are usage-event records, not provider billing totals.
+    // Limit and flag partial results rather than reporting misleading complete counts.
     let ai=null;
-    // Optional events: no guessed provider breakdowns or quota percentages.
     try {
-      const events=await get(`${base}/rest/v1/usage_events?select=event_type,success,created_at&created_at=gte.${today}T00%3A00%3A00Z&limit=1000`);
-      if(Array.isArray(events)) ai={eventsRetrieved:events.length,partial:events.length===1000,byType:events.reduce((a,e)=>{const k=String(e.event_type||'unknown').slice(0,50);a[k]=(a[k]||0)+1;return a;},{})};
-    } catch { /* absence is explicitly reported */ }
+      const days=[];
+      for(let n=6;n>=0;n--){const d=new Date(Date.now()-n*86400000).toISOString().slice(0,10);days.push({date:d,total:0,success:0,failed:0});}
+      const startDate=days[0].date;
+      let events=[],partial=false;
+      for(let page=0;page<5;page++){
+        const url=`${base}/rest/v1/usage_events?select=event_type,success,created_at&created_at=gte.${startDate}T00%3A00%3A00Z&order=created_at.asc&limit=1000&offset=${page*1000}`;
+        const batch=await get(url);
+        if(!Array.isArray(batch)) throw Error('invalid usage records');
+        events.push(...batch);
+        if(batch.length<1000) break;
+        if(page===4) partial=true;
+      }
+      const types={};
+      for(const e of events){
+        const date=typeof e.created_at==='string'?e.created_at.slice(0,10):'';
+        const day=days.find(x=>x.date===date);
+        if(!day)continue;
+        day.total++;
+        if(e.success===true)day.success++;
+        if(e.success===false)day.failed++;
+        const type=typeof e.event_type==='string'&&e.event_type.trim()?e.event_type.trim().slice(0,60):'unclassified';
+        types[type]=(types[type]||0)+1;
+      }
+      ai={available:true,days,types,partial,total:days.reduce((n,d)=>n+d.total,0),
+          today:days[6].total,failedToday:days[6].failed,
+          providerBreakdown:'not_recorded',note:'Counts represent stored usage_events rows, not Gemini/Groq API billing totals.'};
+    } catch(e){
+      console.warn('usage events unavailable:',e.message);
+      ai={available:false,note:'Usage event records are unavailable or have a different schema.'};
+    }
     return res.status(200).json({totalUsers:list.length,newToday:list.filter(u=>u.createdAt?.slice(0,10)===today).length,users:list,ai,generatedAt:new Date().toISOString(),timezone:'UTC'});
   } catch(e) { console.error('admin overview failed:',e.message);return res.status(503).json({error:'Admin data temporarily unavailable'}); }
 }
