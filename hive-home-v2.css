@@ -47,3 +47,17 @@
 #home #next{margin:8px 0!important}
 #home{padding-bottom:calc(150px + env(safe-area-inset-bottom,0px))!important}
 @media(max-width:380px){#home .greet{padding-right:40%!important;background-position:64% center!important}#home .greet h1{font-size:1.2rem!important}}
+
+/* V2.2.4 mobile Home input alignment */
+#home .hero{max-width:100%!important;box-sizing:border-box!important;overflow:hidden!important}
+#home .hero #askform{display:flex!important;flex:1 1 0!important;min-width:0!important;width:auto!important;max-width:100%!important}
+#home .hero #ask{min-width:0!important;width:100%!important;flex:1 1 0!important}
+#home .hero #askform button{flex:0 0 43px!important;width:43px!important;min-width:43px!important}
+#home .hero #mic{flex:0 0 52px!important;min-width:52px!important}
+#home .hero .chips{display:flex!important;flex-wrap:wrap!important;justify-content:center!important;overflow:visible!important}
+#home .hero .chips button{flex:0 1 auto!important;max-width:100%!important;white-space:normal!important}
+#home .hero .voice-hint{display:none!important}
+#brain .hive-v221-select{font-size:13px!important;color:#fff!important;-webkit-text-fill-color:#fff!important;appearance:auto!important;min-height:34px!important;padding:5px 7px!important;background:#102849!important}
+#brain .hive-intel-card .intel-top small{font-size:.72rem!important}
+#brain #hiveBrainLivingCanvas{opacity:1!important;z-index:0!important;mix-blend-mode:screen}
+#home .hive-robot-clock{position:absolute;z-index:3;left:57%;top:33%;transform:rotate(-4deg);font-size:clamp(13px,3.4vw,20px);font-family:ui-monospace,monospace;font-weight:800;letter-spacing:1px;color:#7ffbff;text-shadow:0 0 6px #0cefff,0 0 10px #0cefff;background:#071c32ed;border-radius:6px;padding:2px 4px;pointer-events:none}

@@ -382,7 +382,7 @@ async function load() {
   ]);
   if (r.error) say(r.error.message); else rows = r.data;
   if (t.error) say("Tasks: " + t.error.message); else tasks = t.data;
-  const up = rows.filter(x => daysLeft(x) >= 0);
+  const up = rows.filter(x => !x.completed_at && daysLeft(x) >= 0);
     renderDaily();
   reminder(up[0]);
   const soon = up.filter(x => daysLeft(x) <= 30).length; $("due").textContent = soon; $("due").hidden = !soon;
@@ -410,11 +410,11 @@ function glance() {
   const week = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 6).toLocaleDateString("en-CA");
   const month = new Date(now.getFullYear(), now.getMonth() + 1, 0).toLocaleDateString("en-CA");
   const soon = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 30).toLocaleDateString("en-CA");
-  const dates = [...tasks.filter(t => !t.done).map(t => t.due_date), ...rows.map(r => r.expiry_date)];
+  const dates = [...tasks.filter(t => !t.done).map(t => t.due_date), ...rows.filter(r => !r.completed_at).map(r => r.expiry_date)];
   const upTo = end => dates.filter(d => d && d >= from && d <= end).length;
   $("gWeek").textContent = upTo(week);
   $("gMonth").textContent = upTo(month);
-  const fees = rows.filter(r => r.expiry_date >= from && r.expiry_date <= soon).reduce((a, r) => a + Number(r.estimated_fee_aed || 0), 0);
+  const fees = rows.filter(r => !r.completed_at && r.expiry_date >= from && r.expiry_date <= soon).reduce((a, r) => a + Number(r.estimated_fee_aed || 0), 0);
   $("gFees").textContent = Math.round(fees).toLocaleString("en-AE");
 }
 
@@ -521,7 +521,7 @@ function localAnswer(q, tasks, rows, now = new Date()) {
   const inRange = d => d && d >= from && d <= to;
   const date = d => d.split("-").reverse().join("/");
   const t = wantTasks ? tasks.filter(x => !x.done && inRange(x.due_date)).sort((a, b) => (a.due_date + (a.due_time || "")).localeCompare(b.due_date + (b.due_time || ""))) : [];
-  const r = wantRenewals ? rows.filter(x => inRange(x.expiry_date)).sort((a, b) => a.expiry_date.localeCompare(b.expiry_date)) : [];
+  const r = wantRenewals ? rows.filter(x => !x.completed_at && inRange(x.expiry_date)).sort((a, b) => a.expiry_date.localeCompare(b.expiry_date)) : [];
 
   const lines = [label + ":"];
   t.forEach(x => lines.push(`• Task: ${x.title}, ${date(x.due_date)}${x.due_time ? " " + x.due_time.slice(0, 5) : ""}`));
@@ -531,7 +531,7 @@ function localAnswer(q, tasks, rows, now = new Date()) {
     const missing = r.filter(x => x.estimated_fee_aed == null).length;
     lines.push(`Total: AED ${Math.round(r.reduce((a, x) => a + Number(x.estimated_fee_aed || 0), 0) * 100) / 100}` + (missing ? ` (${missing} without a fee)` : ""));
   }
-  return lines.join("\n") + "\n\nAnswered on your phone, no AI used.";
+  return lines.join("\n");
 }
 
 async function chat(text) {
@@ -544,7 +544,7 @@ async function chat(text) {
     const local = localAnswer(text, tasks, rows);
     if (local) { wait.textContent = local; history.push({ role: "model", text: local }); return; }
     const context = "Tasks:\n" + tasks.filter(t => !t.done).slice(0, 30).map(t => `- ${t.title} ${t.due_date || ""} ${t.due_time || ""}`).join("\n") +
-      "\nRenewals:\n" + rows.slice(0, 30).map(r => `- ${r.title}, expires ${r.expiry_date}`).join("\n");
+      "\nRenewals:\n" + rows.filter(r => !r.completed_at).slice(0, 30).map(r => `- ${r.title}, expires ${r.expiry_date}`).join("\n");
     const { data: { session } } = await sb.auth.getSession();
     const res = await fetch("/api/chat", { method: "POST",
       headers: { "Content-Type": "application/json", Authorization: "Bearer " + session?.access_token },
@@ -558,7 +558,7 @@ async function chat(text) {
 
 function search() {
   const q = $("search").value.toLowerCase();
-  draw($("list"), rows.filter(r => (r.title + " " + (r.family_member || "")).toLowerCase().includes(q)));
+  draw($("list"), rows.filter(r => !r.completed_at && (r.title + " " + (r.family_member || "")).toLowerCase().includes(q)));
 }
 
 function draw(list, items) {
@@ -573,6 +573,8 @@ function draw(list, items) {
     el("strong", r.title, b);
     el("p", [r.expiry_date.split("-").reverse().join("/"), r.family_member, r.estimated_fee_aed != null ? "AED " + r.estimated_fee_aed : ""].filter(Boolean).join(" · "), b);
     el("button", "Edit", b).onclick = () => editRenewal(r);
+    const finish = el("button", "Complete", b); finish.type="button";
+    finish.onclick=async()=>{if(!confirm("Mark this renewal completed? It will leave active reminders."))return;finish.disabled=true;const {error}=await sb.from("renewals").update({completed_at:new Date().toISOString()}).eq("id",r.id);if(error){say(error.message);finish.disabled=false;}else await load();};
     el("button", "Add reminders", b).onclick = () => calendar(r);
     el("button", "Delete", b).onclick = async () => {
       if (!confirm("Delete " + r.title + "?")) return;
@@ -874,4 +876,5 @@ $("alarmReady").onclick = () => { try { localStorage.setItem("hive-alarm-ok", "1
 <script src="./hive-combined.js" defer></script><script defer src="./hive-home-v2.js"></script>
 <script defer src="./brain-layout-neural.js"></script>
 <script defer src="./hive-fuel-metal.js"></script>
+<script defer src="./hive-v224-ux.js"></script>
 </body></html>

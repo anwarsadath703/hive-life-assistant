@@ -7,14 +7,14 @@ for(const kind of Object.keys(specs)){
  const select=document.createElement('select');select.className='hive-v221-select';select.setAttribute('aria-label',kind==='petrol'?'Fuel type':'Metal type');
  for(const [id,label] of specs[kind]){const o=document.createElement('option');o.value=id;o.textContent=label;select.append(o)}
  const saved=localStorage.getItem(stores[kind]);select.value=specs[kind].some(x=>x[0]===saved)?saved:specs[kind][0][0];
- const hint=document.createElement('small');hint.className='hive-v221-status';card.append(select,hint);
+ const hint=document.createElement('small');hint.className='hive-v221-status';card.append(select,hint);const subtitle=card.querySelector(".intel-top small");const labels={petrol:" · AED/L",gold:" · AED/gram"};const updateLabel=()=>{if(subtitle)subtitle.textContent=select.selectedOptions[0].textContent+labels[kind]};updateLabel();
  let request=0;
  async function update(){const current=++request;localStorage.setItem(stores[kind],select.value);if(value)value.textContent='Loading…';hint.textContent='Checking source';
  try{const response=await fetch('/api/brain-prices?type='+(kind==='petrol'?'fuel':'metal')+'&grade='+encodeURIComponent(select.value));const data=await response.json();if(current!==request)return;
  if(!response.ok||!Number.isFinite(Number(data.price))||Number(data.price)<=0)throw Error('unavailable');
  if(value)value.textContent='AED '+Number(data.price).toFixed(2);hint.textContent=(kind==='petrol'?'December 2026 reference':'Spot reference')+' · '+data.unit+(data.updatedAt?' · '+new Date(data.updatedAt).toLocaleDateString():'');
  }catch{if(current!==request)return;if(value)value.textContent='Rate unavailable';hint.textContent='Source not connected or unavailable';}}
- select.addEventListener('click',e=>{e.stopPropagation();e.preventDefault()});select.addEventListener('change',e=>{e.stopPropagation();update()});
+ select.addEventListener('click',e=>{e.stopPropagation()});select.addEventListener('change',e=>{e.stopPropagation();updateLabel();update()});
  card.addEventListener('click',e=>{if(e.target===select||select.contains(e.target))e.preventDefault()});
  update();
 }
