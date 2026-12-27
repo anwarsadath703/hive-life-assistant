@@ -7,10 +7,12 @@ export default async function handler(req, res) {
   if (!base||!secret) return res.status(503).json({error:'Admin backend not configured'});
   const token=/^Bearer (.+)$/i.exec(req.headers.authorization||'')?.[1];
   if (!token || token.length>8192) return res.status(401).json({error:'Sign in required'});
-  const headers={apikey:secret,Authorization:`Bearer ${secret}`};
+  // New sb_secret keys are API keys, not JWTs. Legacy service_role is a JWT.
+  const headers={apikey:secret};
+  if (!secret.startsWith('sb_secret_')) headers.Authorization=`Bearer ${secret}`;
   const get=async (url, extra={})=>{
     const r=await fetch(url,{headers:{...headers,...extra},signal:AbortSignal.timeout(8000)});
-    if(!r.ok) throw new Error(`upstream ${r.status}`);
+    if(!r.ok) throw new Error(`upstream ${r.status} at ${new URL(url).pathname}`);
     return r.json();
   };
   try {
