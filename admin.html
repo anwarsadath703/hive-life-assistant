@@ -55,13 +55,13 @@ svg{width:100%;height:auto;display:block}
 </style><link rel="stylesheet" href="./hive-neural.css">
 <link rel="stylesheet" href="./admin-light-fix.css">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<style>html:not(.hive-admin-authorized) main{display:none!important}#hiveAdminGate{position:relative;z-index:2;max-width:420px;margin:12vh auto;padding:24px;background:var(--card);border:1px solid var(--teal);border-radius:18px;color:var(--ink)}#hiveAdminGate[hidden]{display:none!important}#hiveAdminGate label{display:block;margin:12px 0 5px}#hiveAdminGate input{width:100%}#hiveAdminGate button{margin-top:12px}#hiveGateMessage{margin-top:12px;color:var(--warn)}.hive-admin-authorized #hiveAdminSignOut{display:inline-block}#hiveAdminSignOut{display:none;position:relative;z-index:3}</style>
-</head><body>
+<style>html:not(.hive-admin-authorized) main{display:none!important}#hiveAdminGate{position:relative;z-index:2;max-width:420px;margin:12vh auto;padding:24px;background:var(--card);border:1px solid var(--teal);border-radius:18px;color:var(--ink)}#hiveAdminGate[hidden]{display:none!important}#hiveAdminGate label{display:block;margin:12px 0 5px}#hiveAdminGate input{width:100%}#hiveAdminGate button{margin-top:12px}#hiveGateMessage{margin-top:12px;color:var(--warn)}.hive-admin-authorized #hiveAdminSignOut,.hive-admin-authorized #hiveAdminRefresh{display:inline-block!important}#hiveAdminSignOut{display:none;position:relative;z-index:3}</style>
+<style>.hive-ai-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin:20px 0;align-items:end}.hive-ai-day{min-width:0;text-align:center;font-size:.75rem}.hive-ai-day b{display:block;font-size:.8rem}.hive-ai-track{height:90px;background:rgba(71,137,181,.15);border-radius:6px;display:flex;align-items:flex-end;overflow:hidden}.hive-ai-fill{width:100%;background:#20d3e7;border-radius:6px 6px 0 0;min-height:0}.hive-ai-day small{font-size:.65rem}#hiveAdminRefresh{margin:0 8px 10px 0;position:relative;z-index:3}</style></head><body>
 <canvas id="neural"></canvas>
-<section id="hiveAdminGate"><h1>⬢ HIVE_ Admin</h1><p>Sign in with an authorized administrator account.</p><form id="hiveLoginForm"><label for="hiveLoginEmail">Email</label><input id="hiveLoginEmail" type="email" autocomplete="username" required><label for="hiveLoginPassword">Password</label><input id="hiveLoginPassword" type="password" autocomplete="current-password" required><button class="main" type="submit">Sign in securely</button></form><p id="hiveGateMessage" role="status">Checking session…</p></section><main><button id="hiveAdminSignOut" type="button">Sign out</button>
+<section id="hiveAdminGate"><h1>⬢ HIVE_ Admin</h1><p>Sign in with an authorized administrator account.</p><form id="hiveLoginForm"><label for="hiveLoginEmail">Email</label><input id="hiveLoginEmail" type="email" autocomplete="username" required><label for="hiveLoginPassword">Password</label><input id="hiveLoginPassword" type="password" autocomplete="current-password" required><button class="main" type="submit">Sign in securely</button></form><p id="hiveGateMessage" role="status">Checking session…</p></section><main><button id="hiveAdminSignOut" type="button">Sign out</button><button id="hiveAdminRefresh" type="button" style="display:none">Refresh data</button>
 <div id="dash">
 <header><h1><i>⬢</i> HIVE_ Admin</h1><button id="theme" aria-label="Switch light or dark">🌙</button></header>
-<p class="note">Improved model · sample data only</p>
+<p class="note">Live account data · other metrics shown only when tracked</p>
 <div id="status"><b class="warn">1 alert:</b> Gemini has used 82% of today’s limit.</div>
 <nav role="tablist">
   <button data-t="over" aria-selected="true">Overview</button>
@@ -74,51 +74,24 @@ svg{width:100%;height:auto;display:block}
 
 <section id="over">
   <div class="grid">
-    <div class="card"><small>Total users</small><b class="n">25</b><div class="trend up">+3 this week</div></div>
-    <div class="card"><small>Active today</small><b class="n">9</b><div class="trend">18 WAU · 23 MAU</div></div>
-    <div class="card"><small>New today</small><b class="n">2</b><div class="trend up">+2 vs yesterday</div></div>
-    <div class="card"><small>Errors today</small><b class="n warn">3</b><div class="trend">0 critical</div></div>
+    <div class="card"><small>Total users</small><b class="n">—</b><div class="trend">Not tracked</div></div>
+    <div class="card"><small>Active today</small><b class="n">—</b><div class="trend">Not tracked</div></div>
+    <div class="card"><small>New today</small><b class="n">—</b><div class="trend">Not tracked</div></div>
+    <div class="card"><small>Errors today</small><b class="n">—</b><div class="trend">Not tracked</div></div>
   </div>
   <div class="card" style="margin-top:12px">
     <h2>Activity · last 7 days</h2>
-    <svg viewBox="0 0 320 120" role="img" aria-label="Sample chart">
-      <g fill="var(--line)" opacity=".7">
-        <rect x="12" y="78" width="28" height="18"/><rect x="56" y="62" width="28" height="34"/>
-        <rect x="100" y="68" width="28" height="28"/><rect x="144" y="48" width="28" height="48"/>
-        <rect x="188" y="40" width="28" height="56"/><rect x="232" y="44" width="28" height="52"/>
-        <rect x="276" y="22" width="28" height="74"/>
-      </g>
-      <polyline points="26,60 70,46 114,52 158,32 202,24 246,28 290,10" fill="none" stroke="var(--teal)" stroke-width="2.5" stroke-linecap="round"/>
-      <text x="12" y="112" font-size="10" fill="var(--soft)">Bars: new users · Line: daily active</text>
-    </svg>
-    <div class="row"><span>7-day retention</span><b class="ok">48%</b></div>
-    <div class="row"><span>Avg tasks per active user</span><b>6.4</b></div>
+    <p class="soft">Daily active user chart not tracked yet.</p>
+    <div class="row"><span>7-day retention</span><b class="ok">Not tracked</b></div>
+    <div class="row"><span>Avg tasks per active user</span><b>Not tracked</b></div>
   </div>
   <div class="card activity">
     <h2>Recent activity</h2>
-    <div class="row"><span>New signup · maya@example.com</span><small>2m ago</small></div>
-    <div class="row"><span>Document extracted · visa</span><small>14m ago</small></div>
-    <div class="row"><span>AI limit near · Gemini</span><small>1h ago</small></div>
+    <p class="soft">Recent activity feed not connected.</p>
   </div>
 </section>
 
-<section id="ai" hidden>
-  <div class="grid" style="margin-bottom:12px">
-    <div class="card"><h2>AI requests</h2><div class="donut" style="--p:97%"><div><span><b>422</b>today</span></div></div><p class="key"><i>● Gemini 410</i><br><em>● Groq 12</em></p></div>
-    <div class="card"><h2>Extractions</h2><div class="donut" style="--p:95%"><div><span><b>121</b>today</span></div></div><p class="key"><i>● Success 115</i><br><em>● Failed 6</em></p></div>
-  </div>
-  <div class="card"><h2>Daily limits</h2>
-    <div>Gemini <b class="warn">410 / 500</b></div><div class="bar"><span style="width:82%;background:var(--warn)"></span></div>
-    <div>Groq <b>12 / 100</b></div><div class="bar"><span style="width:12%"></span></div>
-    <small>Limits are set by you. Not live provider quota.</small>
-  </div>
-  <div class="card"><h2>By feature</h2>
-    <div class="row"><span>Brain chats</span><b>301</b></div>
-    <div class="row"><span>Local answers (no AI)</span><b class="ok">146</b></div>
-    <div class="row"><span>Limit reached</span><b class="warn">4</b></div>
-    <div class="row"><span>Failover to Groq</span><b>12</b></div>
-  </div>
-</section>
+<section id="ai" hidden><div class="card"><h2>AI activity</h2><p>Loading verified usage records…</p></div></section>
 
 <section id="users" hidden>
   <div class="card">
