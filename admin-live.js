@@ -29,7 +29,7 @@ const unavailable=()=>{
 };
 function drawUsers(){
   const q=($('q')?.value||'').trim().toLowerCase();const list=$('list');list.replaceChildren();
-  const matches=directory.filter(u=>u.email.toLowerCase().includes(q)||u.id.toLowerCase().includes(q)).slice(0,100);
+  const matches=directory.filter(u=>String(u.email||'').toLowerCase().includes(q)||String(u.id||'').toLowerCase().includes(q)).slice(0,100);
   for(const u of matches){const row=document.createElement('div');row.className='row';const t=document.createElement('span');t.textContent=u.email||'(no email)';const detail=document.createElement('small');detail.textContent=`Joined ${u.createdAt?.slice(0,10)||'unknown'} · Last sign-in ${u.lastSignInAt?.slice(0,10)||'unknown'}`;t.append(document.createElement('br'),detail);row.append(t);list.append(row);}
   if(!matches.length)list.textContent='No matching accounts.';
   $('msg').textContent=`Showing ${matches.length} of ${directory.length} registered accounts.`;
@@ -91,6 +91,7 @@ async function load(){
   if(cards[2])cards[2].textContent=String(data.newToday);
   replace('#status',`Verified admin · Updated ${new Date(data.generatedAt).toLocaleString()} · registrations counted in UTC`);
   const note=document.querySelector('.note');if(note)note.textContent='Verified registration data · Other metrics require tracking';
+  drawUsers();
   renderAI(data.ai);
   const refresh=$('hiveAdminRefresh');if(refresh)refresh.disabled=false;
 
