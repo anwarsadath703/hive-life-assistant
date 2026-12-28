@@ -11,3 +11,14 @@
 #brain [data-intel="petrol"] .hive-choice-wrap select,#brain [data-intel="gold"] .hive-choice-wrap select{box-sizing:border-box!important;width:100%!important;min-width:0!important;min-height:42px!important;padding:7px 10px!important;font-size:.76rem!important;border-radius:11px!important}
 #brain [data-intel="petrol"] .hive-v221-status,#brain [data-intel="gold"] .hive-v221-status{min-height:12px!important;line-height:1.2!important;margin:0!important}
 @media(max-width:375px){#brain [data-intel="petrol"],#brain [data-intel="gold"]{padding:12px 10px 16px!important}#brain [data-intel="petrol"] .hive-choice-wrap,#brain [data-intel="gold"] .hive-choice-wrap{grid-template-columns:39px minmax(0,1fr)!important;gap:5px!important}}
+
+/* Final: compact clean greeting, neural styling isolated to Emergency */
+#home .greet.hive-new-brain-home{min-height:170px!important;padding-top:13px!important;padding-bottom:13px!important}
+#home .hive-home-brain-canvas{display:none!important}
+#home .hive-home-brain-image{height:88%!important;top:6%!important}
+#home .hive-emergency-card{position:relative;isolation:isolate;overflow:hidden}
+#home .hive-emergency-card:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.25;background:radial-gradient(circle at 13% 20%,#64eeff 0 2px,transparent 3px),radial-gradient(circle at 40% 76%,#69edff 0 2px,transparent 3px),radial-gradient(circle at 78% 25%,#ae77ff 0 2px,transparent 3px),linear-gradient(24deg,transparent 26%,#25ccf544 26.2%,transparent 26.6%),linear-gradient(145deg,transparent 52%,#9365ed55 52.2%,transparent 52.6%)}
+#home .hive-emergency-card>*{position:relative;z-index:1}
+#brain [data-intel="petrol"],#brain [data-intel="gold"]{height:auto!important;min-height:300px!important;overflow:visible!important;padding-bottom:22px!important;display:flex!important;flex-direction:column!important}
+#brain [data-intel="petrol"] .hive-choice-wrap,#brain [data-intel="gold"] .hive-choice-wrap{margin-top:auto!important;flex-shrink:0!important}
+#brain [data-intel="petrol"] select,#brain [data-intel="gold"] select{min-height:44px!important}
