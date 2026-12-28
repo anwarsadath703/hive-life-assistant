@@ -6,7 +6,7 @@
 #home .hive-em-neural .hive-em-floating-brain{display:none!important}
 /* Two larger equal-sized circuit brains on one shared figure-eight path. */
 #home .greet.hive-new-brain-home{position:relative!important;isolation:isolate!important;overflow:hidden!important}
-#home .greet.hive-new-brain-home .hive-infinity-brain{position:absolute!important;inset:auto!important;left:calc(50% - min(14%,58px))!important;top:calc(50% - min(14vw,50px))!important;width:min(28%,116px)!important;height:min(28vw,100px)!important;object-fit:contain!important;max-width:none!important;z-index:1!important;opacity:.76!important;pointer-events:none!important;filter:drop-shadow(0 0 9px #665bff88)!important;animation:none!important;transition:none!important;will-change:transform}
+#home .greet.hive-new-brain-home .hive-infinity-brain{position:absolute!important;inset:auto!important;left:calc(50% - min(17.5%,72.5px))!important;top:calc(50% - min(17.5vw,62.5px))!important;width:min(35%,145px)!important;height:min(35vw,125px)!important;object-fit:contain!important;max-width:none!important;z-index:1!important;opacity:.76!important;pointer-events:none!important;filter:drop-shadow(0 0 9px #665bff88)!important;animation:none!important;transition:none!important;will-change:transform}
 #home .greet.hive-new-brain-home .hive-infinity-second{opacity:.64!important}
 #home .greet.hive-new-brain-home>div{position:relative!important;z-index:3!important}
 @media(prefers-reduced-motion:reduce){#home .greet.hive-new-brain-home .hive-infinity-brain{will-change:auto!important}}
@@ -15,3 +15,7 @@
 #brain [data-intel="petrol"] .hive-choice-wrap,#brain [data-intel="gold"] .hive-choice-wrap{margin:auto 0 0!important;flex-shrink:0!important;display:grid!important;grid-template-columns:42px minmax(0,1fr)!important;gap:6px!important;align-items:center!important;width:100%!important}
 #brain [data-intel="petrol"] .hive-choice-wrap select,#brain [data-intel="gold"] .hive-choice-wrap select{box-sizing:border-box!important;width:100%!important;min-height:42px!important;height:42px!important;margin:0!important}
 #brain [data-intel="petrol"] .hive-v221-status,#brain [data-intel="gold"] .hive-v221-status{display:none!important}
+
+/* Override older forced card heights, remove selector auto-push and wasted space. */
+#brain [data-intel="petrol"],#brain [data-intel="gold"]{height:238px!important;min-height:0!important;max-height:238px!important;padding-bottom:14px!important;gap:5px!important;justify-content:flex-start!important;overflow:hidden!important}
+#brain [data-intel="petrol"] .hive-choice-wrap,#brain [data-intel="gold"] .hive-choice-wrap{margin-top:6px!important;margin-bottom:0!important;flex-shrink:0!important}
