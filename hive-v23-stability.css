@@ -1,0 +1,8 @@
+/* V2.3 visual regression corrections; preserve current page layout */
+#brain .hive-brain-heading + img, #brain > img.hive-brain-logo:not(.hive-brain-heading img){display:none!important}
+#brain .hive-brain-heading{display:flex;align-items:center;gap:12px}
+#brain .hive-brain-heading .hive-brain-logo{width:72px;height:72px;object-fit:contain;flex:none}
+#home .hero button, #home .hero input{min-width:0}
+#home .hero .speak, #home .hero [class*="speak"]{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:2px;line-height:1.1;overflow:hidden}
+#home .hero .speak .emoji, #home .hero [class*="speak"] .emoji{display:none!important}
+#home .hive-robot-clock{font-size:clamp(10px,2.8vw,16px)!important;letter-spacing:0!important;max-width:22%!important;overflow:hidden;white-space:nowrap}
