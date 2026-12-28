@@ -1,0 +1,846 @@
+<!doctype html>
+<html lang="en"><head><meta name="MSRAI_Label_c3feb43e-95d4-42a1-ae97-85d136991a95_AI_Disclosure" content="Made with AI">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="HIVE_">
+<meta name="theme-color" content="#020d24">
+<link rel="manifest" href="/manifest.json">
+<link rel="apple-touch-icon" href="/icon-192.png">
+<script>
+(function () {
+  var t; try { t = localStorage.getItem("hive-theme"); } catch (e) {}
+  document.documentElement.dataset.theme = t || (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+})();
+</script>
+<title>HIVE_ Life Assistant</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{--bg:#0c1522;--card:#142235;--ink:#eef3ff;--soft:#9db0c2;--blue:#43dfc4;--line:#2a3d52;--red:#ff6b6b;--amber:#ffc14d;--green:#4fd1a1;color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.45 -apple-system,system-ui,sans-serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+main{max-width:480px;margin:auto;padding:20px 16px 40px}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+.logo{font-size:1.5rem;font-weight:800}.logo i{color:var(--blue);font-style:normal}
+.logo small{display:block;font-size:.7rem;color:var(--soft);font-weight:400}
+h1{font-size:1.9rem;line-height:1.15;margin-bottom:14px}
+input,textarea,select,button{font:inherit;width:100%;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:13px;margin-top:10px}
+textarea{min-height:110px}
+button{cursor:pointer;font-weight:600}
+.main{background:var(--blue);border-color:var(--blue);color:#04101f}
+.link{width:auto;background:none;border:0;color:var(--soft);padding:6px;margin:0}
+label{display:block;color:var(--soft);font-size:.85rem;margin-top:12px}label>*{margin-top:4px}
+.item{display:flex;gap:14px;background:var(--card);border-radius:18px;padding:14px;margin-top:12px}
+.days{min-width:66px;text-align:center;font-size:1.8rem;font-weight:800;line-height:1.1}
+.days small{display:block;font-size:.7rem;font-weight:400}
+.item p{color:var(--soft);font-size:.9rem}.item button{width:auto;padding:6px 12px;margin:8px 8px 0 0;font-size:.85rem}
+#msg{min-height:1.4em;margin-top:12px;color:var(--amber)}
+.stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:8px}
+.stats div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;font-size:.75rem;color:var(--soft)}
+.stats b{display:block;font-size:1.7rem;color:var(--ink)}
+main{padding-bottom:110px}
+nav{position:fixed;left:10px;right:10px;bottom:calc(8px + env(safe-area-inset-bottom));max-width:460px;margin:auto;display:flex;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:4px}
+nav button{margin:0;border:0;background:none;color:var(--soft);font-size:.8rem;padding:10px 2px}
+nav button[aria-current=page]{color:var(--blue);background:#1b3448}
+[hidden]{display:none!important}
+body{background:radial-gradient(circle at 50% -5%,#14505a 0,#08131c 42%,#060c13) fixed;color:var(--ink)}
+.orb{width:104px;height:104px;border-radius:50%;margin:0 auto 18px;background:radial-gradient(circle at 32% 26%,#eaffff,#5fd3e0 22%,#146072 58%,#062530);box-shadow:0 0 60px #43dfc466}
+#home h1{text-align:left;font-weight:500;font-size:2rem}
+.ask{display:flex;justify-content:space-between;align-items:center;text-align:left;border-radius:30px;padding:15px 18px;color:var(--soft);font-weight:400;margin:0 0 14px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.tiles button{margin:0;text-align:left;border-radius:20px;padding:16px;background:linear-gradient(150deg,#102331,#14414a);font-size:1rem}
+.tiles span{display:block;font-size:1.6rem;margin-bottom:6px}
+.item,.stats div,nav,.ask{background:#ffffff0d;border:1px solid #ffffff1a;backdrop-filter:blur(14px)}
+nav{background:#0d1d29e6}
+.main{background:linear-gradient(90deg,#a5ecf5,#43c6c9);border:0;border-radius:30px}
+body{background:radial-gradient(circle at 80% 0,#0b4a86 0,#08183a 38%,#050d22) fixed}
+:root{--blue:#22d3ee;--card:#0d1f45;--line:#1f4374}
+#hello{font-size:1.9rem;margin-bottom:2px}#hello b{color:var(--blue)}.sub{color:var(--soft);margin-bottom:14px}
+.hero{border:1px solid #2a6fb0;border-radius:24px;padding:16px;background:linear-gradient(135deg,#0c3f8c,#071a3d);box-shadow:0 0 30px #22d3ee26;margin-bottom:12px}
+.hero div{display:flex;gap:12px;align-items:center}.hero svg{width:92px;flex:none}.hero h2{font-size:1.6rem}.hero p{color:#cfe0ff;font-size:.9rem}
+.hero form{display:flex;gap:6px;background:#f2f8ff;border-radius:30px;padding:5px;margin-top:12px}
+.hero input{margin:0;border:0;background:none;color:#0a1b3d;padding:8px 12px;min-width:0;font-size:16px}
+.hero form button{margin:0;width:44px;flex:none;border-radius:50%;padding:8px;background:var(--blue);border:0;color:#04101f}
+h3{margin:18px 0 8px;font-size:1.1rem}
+.tiles{grid-template-columns:repeat(4,1fr);gap:8px}.tiles button{text-align:center;padding:12px 2px;font-size:.75rem}
+nav button[data-go=none]{background:var(--blue);color:#04101f;border-radius:30px;transform:translateY(-14px);box-shadow:0 0 22px #22d3ee80;font-weight:800}
+nav button[data-go=none]{background:var(--blue);color:#04101f}
+.avatar{width:44px;height:44px;border-radius:50%;margin:0;padding:0;background:#0a84ff;border:0}
+.greet{display:flex;align-items:center}.greet div{flex:1}.greet svg{width:110px;flex:none}
+.chips{display:flex;gap:6px;margin-top:10px}.chips button{margin:0;padding:8px 4px;font-size:.78rem;border-radius:30px;background:#0b2350}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.cards button{margin:0;text-align:left;border-radius:20px;padding:14px;background:linear-gradient(140deg,#0b4a63,#0b2248)}
+.cards button:nth-child(even){background:linear-gradient(140deg,#35268a,#131b52)}
+.cards b{display:block;font-size:1.5rem}.cards small{display:block;color:var(--soft);font-weight:400;font-size:.75rem}
+.box{border:1px solid var(--line);border-radius:20px;padding:4px 14px 12px;margin-top:14px;background:#0a1a3c}
+.task{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid #ffffff14}
+.task input{width:24px;height:24px;margin:0;accent-color:#22d3ee;flex:none}.task span{flex:1}.task small{color:var(--soft)}.task.done span{text-decoration:line-through;color:var(--soft)}
+.task button{width:auto;margin:0;border:0;background:none;color:var(--soft)}
+.two{display:flex;gap:8px}
+.bubble{white-space:pre-wrap;padding:11px 14px;border-radius:18px;margin-top:8px;background:#0d2552;max-width:88%}.bubble.user{margin-left:auto;background:#0b6b86}
+nav button{padding:8px 0;font-size:.72rem}nav span{display:block;font-size:1.25rem}
+/* home v2 */
+body{background:#020d24;background-image:radial-gradient(ellipse at 90% 8%,#0a3560 0,#020d24 40%)}
+header .logo{display:flex;align-items:center;gap:10px;font-size:1.75rem;line-height:1.1}.logo>svg{width:48px}.logo i{display:inline}.logo small{font-size:.8rem}
+.right{display:flex;gap:12px;align-items:center}
+#bell{position:relative;width:40px;margin:0;padding:6px;background:none;border:0;color:#cfe0ff}#bell b{position:absolute;top:0;right:0;background:#ff2d55;color:#fff;border-radius:20px;font-size:.7rem;min-width:18px;line-height:18px}
+.greet{position:relative;min-height:176px;display:block}
+.greet div{position:relative;z-index:2;max-width:70%}.greet img{position:absolute;right:-18px;top:-6px;width:210px;-webkit-mask-image:radial-gradient(ellipse 62% 66% at 55% 52%,#000 62%,transparent 100%);mask-image:radial-gradient(ellipse 62% 66% at 55% 52%,#000 62%,transparent 100%)}
+#home h1#hello{font-weight:800;font-size:2rem;padding-top:18px}#hello b{display:block;color:#eef7ff}
+.greet .sub{font-size:.95rem;max-width:190px}
+.hero{position:relative;z-index:3;margin-top:-6px;padding:12px;border:1.500px solid #22d3ee;box-shadow:0 0 22px #22d3ee66,inset 0 0 30px #22d3ee22;background:#07244acc;display:grid;grid-template-columns:72px 1fr;gap:8px 10px;align-items:center}
+.hero #mic{grid-row:span 2;width:72px;height:72px;border-radius:50%;margin:0;padding:14px;color:#5eeaff;background:#03122b;border:4px solid #0e7fa8;box-shadow:0 0 20px #22d3ee}
+.hero form{display:flex;margin:0;background:#1a3a66;border:1px solid #4a76ad}.hero input{color:#fff}.hero input::placeholder{color:#cfe0ff}
+.hero .chips{margin:0;gap:5px}.chips button{flex:1;padding:8px 2px;font-size:.68rem;white-space:nowrap;border-color:#1b7f9e;background:#06203f}
+.cards button{position:relative;display:flex;align-items:center;gap:8px;padding:16px 10px;min-height:92px;border:1px solid #1b6f94;background:linear-gradient(135deg,#07475e,#062143)}
+.cards button:nth-child(even){border-color:#3b4fb0;background:linear-gradient(135deg,#0c2c78,#0a1a4c)}
+.cards button:last-child{border-color:#6a46c9;background:linear-gradient(135deg,#3b1d8f,#171450)}
+.cards button>svg{width:38px;flex:none;color:#22e6f5}.cards button:last-child>svg{color:#b794ff}
+.cards span{flex:1;font-size:1rem;font-weight:700}.cards small{font-size:.68rem;line-height:1.3}.cards i{font-style:normal;width:26px;height:26px;border:1px solid #5b8fd8;border-radius:50%;text-align:center;line-height:23px;color:#22e6f5;flex:none}
+.box{background:#06183a;border-color:#146c8f}.box .bar{display:flex;justify-content:space-between;align-items:center}.box .bar h3{margin:10px 0}.box .bar h3::before{content:"✓";display:inline-block;width:28px;height:28px;border-radius:50%;background:#22e6f5;color:#04101f;text-align:center;line-height:28px;margin-right:10px}.box .bar button{color:#22e6f5;margin:0}
+.task input{appearance:none;-webkit-appearance:none;border:2px solid #8fb0e6;border-radius:50%;padding:0;background:none}.task input:checked{background:#22e6f5;border-color:#22e6f5}.task input:checked::after{content:"✓";display:block;text-align:center;color:#04101f;font-weight:800;line-height:20px}
+.task small:not(:empty){border:1px solid #2c4a7c;background:#0d2552;border-radius:20px;padding:2px 10px}
+#todayList .task button{display:none}#todayList .task{padding:11px 0}
+.remind{display:flex;align-items:center;gap:12px;margin-top:14px;padding:14px;border-radius:20px;border:1px solid #8b5cf6;background:linear-gradient(110deg,#34157a,#12144a)}
+.remind>svg{width:42px;flex:none;color:#c4a5ff}.remind div{flex:1;min-width:0}.remind small{display:block;color:#c4a5ff}.remind span{display:block;color:#cfe0ff;font-size:.8rem}
+.remind button{width:auto;margin:0;border-radius:30px;background:#1c1552;border-color:#8b5cf6;padding:8px 14px}
+.premium{margin-top:14px;padding:14px 16px;border-radius:20px;border:1px solid #1b9fc4;background:linear-gradient(100deg,#0a2a55,#062040)}.premium b{color:#ffd84d;display:block}.premium span{font-size:.85rem;color:#cfe0ff}
+nav{background:#061a3cf2;border-color:#146c8f}nav button{color:#9fc0ff}nav svg{width:26px;display:block;margin:0 auto 2px}nav button[aria-current=page]{background:none;color:#22e6f5;border-bottom:3px solid #22e6f5;border-radius:0}
+.hero #mic svg{width:100%;height:100%;display:block}
+.bot{position:absolute;right:-18px;top:-6px;width:220px;margin:0}.greet .bot img{position:static;display:block;width:100%}
+#digits{position:absolute;left:55.500%;top:34.500%;width:70px;height:auto;overflow:visible;transform:translate(-50%,-50%) rotate(-14deg);filter:drop-shadow(0 0 2px #22d3ee) drop-shadow(0 0 5px #22d3ee)}
+#digits path,#digits circle{fill:#3fe6fa}
+.blink{animation:blink 2s steps(1,end) infinite}@keyframes blink{50%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.blink{animation:none}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#date{color:#5eeaff;font-weight:600;margin-bottom:2px;font-size:.85rem}
+.item button,.task button{min-height:36px}.card{margin-top:10px;padding:12px 14px;border:1px solid #22d3ee;border-radius:16px;background:#06244a}.card p{color:var(--soft);font-size:.9rem}.card button{margin-top:8px}
+details{margin-top:16px;color:var(--soft);font-size:.9rem}summary{color:var(--ink);padding:10px 0;cursor:pointer}
+.danger{border-color:var(--red);color:var(--red)}
+#taskList .task{flex-wrap:wrap;justify-content:flex-end;gap:6px}#taskList .task span{flex:1 1 calc(100% - 40px);min-width:0;overflow-wrap:anywhere}#taskList .task button{min-width:44px}
+/* light theme: overrides only, dark stays as before */
+#theme{width:40px;margin:0;padding:6px;background:none;border:0;font-size:1.25rem}
+html[data-theme=light]{--bg:#F4F7F9;--card:#fff;--ink:#0F172A;--soft:#475569;--blue:#0e7490;--line:#cbd5e1;--red:#dc2626;--amber:#b45309;--green:#047857;color-scheme:light;background:#F4F7F9}
+[data-theme=light] body{background:#F4F7F9}
+[data-theme=light] #hello b,[data-theme=light] #date,[data-theme=light] #bell{color:#0e7490}
+[data-theme=light] .greet .bot img{-webkit-mask-image:none;mask-image:none;clip-path:circle(40% at 60% 48%)}
+[data-theme=light] .bot{width:190px;right:-14px;top:10px}[data-theme=light] #digits{width:60px}
+[data-theme=light] .hero,[data-theme=light] .box,[data-theme=light] .item,[data-theme=light] .stats div,[data-theme=light] .card,[data-theme=light] .premium{background:#fff;border-color:#cbd5e1;box-shadow:0 1px 4px #0f172a14}
+[data-theme=light] .hero form{background:#eef4f7;border-color:#cbd5e1}[data-theme=light] .hero input{color:#0F172A}[data-theme=light] .hero input::placeholder{color:#475569}
+[data-theme=light] .chips button{background:#ecfeff;border-color:#a5d8e2}
+[data-theme=light] .cards button{background:#e6f6f8;border-color:#a5d8e2}[data-theme=light] .cards button:nth-child(even){background:#eef0ff;border-color:#c7cbf5}[data-theme=light] .cards button:last-child{background:#f3edff;border-color:#d6c6fb}
+[data-theme=light] .cards button>svg,[data-theme=light] .cards i{color:#0e7490}[data-theme=light] .cards button:last-child>svg{color:#6d28d9}
+[data-theme=light] .box .bar button{color:#0e7490}[data-theme=light] .premium b{color:#92600a}[data-theme=light] .premium span{color:#475569}
+[data-theme=light] .remind{background:#f3edff;border-color:#c4b5fd}[data-theme=light] .remind small,[data-theme=light] .remind>svg{color:#6d28d9}[data-theme=light] .remind span{color:#475569}[data-theme=light] .remind button{background:#fff}
+[data-theme=light] .task{border-color:#0f172a14}[data-theme=light] .task input{border-color:#64748b}[data-theme=light] .task small:not(:empty){background:#eef4f7;border-color:#cbd5e1}
+[data-theme=light] .bubble{background:#e8eef4}[data-theme=light] .bubble.user{background:#cff0f6}
+[data-theme=light] nav{background:#fffffff2;border-color:#cbd5e1}[data-theme=light] nav button{color:#475569}[data-theme=light] nav button[aria-current=page]{color:#0e7490;border-bottom-color:#0e7490}
+.brand{display:block;margin:56px auto 8px;max-width:55%;height:auto}.brand-light{display:none}[data-theme=light] .brand-dark{display:none}[data-theme=light] .brand-light{display:block}
+.glance{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:12px}
+.glance button{margin:0;padding:12px 4px;border-radius:18px;font-size:.72rem;font-weight:400;color:var(--soft);background:#06183a;border-color:#146c8f}
+.glance b{display:block;font-size:1.6rem;color:var(--ink)}
+[data-theme=light] .glance button{background:#fff;border-color:#cbd5e1}
+
+/* V2.1 customer usability: keep existing visual identity */
+.daily-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0}.daily-stats button{margin:0;padding:13px 4px;border-radius:17px;background:#37192b;border-color:#e36c7a;color:#ffadb6;font-size:.76rem}.daily-stats button:nth-child(2){background:#3c2a17;border-color:#b7853b;color:#ffcf7b}.daily-stats button:nth-child(3){background:#0b3536;border-color:#26a69a;color:#7de6c9}.daily-stats b{display:block;font-size:1.7rem;color:var(--ink)}.daily-stats span{display:block}
+.filter-tabs{display:flex;gap:6px;overflow-x:auto;margin-bottom:12px}.filter-tabs button{width:auto;white-space:nowrap;margin:0;padding:9px 12px;font-size:.82rem}.filter-tabs button[aria-pressed=true]{background:var(--blue);color:#04101f}
+.renewal-quick{text-align:left;margin:8px 0;padding:12px;border-radius:12px;background:var(--card);border:1px solid var(--line)}
+[data-theme=light] .daily-stats button{background:#fff1f3;color:#9f1f38}[data-theme=light] .daily-stats button:nth-child(2){background:#fff7e8;color:#965a06}[data-theme=light] .daily-stats button:nth-child(3){background:#e6faf4;color:#087f6c}[data-theme=light] .daily-stats b{color:#14213c}
+#resetScreen{padding-top:35px}#selectedFile{overflow-wrap:anywhere}
+
+/* Final branding: neutral HIVE_ header, full 3D creator mark in Profile only. */
+header .hive-header-brand{display:flex;align-items:center;gap:9px;font-size:1.6rem;line-height:1.02;min-width:0}
+.hive-mark{width:46px;height:50px;flex:none;filter:drop-shadow(0 3px 5px #22d3ee45)}
+.hive-header-brand small{font-size:.69rem;letter-spacing:.035em;color:var(--soft);margin-top:4px}
+[data-theme=light] .hive-mark{filter:drop-shadow(0 3px 4px #0e749044)}
+.profile-brand{margin:30px 0 10px;padding:20px 12px 18px;border-radius:24px;border:1px solid var(--line);background:linear-gradient(150deg,#0b2047,#061127);text-align:center;box-shadow:inset 0 1px 0 #ffffff16,0 8px 28px #0002}
+.profile-brand .brand{margin:0 auto;max-width:min(220px,75%);width:190px;height:auto;filter:drop-shadow(0 6px 9px #00c8ff33)}
+.profile-brand .brand-light{display:none}
+.profile-brand p{margin:10px 0 0;font-size:.76rem;letter-spacing:.13em;color:#b4c8e6;text-transform:uppercase}
+[data-theme=light] .profile-brand{background:linear-gradient(150deg,#fff,#eaf5fc);box-shadow:0 3px 16px #0f172a10}
+[data-theme=light] .profile-brand .brand-dark{display:none}
+[data-theme=light] .profile-brand .brand-light{display:block}
+[data-theme=light] .profile-brand p{color:#49617e}
+@media(max-width:380px){header .hive-header-brand{font-size:1.35rem;gap:5px}.hive-mark{width:38px;height:43px}.right{gap:5px}}
+
+/* Usability refinements: explicit auth actions and discoverable voice input */
+.password-wrap{position:relative}.password-wrap input{padding-right:62px}.password-wrap .password-eye{position:absolute;right:7px;top:50%;transform:translateY(-50%);margin:0;width:48px;height:44px;padding:4px;border:0;background:transparent;color:var(--ink);font-size:1.1rem}
+.auth-options{display:grid;gap:10px;margin-top:14px}.auth-options button{margin:0;background:var(--card);border:1px solid var(--line);color:var(--ink);font-size:.93rem;padding:13px 10px;min-height:48px}.auth-options #forgot{border-color:var(--blue);color:var(--blue);font-weight:750}
+.hero .voice-hint{grid-column:1/-1;margin:0 0 2px;font-size:.76rem;color:#c9eaff;text-align:center}
+.hero #mic{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8px 10px;gap:2px}.hero #mic svg{height:31px;width:36px}.hero #mic .mic-caption{font-size:.58rem;font-weight:750;white-space:nowrap;color:#9ffaff}
+.profile-brand-row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:14px 0 12px}.profile-brand-label{font-size:.76rem;color:var(--soft);max-width:48%}
+.profile-brand-compact{width:140px;max-width:50%;flex:none;margin:0;padding:9px 8px;border-radius:16px;box-shadow:0 3px 12px #0001}.profile-brand-compact .brand{width:105px;max-width:100%;margin:0 auto;filter:drop-shadow(0 2px 3px #00c8ff33)}
+[data-theme=light] .hero .voice-hint{color:#28536b}
+@media(max-width:360px){.hero .voice-hint{font-size:.67rem}.hero #mic .mic-caption{font-size:.52rem}.profile-brand-compact{width:120px}}
+
+/* HIVE Profile compact redesign */
+#settings>h1{margin-bottom:8px}
+#settings #me{font-size:.86rem;overflow-wrap:anywhere;margin-bottom:10px}
+#settings>label{margin-top:8px}
+#settings>button{min-height:48px;padding:10px 12px;margin-top:8px;border-radius:15px}
+#settings .profile-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+#settings .profile-actions button{margin:0;min-height:49px;padding:9px 6px;border-radius:14px;font-size:.88rem;white-space:normal}
+#settings .profile-refresh-note{color:var(--soft);font-size:.72rem;line-height:1.35;margin:5px 0 8px}
+#settings .profile-footer{display:grid;grid-template-columns:minmax(0,1fr) 110px;align-items:start;gap:10px;margin:10px 0 0}
+#settings .profile-footer-links{min-width:0}
+#settings .profile-footer-links details{margin:0 0 8px;color:var(--soft);font-size:.84rem}
+#settings .profile-footer-links summary{padding:10px 0;min-height:42px;color:var(--ink);font-size:.87rem;overflow-wrap:anywhere}
+#settings .profile-footer-links details p{line-height:1.45;margin:5px 0 12px}
+#settings .profile-footer .profile-brand-compact{width:110px;max-width:100%;margin:0;padding:7px 5px;border-radius:14px;box-shadow:none}
+#settings .profile-footer .profile-brand-compact .brand{width:90px;max-width:100%;margin:0 auto}
+#settings .profile-footer-links input,#settings .profile-footer-links button{width:100%}
+@media(max-width:365px){#settings .profile-footer{grid-template-columns:minmax(0,1fr) 94px;gap:7px}#settings .profile-footer .profile-brand-compact{width:94px}#settings .profile-footer .profile-brand-compact .brand{width:76px}}
+</style>
+<link rel="stylesheet" href="./hive-brain-neural.css">
+<style>
+#brain .hive-uae-heading{display:flex;justify-content:space-between;gap:8px;align-items:center;margin:25px 0 12px;color:#40e6f5;letter-spacing:.07em;font-size:.83rem}
+#brain .hive-uae-heading small{color:var(--soft);font-size:.65rem;letter-spacing:0;text-align:right}
+#brain .hive-uae-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+#brain .hive-intel-card{display:flex;flex-direction:column;gap:8px;min-width:0;min-height:155px;padding:15px 12px;border-radius:20px;text-decoration:none;color:var(--ink);background:linear-gradient(140deg,#102846,#061a35);border:1px solid #34658b;box-shadow:inset 0 1px 0 #ffffff16,0 0 18px #00cfff13}
+#brain .hive-intel-card span{font-size:1rem;font-weight:750}#brain .hive-intel-card b{color:#46e6f2;font-size:1.02rem;overflow-wrap:anywhere}#brain .hive-intel-card small{color:#aac5da;font-size:.75rem;margin-top:auto}
+#brain .hive-intel-card:focus-visible{outline:3px solid #4fe4ee;outline-offset:3px}
+#brain #chatform{align-items:center}#brain #chatform #q{min-width:0}
+[data-theme=light] #brain .hive-intel-card{background:linear-gradient(135deg,#fff,#eaf8fc);border-color:#8ab5c7;box-shadow:0 2px 8px #16364c12}
+[data-theme=light] #brain .hive-intel-card b,[data-theme=light] #brain .hive-uae-heading{color:#086c83}
+[data-theme=light] #brain .hive-intel-card small{color:#466278}
+@media(max-width:365px){#brain .hive-intel-card{padding:12px 9px;min-height:145px}#brain .hive-intel-card span{font-size:.9rem}}
+</style><style>
+#vault .hive-dashboard-launch{display:flex;align-items:center;justify-content:center;gap:12px;min-height:62px;margin:14px 0 18px;padding:12px 15px;border-radius:17px;background:linear-gradient(100deg,#9feef2,#46c8d1);color:#062139;font-weight:800;text-decoration:none;white-space:nowrap;font-size:clamp(.9rem,4vw,1.1rem)}
+.hive-four{display:grid;grid-template-columns:repeat(2,10px);gap:3px;flex:none;filter:drop-shadow(0 0 5px #06b6d4)}.hive-four i{width:10px;height:10px;border-radius:3px;background:#12b9d7}
+#brain .hive-uae-heading{margin:20px 0 11px}#brain .hive-uae-grid{gap:10px}
+#brain .hive-intel-card{min-height:146px;max-width:100%;padding:13px 12px;justify-content:space-between;gap:8px;background:linear-gradient(145deg,#10253f,#081b34);border:1px solid #37546e;box-shadow:inset 0 1px 0 #ffffff16,0 0 13px #00d9ff12}
+#brain .intel-top{display:flex;align-items:center;gap:9px;min-width:0}#brain .intel-top>span:last-child{min-width:0}#brain .intel-top b{font-size:.92rem;display:block;color:var(--ink);line-height:1.25}#brain .intel-top small{font-size:.68rem;display:block;color:var(--soft);line-height:1.3}
+#brain .intel-icon{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;border:1px solid #246b86;box-shadow:0 0 10px #22d3ee35;flex:none;font-size:1.3rem}
+#brain .intel-value{font-size:clamp(1.05rem,4.6vw,1.55rem);line-height:1.18;color:#3fe4f0;font-weight:800;overflow-wrap:anywhere}#brain [data-intel=gold] .intel-value{color:#ffc75c}
+#brain .intel-foot{font-size:.68rem;color:#a7bed2;line-height:1.3;margin:0}
+[data-theme=light] #brain .hive-intel-card{background:linear-gradient(145deg,#fff,#eaf8fc)}[data-theme=light] #brain .intel-value{color:#087f96}[data-theme=light] #brain [data-intel=gold] .intel-value{color:#a86c00}
+@media(max-width:365px){#brain .intel-icon{width:33px;height:33px;font-size:1.1rem}#brain .hive-intel-card{padding:11px 9px}#brain .intel-top{gap:6px}}
+</style><style>
+#brain [data-intel=exchange]{position:relative;gap:4px}
+#brain .currency-select-label{display:flex;align-items:center;gap:5px;margin:0;color:var(--soft);font-size:.66rem}
+#brain #hiveCurrency{width:auto;min-width:0;max-width:100%;margin:0;padding:4px 18px 4px 5px;border-radius:8px;background:var(--card);border:1px solid var(--line);color:var(--ink);font-size:.73rem}
+#brain .currency-source{color:var(--soft);font-size:.66rem;text-decoration:none;align-self:flex-end}
+#brain [data-intel=exchange] .intel-foot{font-size:.63rem}
+</style><link rel="stylesheet" href="./hive-combined.css">
+<link rel="stylesheet" href="./hive-home-v2.css">
+<link rel="stylesheet" href="./brain-layout-neural.css">
+<link rel="stylesheet" href="./hive-brain-logo-glow.css">
+<link rel="stylesheet" href="./hive-home-brain.css"><link rel="stylesheet" href="./hive-emergency-neural.css"></head><body><main>
+<header><div class="logo hive-header-brand"><svg class="hive-mark" viewBox="0 0 56 60" role="img" aria-label="HIVE_ logo"><defs><linearGradient id="hiveEdge" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#74f7ff"/><stop offset=".52" stop-color="#1dcbe7"/><stop offset="1" stop-color="#3276f2"/></linearGradient><linearGradient id="hiveFace" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#123c7d"/><stop offset="1" stop-color="#06152e"/></linearGradient></defs><path d="M28 3 51 16v28L28 57 5 44V16Z" fill="url(#hiveFace)" stroke="url(#hiveEdge)" stroke-width="4" stroke-linejoin="round"/><path d="M18 17v26M38 17v26M18 30h20" fill="none" stroke="url(#hiveEdge)" stroke-width="6" stroke-linecap="round"/><path d="M28 3 51 16 28 29 5 16Z" fill="#64e8ff" opacity=".12"/></svg><div>HIVE<i>_</i><small>Life Assistant</small></div></div><div class="right"><button type="button" id="theme"></button><button id="bell" aria-label="Due soon" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 9a6 6 0 00-12 0c0 7-3 8-3 8h18s-3-1-3-8M10 21h4"/></svg><b id="due" hidden></b></button><button class="avatar" id="avatar" aria-label="Profile" hidden>A</button></div></header>
+
+<form id="auth" hidden>
+  <h1>Never miss a renewal.</h1>
+  <input id="email" type="email" placeholder="Email" autocomplete="email" required>
+  <div class="password-wrap"><input id="pass" type="password" placeholder="Password (6+ characters)" autocomplete="current-password"><button class="password-eye" type="button" data-toggle-password="pass" aria-label="Show password" aria-pressed="false">👁️</button></div>
+  <button class="main" id="in">Sign in</button>
+  <button type="button" id="up">Create account</button>
+  <div class="auth-options"><button type="button" id="magic">✉️ Email me a sign-in link</button><button type="button" id="forgot">🔑 Forgot password?</button></div>
+</form>
+<section id="resetScreen" hidden><h1>Choose a new password</h1><p class="sub">You opened a HIVE_ password recovery link.</p><form id="resetForm"><label>New password<div class="password-wrap"><input id="resetPass" type="password" minlength="12" autocomplete="new-password" required><button class="password-eye" type="button" data-toggle-password="resetPass" aria-label="Show new password" aria-pressed="false">👁️</button></div></label><label>Confirm password<div class="password-wrap"><input id="resetConfirm" type="password" minlength="12" autocomplete="new-password" required><button class="password-eye" type="button" data-toggle-password="resetConfirm" aria-label="Show confirmation password" aria-pressed="false">👁️</button></div></label><button class="main">Update password</button></form></section>
+<section id="home" hidden>
+  <div class="greet"><figure class="bot"><img src="data:image/jpeg;base64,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" alt=""><time id="clock" class="sr"></time></figure><div><h1 id="hello">Good day</h1><p class="sub" id="date"></p><p class="sub">Your day, thoughtfully organised.</p></div></div>
+  <div class="hero"><p class="voice-hint">🎙️ Tap Speak to use your voice, or type below.</p>
+    <button type="button" id="mic" aria-label="Speak to HIVE using voice" title="Speak to HIVE"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10v4M7 7v10M12 4v16M17 8v8M21 11v2"/></svg><span class="mic-caption">Speak</span></button>
+    <form id="askform"><input id="ask" aria-label="Ask HIVE" placeholder="Ask HIVE anything…"><button aria-label="Send">➤</button></form>
+    <div class="chips"><button data-ask="Plan my day using my tasks and renewals.">✨ Plan my day</button><button data-ask="Summarise what is due soon.">📄 Summarise</button><button data-ask="Give me three ideas to make this week easier.">💡 Get ideas</button></div>
+  </div>
+  <div class="cards">
+    <button data-page="planner"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4M8 14h.01M12 14h.01M16 14h.01M8 17h.01M12 17h.01"/></svg><span>Planner<small>Manage tasks &amp; reminders</small></span><i>→</i></button>
+    <button id="new"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V5a1 1 0 011-1h3M16 4h3a1 1 0 011 1v3M20 16v3a1 1 0 01-1 1h-3M8 20H5a1 1 0 01-1-1v-3M8 9h8M7 12h10M9 15h6"/></svg><span>Capture<small>Extract info from documents</small></span><i>→</i></button>
+    <button data-page="vault"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v5c0 5-3.500 8-8 10-4.500-2-8-5-8-10V6Z"/><path d="M14 9.500c-2-1-4 0-3.500 1.500s3.500 1 3.500 2.500-2 2-4 1M12 8v8"/></svg><span>Vault<small>Your secure storage</small></span><i>→</i></button>
+    <button data-page="brain"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5c-1-2-5-2-5 1-3 0-4 4-2 6-2 2 0 6 3 5 0 3 4 3 4 0V5Zm0 0c1-2 5-2 5 1 3 0 4 4 2 6 2 2 0 6-3 5 0 3-4 3-4 0M8 9c2 0 2 2 1 3M16 9c-2 0-2 2-1 3"/></svg><span>Brain<small>Chat with HIVE</small></span><i>→</i></button>
+  </div>
+  <!-- Notification permission setup is available in Profile; Home banner removed. -->
+  <div class="daily-stats" aria-label="Your day"><button data-status="overdue"><b id="statOverdue">0</b><span>Overdue</span></button><button data-status="today"><b id="statToday">0</b><span>Due Today</span></button><button data-status="completed"><b id="statCompleted">0</b><span>Completed</span></button></div>
+<div class="glance">
+    <button data-glance="week"><b id="gWeek">0</b>Due in 7 days</button>
+    <button data-glance="month"><b id="gMonth">0</b>Due this month</button>
+    <button data-glance="fees"><b id="gFees">0</b>AED fees, 30 days</button>
+  </div>
+  <div class="box"><div class="bar"><h3>Today’s Priorities</h3><button class="link" data-page="planner">View all →</button></div><div id="todayList"></div></div>
+  <div class="box"><div class="bar"><h3>Upcoming Renewals</h3><button class="link" data-page="vault">View all →</button></div><div id="upcomingList"></div></div>
+<div id="next"></div>
+  
+</section>
+
+<section id="planner" hidden>
+  <h1>Planner</h1><div class="filter-tabs" role="group" aria-label="Task filter"><button data-filter="all" aria-pressed="true">All</button><button data-filter="today">Today</button><button data-filter="upcoming">Upcoming</button><button data-filter="completed">Completed</button></div>
+  <form id="taskform">
+    <input id="task" placeholder="New task" aria-label="New task" required>
+    <div class="two"><input id="tdate" type="date" aria-label="Date"><input id="ttime" type="time" aria-label="Time"></div>
+    <label>Repeat<select id="trepeat"><option value="">Does not repeat</option><option value="daily">Every day</option><option value="weekly">Every week</option><option value="monthly">Every month</option></select></label>
+    <button class="main" id="taskbtn">Add task</button>
+    <button type="button" class="link" id="taskcancel" hidden>Cancel editing</button>
+  </form>
+  <details id="alarmHelp" hidden><summary>⏰ How alarms work (iPhone)</summary>
+    <p>The ⏰ button creates an alarm in your iPhone Clock. Set up a shortcut once:</p>
+    <p>1. Open the Shortcuts app, tap + and name it exactly <b>HIVE Alarm</b>.<br>
+    2. Add <b>Split Text</b>: text is <b>Shortcut Input</b>, separator is Custom <b>|</b><br>
+    3. Add <b>Get Item from List</b>: First Item of Split Text.<br>
+    4. Add another <b>Get Item from List</b>: Last Item of Split Text.<br>
+    5. Add <b>Create Alarm</b>: first item as the time, last item as the label. Tap Done.</p>
+    <p>Alarms have no date, so use ⏰ within 24 hours of the task.</p>
+    <button type="button" id="alarmReady">I’ve made the shortcut</button>
+  </details>
+  <div class="box" id="taskList"></div>
+</section>
+
+<section id="brain" hidden>
+  <div class="hive-brain-heading"><img class="hive-brain-logo" src="./hive-brain-logo-transparent.png" alt="" width="72" height="72"><h1>HIVE Brain</h1></div>
+  <p class="sub">Your futuristic UAE knowledge hub.</p>
+  <div id="chat"></div>
+  <form id="chatform" class="two"><button type="button" id="attach" aria-label="Attach photo or PDF" style="width:52px;flex:none">📎</button><input id="q" placeholder="Type a message" aria-label="Message" required><button type="button" id="brainVoice" aria-label="Speak to Brain" title="Speak to Brain" style="width:48px;flex:none">🎙️</button><button class="main" style="width:56px;flex:none" aria-label="Send">➜</button></form>
+    <div class="hive-uae-heading"><strong>TODAY IN UAE</strong><small>Tap a card for its source ↗</small></div>
+    <div class="hive-uae-grid" id="hiveUaeGrid">
+      <div class="hive-intel-card" data-intel="petrol"><div class="intel-top"><span class="intel-icon">⛽</span><span><b>Petrol</b><small>Special 95 · AED/L</small></span></div><strong class="intel-value" data-value>Checking…</strong><small class="intel-foot" data-foot>Monthly reference</small><a class="hive-v237-source" href="https://www.wam.ae/" target="_blank" rel="noopener">Source ↗</a></div>
+      <div class="hive-intel-card" data-intel="gold"><div class="intel-top"><span class="intel-icon">🪙</span><span><b>Gold</b><small>24K spot · AED/gram</small></span></div><strong class="intel-value" data-value>Checking…</strong><small class="intel-foot" data-foot>Spot price, not retail</small><a class="hive-v237-source" href="https://goldapi.dev/gold/aed" target="_blank" rel="noopener">Source ↗</a></div>
+      <a class="hive-intel-card" data-intel="weather" href="https://www.ncm.ae/" target="_blank" rel="noopener"><div class="intel-top"><span class="intel-icon">🌤️</span><span><b>Weather</b><small>Dubai · conditions</small></span></div><strong class="intel-value" data-value>Checking…</strong><small class="intel-foot" data-foot>Weather & air quality</small></a>
+      <div class="hive-intel-card" data-intel="exchange"><div class="intel-top"><span class="intel-icon">💱</span><span><b>Exchange</b><small>1 AED → INR</small></span></div><strong class="intel-value" data-value>Checking…</strong><small class="intel-foot" data-foot>Reference rate</small><label class="currency-select-label">Currency<select id="hiveCurrency" aria-label="Preferred exchange currency"><option value="INR">🇮🇳 INR</option><option value="PHP">🇵🇭 PHP</option><option value="PKR">🇵🇰 PKR</option><option value="USD">🇺🇸 USD</option></select></label><a class="currency-source" href="https://frankfurter.dev/" target="_blank" rel="noopener">Source ↗</a></div>
+      <a class="hive-intel-card" data-intel="services" href="https://u.ae/" target="_blank" rel="noopener"><div class="intel-top"><span class="intel-icon">🇦🇪</span><span><b>UAE Services</b><small>Government portal</small></span></div><strong class="intel-value" data-value>Explore ↗</strong><small class="intel-foot" data-foot>Official information</small></a>
+      <a class="hive-intel-card" data-intel="holidays" href="https://u.ae/en/information-and-services/public-holidays-and-religious-affairs/public-holidays" target="_blank" rel="noopener"><div class="intel-top"><span class="intel-icon">📅</span><span><b>Holidays</b><small>UAE public calendar</small></span></div><strong class="intel-value" data-value>Checking…</strong><small class="intel-foot" data-foot>Fixed dates only</small></a>
+    </div>
+</section>
+
+<section id="vault" hidden>
+  <h1>Your renewals</h1>
+  <a class="hive-dashboard-launch" href="./vault-dashboard.html" aria-label="Open Life Dashboard"><span class="hive-four" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>Open Life Dashboard</span><span aria-hidden="true">→</span></a>
+  <input id="search" type="search" placeholder="Search name or person" aria-label="Search">
+  <div id="list"></div>
+</section>
+
+<section id="settings" hidden>
+  <h1>Profile</h1>
+  <p id="me"></p>
+  <label>Your name<input id="name"></label>
+  <button class="main" id="saveName">Save name</button>
+  <button class="notify">🔔 Turn on notifications</button>
+  <div class="profile-actions"><button id="refreshApp" type="button">🔄 Refresh</button><button id="export">Export data</button></div>
+  <p class="profile-refresh-note">Refresh checks for updates. Save unsaved changes first.</p>
+  <button id="out">Sign out</button>
+<div class="profile-footer"><div class="profile-footer-links"><details><summary>Privacy & AI information</summary>
+    <p class="sub" style="margin-top:14px">Brain sends your messages and task and renewal titles and dates to Google Gemini, or to Groq when Gemini is unavailable.</p>
+    <p>Your account, renewals and tasks are stored in Supabase, and the app is hosted on Vercel. Text, photos and PDFs you capture, your Brain messages, and your task and renewal titles and dates are sent to Google Gemini. On Gemini’s free tier Google may use this content to improve its services. If Gemini is busy or unavailable, Brain sends your messages and task and renewal titles and dates to Groq instead; photos and files are not sent to Groq. Don’t upload ID cards, passports or bank details.</p>
+  </details>
+<details><summary>Delete my account</summary>
+    <p>This permanently deletes your account, renewals and tasks. Export first if you need a copy. Type DELETE to confirm.</p>
+    <input id="delword" aria-label="Type DELETE" autocapitalize="characters" autocomplete="off">
+    <button id="delacct" class="danger">Delete my account</button>
+  </details></div><section class="profile-brand profile-brand-compact" aria-label="HIVE_ creator branding"><img class="brand brand-dark" src="/logo-dark.png" alt="HIVE_ by ANWAR" width="190" height="227"><img class="brand brand-light" src="/logo-light.png" alt="HIVE_ by ANWAR" width="190" height="227"></section></div>
+</section>
+
+<section id="add" hidden>
+  <h1 id="addTitle">Add a renewal</h1>
+  <textarea id="text" placeholder="Paste the SMS or email"></textarea>
+  <label>Or a photo, screenshot or PDF<input id="file" type="file" accept="image/*,application/pdf"></label>
+  <p class="sub">For privacy, avoid uploading passports, ID cards or financial documents. You can enter details manually.</p><p id="selectedFile" class="sub" role="status"></p><button class="main" id="read">Read it for me</button>
+  <form id="form">
+    <label>Name<input id="title" required></label>
+    <label>Type<select id="type"><option value="emirates_id">Emirates ID</option><option value="visa">Visa</option><option value="passport">Passport</option><option value="rta_registration">Car registration</option><option value="tenancy">Tenancy</option><option value="telecom_service">Phone / utility</option><option value="other">Other</option></select></label>
+    <label>Expiry date<input id="date_" type="date" required></label>
+    <label>Fee in AED<input id="fee" type="number" step="0.01" min="0" inputmode="decimal"></label>
+    <label>For whom<input id="who" placeholder="Self"></label>
+    <label>Notes<input id="notes"></label>
+    <button class="main">Save</button>
+  </form>
+  <button class="link" id="back">Cancel</button>
+</section>
+<div id="msg" role="status"></div>
+</main>
+<nav id="nav" hidden><button data-go="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8v9a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1Z"/></svg>Home</button><button data-go="brain"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5c-1-2-5-2-5 1-3 0-4 4-2 6-2 2 0 6 3 5 0 3 4 3 4 0V5Zm0 0c1-2 5-2 5 1 3 0 4 4 2 6 2 2 0 6-3 5 0 3-4 3-4 0M8 9c2 0 2 2 1 3M16 9c-2 0-2 2-1 3"/></svg>Brain</button><button data-go="planner"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4M8 14h.01M12 14h.01M16 14h.01M8 17h.01M12 17h.01"/></svg>Planner</button><button data-go="vault"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v5c0 5-3.500 8-8 10-4.500-2-8-5-8-10V6Z"/><path d="M14 9.500c-2-1-4 0-3.500 1.500s3.500 1 3.500 2.500-2 2-4 1M12 8v8"/></svg>Vault</button><button data-go="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.500-6 8-6s8 2 8 6"/></svg>Profile</button></nav>
+<script>
+const sb = supabase.createClient("https://uyfktllbknsfeseapowe.supabase.co", "sb_publishable_AatDmsvJB-JnjzZotBwXRg_XmnJMc8v");
+const $ = id => document.getElementById(id);
+const say = t => $("msg").textContent = t || "";
+const LEADS = [60, 30, 7];
+let taskFilter = "all", recoveryMode = false, savingTask = false, savingRenewal = false;
+let user = null;
+
+let rows = [];
+let tasks = [], history = [];
+const today = () => new Date().toLocaleDateString("en-CA");
+function show(name) {
+  if (recoveryMode && name !== "resetScreen") return;
+  ["auth", "home", "add", "vault", "settings", "planner", "brain", "resetScreen"].forEach(i => $(i).hidden = i !== name);
+  $("nav").hidden = $("avatar").hidden = $("bell").hidden = !user; say(); window.scrollTo(0, 0);
+  document.querySelectorAll("nav button").forEach(n => n.dataset.go === name ? n.setAttribute("aria-current", "page") : n.removeAttribute("aria-current"));
+  const who = user?.user_metadata?.name || (user?.email || "").split("@")[0].replace(/[._\d]+.*/, "");
+  const nice = who ? who[0].toUpperCase() + who.slice(1) : "";
+  const h = new Date().getHours();
+  $("hello").textContent = "Good " + (h < 12 ? "morning" : h < 17 ? "afternoon" : "evening") + (nice ? ", " : "");
+  if (nice) el("b", /\p{Extended_Pictographic}[\uFE0F\u{1F3FB}-\u{1F3FF}]*$/u.test(nice) ? nice : nice + "!", $("hello"));
+  $("avatar").textContent = nice[0] || "A"; $("name").value = nice;
+  $("me").textContent = user?.email ? "Signed in as " + user.email : "";
+  if (name === "home" || name === "vault" || name === "planner") load();
+}
+function el(tag, text, parent) { const e = document.createElement(tag); e.textContent = text; parent.append(e); return e; }
+
+const daysLeft = r => Math.round((new Date(r.expiry_date + "T00:00:00") - new Date().setHours(0, 0, 0, 0)) / 86400000);
+
+async function load() {
+  const [r, t] = await Promise.all([
+    sb.from("renewals").select("*").order("expiry_date"),
+    sb.from("tasks").select("*").order("due_date")
+  ]);
+  if (r.error) say(r.error.message); else rows = r.data;
+  if (t.error) say("Tasks: " + t.error.message); else tasks = t.data;
+  const up = rows.filter(x => !x.completed_at && daysLeft(x) >= 0);
+    renderDaily();
+  reminder(up[0]);
+  const soon = up.filter(x => daysLeft(x) <= 30).length; $("due").textContent = soon; $("due").hidden = !soon;
+  search();
+  glance();
+  const sorted = [...tasks].sort((a, b) => a.done - b.done || (a.due_date || "9999").localeCompare(b.due_date || "9999") || (a.due_time || "99").localeCompare(b.due_time || "99"));
+  drawTasks($("taskList"), sorted.filter(t => taskFilter === "all" || (taskFilter === "completed" ? t.done : !t.done && (taskFilter === "today" ? t.due_date === today() : t.due_date && t.due_date > today()))));
+  const urgent = sorted.filter(x => !x.done && (!x.due_date || x.due_date <= today()));
+    const priorities = urgent.length ? urgent : sorted.filter(x => !x.done).slice(0, 3);
+    const priorityHeading = $("todayList").closest(".box")?.querySelector(".bar h3");
+    if (priorityHeading) priorityHeading.textContent = urgent.length ? "Today’s Priorities" : "Your Next Priorities";
+    drawTasks($("todayList"), priorities.slice(0, 4));
+}
+
+  function renderDaily() {
+    const day = today();
+    const open = tasks.filter(t => !t.done);
+    const overdue = open.filter(t => t.due_date && t.due_date < day).length + rows.filter(r => !r.completed_at && r.expiry_date < day).length;
+    const due = open.filter(t => t.due_date === day).length + rows.filter(r => !r.completed_at && r.expiry_date === day).length;
+    $("statOverdue").textContent = overdue; $("statToday").textContent = due;
+    $("statCompleted").textContent = tasks.filter(t => t.done).length;
+    const list = $("upcomingList"); list.replaceChildren();
+    const soon = rows.filter(r => !r.completed_at).sort((a,b)=>a.expiry_date.localeCompare(b.expiry_date)).slice(0,2);
+    if (!soon.length) { const p=el("p","No renewals yet. Add one with Smart Capture.",list); p.className="sub"; }
+    soon.forEach(r => { const b=el("button",r.title+" · "+(daysLeft(r)<0?Math.abs(daysLeft(r))+" days overdue":daysLeft(r)+" days left"),list);b.className="renewal-quick";b.onclick=()=>show("vault"); });
+  }
+function glance() {
+  const now = new Date(), from = today();
+  const week = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 6).toLocaleDateString("en-CA");
+  const month = new Date(now.getFullYear(), now.getMonth() + 1, 0).toLocaleDateString("en-CA");
+  const soon = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 30).toLocaleDateString("en-CA");
+  const dates = [...tasks.filter(t => !t.done).map(t => t.due_date), ...rows.filter(r => !r.completed_at).map(r => r.expiry_date)];
+  const upTo = end => dates.filter(d => d && d >= from && d <= end).length;
+  $("gWeek").textContent = upTo(week);
+  $("gMonth").textContent = upTo(month);
+  const fees = rows.filter(r => !r.completed_at && r.expiry_date >= from && r.expiry_date <= soon).reduce((a, r) => a + Number(r.estimated_fee_aed || 0), 0);
+  $("gFees").textContent = Math.round(fees).toLocaleString("en-AE");
+}
+
+function drawTasks(list, items) {
+  list.textContent = items.length ? "" : "Nothing here yet. Add a task to get started.";
+  items.forEach(t => {
+    const row = el("div", "", list); row.className = "task" + (t.done ? " done" : "");
+    const box = el("input", "", row); box.type = "checkbox"; box.checked = t.done; box.setAttribute("aria-label", "Done: " + t.title);
+    box.onchange = async () => { box.disabled=true; const { error } = await sb.from("tasks").update({ done: box.checked }).eq("id", t.id); await load(); if (error) say("Could not update task: "+error.message); else say("Task updated ✓"); };
+    el("span", t.repeat ? t.title + " 🔁 " + t.repeat : t.title, row);
+    el("small", [t.due_date && t.due_date !== today() ? t.due_date.slice(5).split("-").reverse().join("/") : "", t.due_time ? new Date("2000-01-01T" + t.due_time).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" }) : ""].filter(Boolean).join(" "), row);
+    if (!t.done) {
+      const bell = el("button", "🔔", row); bell.setAttribute("aria-label", "Set reminder for " + t.title);
+      bell.onclick = () => {
+        if (!t.due_date || !t.due_time) { ed.click(); return say("Add a date and time, save the task, then tap the bell."); }
+        remindMe({ title: t.title, date: t.due_date, time: t.due_time.slice(0, 5), repeat: t.repeat });
+        say(t.repeat ? "Open the file and add it to your calendar. Add it only once: it repeats by itself." : "Open the file and add it to your calendar.");
+      };
+    }
+    if (!t.done && /iPhone|iPad|iPod/.test(navigator.userAgent)) {
+      const al = el("button", "⏰", row); al.setAttribute("aria-label", "Set alarm for " + t.title);
+      al.onclick = () => {
+        let ready; try { ready = localStorage.getItem("hive-alarm-ok"); } catch {}
+        if (!ready) { $("alarmHelp").open = true; $("alarmHelp").scrollIntoView(); return say("Set up the shortcut once, then tap ⏰ again."); }
+        if (!t.due_date || !t.due_time) { ed.click(); return say("Add a date and time, save the task, then tap the alarm."); }
+        const time = t.due_time.slice(0, 5), wait = new Date(t.due_date + "T" + time) - new Date();
+        if (wait <= 0) return say("That time has already passed. Change the date or time first.");
+        if (wait > 864e5) return say("Phone alarms have no date. Tap ⏰ within 24 hours of the task.");
+        location.href = "shortcuts://run-shortcut?name=" + encodeURIComponent("HIVE Alarm") + "&input=text&text=" + encodeURIComponent(time + "|" + t.title.replace(/\|/g, " "));
+      };
+    }
+    const ed = el("button", "✎", row); ed.setAttribute("aria-label", "Edit " + t.title);
+    ed.onclick = () => { show("planner"); editTask = t.id; $("task").value = t.title; $("tdate").value = t.due_date || ""; $("ttime").value = (t.due_time || "").slice(0, 5); $("trepeat").value = t.repeat || ""; $("taskbtn").textContent = "Save task"; $("taskcancel").hidden = false; window.scrollTo(0, 0); };
+    const x = el("button", "✕", row); x.setAttribute("aria-label", "Delete " + t.title);
+    x.onclick = async () => { if (!confirm("Delete task: " + t.title + "?")) return; x.disabled=true; const { error } = await sb.from("tasks").delete().eq("id", t.id); await load(); say(error ? "Could not delete: "+error.message : "Task deleted."); };
+  });
+}
+
+function reminder(r) {
+  const box = $("next"); box.textContent = ""; if (!r) return;
+  const card = el("div", "", box); card.className = "remind";
+  card.insertAdjacentHTML("beforeend", '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 9a6 6 0 00-12 0c0 7-3 8-3 8h18s-3-1-3-8M10 21h4"/></svg>');
+  const d = el("div", "", card), n = daysLeft(r);
+  el("small", "Upcoming Reminder", d); el("strong", r.title, d);
+  el("span", (n === 0 ? "Today" : n === 1 ? "Tomorrow" : "In " + n + " days") + " • " + r.expiry_date.split("-").reverse().join("/"), d);
+  el("button", "View →", card).onclick = () => show("vault");
+}
+
+function propose(t) {
+  const card = el("div", "", $("chat")); card.className = "card";
+  el("strong", t.title, card);
+  el("p", [t.date ? t.date.split("-").reverse().join("/") : "No date", t.time || ""].join(" "), card);
+  const add = el("button", "Add to Planner", card); add.className = "main";
+  add.onclick = async () => {
+    add.disabled = true; add.textContent = "Saving…";
+    const { error } = await sb.from("tasks").insert({ user_id: user.id, title: t.title, due_date: t.date, due_time: t.time });
+    add.textContent = error ? "Add to Planner" : "Added to Planner ✓"; add.disabled = !error;
+    if (error) say(error.message);
+  };
+  if (t.date) el("button", "Add phone reminder", card).onclick = () => remindMe(t);
+  card.scrollIntoView({ block: "nearest" });
+}
+
+const icsText = v => String(v).replace(/[\\;,]/g, "\\$&").replace(/\r?\n/g, " ");
+function download(name, type, text) {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([text], { type })); a.download = name; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+}
+function remindMe(t) {
+  const d = t.date.replace(/-/g, ""), title = icsText(t.title);
+  const start = t.time ? "DTSTART:" + d + "T" + t.time.replace(":", "") + "00" : "DTSTART;VALUE=DATE:" + d;
+  const alarm = m => ["BEGIN:VALARM", "ACTION:DISPLAY", "DESCRIPTION:" + title, m ? "TRIGGER:-PT" + m + "M" : "TRIGGER:PT0S", "END:VALARM"];
+  download("hive-reminder.ics", "text/calendar", ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//HIVE//EN", "BEGIN:VEVENT", "UID:" + Date.now() + "@hive",
+    "DTSTAMP:" + new Date().toISOString().replace(/[-:]|\.\d+/g, ""), start, "SUMMARY:" + title, ...(t.repeat ? ["RRULE:FREQ=" + t.repeat.toUpperCase()] : []),
+    ...(t.time && !t.repeat ? [...alarm(60), ...alarm(0)] : alarm(0)), "END:VEVENT", "END:VCALENDAR", ""].join("\r\n"));
+}
+
+// Brain, local mode: simple questions about saved items, answered without AI.
+// Returns null when unsure, so the question goes to the AI instead.
+function localAnswer(q, tasks, rows, now = new Date()) {
+  const s = q.toLowerCase().trim().replace(/[?.!]+$/, "").replace(/^please /, "");
+  if (s.length > 80 || !/^(what|whats|what's|list|show|find|any|do i|calculate|how much|total|summari[sz]e|identify|which|upcoming|overdue|tasks|renewals|deadlines|is there|are there)\b/.test(s)) return null;
+  if (/\b(plan|suggest|ideas?|help|should|why|remind|add|create|set|book|write|draft|advice|recommend|explain|done|completed?|finished|did|yesterday|last|visa|passport|emirates|car|tenancy|rent|licen[cs]e|phone|january|february|march|april|may|june|july|august|september|october|november|december|monday|tuesday|wednesday|thursday|friday|saturday|sunday|weekend|about|for my|with)\b|\d/.test(s)) return null;
+  const overdue = /\b(overdue|expired|late|missed)\b/.test(s);
+  const money = /\b(costs?|expenses?|fees?|how much|total)\b/.test(s) && /\b(renewals?|expir\w*|documents?)\b/.test(s);
+  if (!overdue && !money && !/\b(due|deadlines?|upcoming|expiring|expire|tasks?|renewals?)\b/.test(s)) return null;
+
+  const day = n => new Date(now.getFullYear(), now.getMonth(), now.getDate() + n).toLocaleDateString("en-CA");
+  const monthEnd = m => new Date(now.getFullYear(), now.getMonth() + m + 1, 0).toLocaleDateString("en-CA");
+  let from = day(0), to, label;
+  if (overdue) { from = "0000"; to = day(-1); label = "Overdue"; }
+  else if (/\btoday\b/.test(s)) { to = day(0); label = "Today"; }
+  else if (/\btomorrow\b/.test(s)) { from = to = day(1); label = "Tomorrow"; }
+  else if (/\bnext week\b/.test(s)) { from = day(7); to = day(13); label = "In 7 to 13 days"; }
+  else if (/\bweek\b/.test(s)) { to = day(6); label = "Next 7 days"; }
+  else if (/\bnext month\b/.test(s)) { from = new Date(now.getFullYear(), now.getMonth() + 1, 1).toLocaleDateString("en-CA"); to = monthEnd(1); label = "Next month"; }
+  else if (/\bmonth\b/.test(s)) { to = monthEnd(0); label = "Rest of this month"; }
+  else if (/\byear\b/.test(s)) { to = now.getFullYear() + "-12-31"; label = "Rest of this year"; }
+  else { const n = money && !/\bsoon\b/.test(s) ? 90 : 30; to = day(n); label = `Next ${n} days`; }
+
+  const wantTasks = !money && (/\btasks?\b/.test(s) || !/\b(renewals?|documents?|expir\w*)\b/.test(s));
+  const wantRenewals = money || /\b(renewals?|documents?|expir\w*)\b/.test(s) || !/\btasks?\b/.test(s);
+  const inRange = d => d && d >= from && d <= to;
+  const date = d => d.split("-").reverse().join("/");
+  const t = wantTasks ? tasks.filter(x => !x.done && inRange(x.due_date)).sort((a, b) => (a.due_date + (a.due_time || "")).localeCompare(b.due_date + (b.due_time || ""))) : [];
+  const r = wantRenewals ? rows.filter(x => !x.completed_at && inRange(x.expiry_date)).sort((a, b) => a.expiry_date.localeCompare(b.expiry_date)) : [];
+
+  const lines = [label + ":"];
+  t.forEach(x => lines.push(`• Task: ${x.title}, ${date(x.due_date)}${x.due_time ? " " + x.due_time.slice(0, 5) : ""}`));
+  r.forEach(x => lines.push(`• Renewal: ${x.title}, ${date(x.expiry_date)}${x.estimated_fee_aed != null ? ", AED " + x.estimated_fee_aed : ""}`));
+  if (lines.length === 1) lines.push("Nothing found.");
+  if (money && r.length) {
+    const missing = r.filter(x => x.estimated_fee_aed == null).length;
+    lines.push(`Total: AED ${Math.round(r.reduce((a, x) => a + Number(x.estimated_fee_aed || 0), 0) * 100) / 100}` + (missing ? ` (${missing} without a fee)` : ""));
+  }
+  return lines.join("\n");
+}
+
+async function chat(text) {
+  show("brain");
+  const bubble = (role, t) => { const b = el("div", t, $("chat")); b.className = "bubble " + role; b.scrollIntoView({ block: "nearest" }); return b; };
+  bubble("user", text); history.push({ role: "user", text });
+  const wait = bubble("model", "Thinking…");
+  try {
+    await load();
+    const local = localAnswer(text, tasks, rows);
+    if (local) { wait.textContent = local; history.push({ role: "model", text: local }); return; }
+    const context = "Tasks:\n" + tasks.filter(t => !t.done).slice(0, 30).map(t => `- ${t.title} ${t.due_date || ""} ${t.due_time || ""}`).join("\n") +
+      "\nRenewals:\n" + rows.filter(r => !r.completed_at).slice(0, 30).map(r => `- ${r.title}, expires ${r.expiry_date}`).join("\n");
+    const { data: { session } } = await sb.auth.getSession();
+    const res = await fetch("/api/chat", { method: "POST",
+      headers: { "Content-Type": "application/json", Authorization: "Bearer " + session?.access_token },
+      body: JSON.stringify({ messages: history.slice(-8), context, today: today() }) });
+    const d = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error(d.error || "Server error " + res.status);
+    wait.textContent = d.reply; history.push({ role: "model", text: d.reply });
+    if (d.task) propose(d.task);
+  } catch (e) { wait.textContent = e instanceof TypeError ? "Could not connect. Check your internet and try again." : e.message; history.pop(); }
+}
+
+function search() {
+  const q = $("search").value.toLowerCase();
+  draw($("list"), rows.filter(r => !r.completed_at && (r.title + " " + (r.family_member || "")).toLowerCase().includes(q)));
+}
+
+function draw(list, items) {
+  list.textContent = items.length ? "" : "Nothing to show yet.";
+  items.forEach(r => {
+    const d = daysLeft(r);
+    const item = el("div", "", list); item.className = "item";
+    const n = el("div", Math.abs(d), item); n.className = "days";
+    n.style.color = d < 0 ? "var(--red)" : d <= 30 ? "var(--amber)" : "var(--green)";
+    el("small", d < 0 ? "days late" : "days left", n);
+    const b = el("div", "", item);
+    el("strong", r.title, b);
+    el("p", [r.expiry_date.split("-").reverse().join("/"), r.family_member, r.estimated_fee_aed != null ? "AED " + r.estimated_fee_aed : ""].filter(Boolean).join(" · "), b);
+    el("button", "Edit", b).onclick = () => editRenewal(r);
+    const finish = el("button", "Complete", b); finish.type="button";
+    finish.onclick=async()=>{if(!confirm("Mark this renewal completed? It will leave active reminders."))return;finish.disabled=true;const {error}=await sb.from("renewals").update({completed_at:new Date().toISOString()}).eq("id",r.id);if(error){say(error.message);finish.disabled=false;}else await load();};
+    el("button", "Add reminders", b).onclick = () => calendar(r);
+    el("button", "Delete", b).onclick = async () => {
+      if (!confirm("Delete " + r.title + "?")) return;
+      const { error } = await sb.from("renewals").delete().eq("id", r.id);
+      error ? say(error.message) : load();
+    };
+  });
+}
+
+function calendar(r) {
+  const title = String(r.title).replace(/[\\;,]/g, "\\$&").replace(/\r?\n/g, " ");
+  const lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//HIVE//EN", "BEGIN:VEVENT", "UID:" + r.id + "@hive",
+    "DTSTAMP:" + new Date().toISOString().replace(/[-:]|\.\d+/g, ""), "DTSTART;VALUE=DATE:" + r.expiry_date.replace(/-/g, ""), "SUMMARY:" + title];
+  LEADS.forEach(n => lines.push("BEGIN:VALARM", "ACTION:DISPLAY", "DESCRIPTION:" + title, "TRIGGER:-P" + n + "D", "END:VALARM"));
+  lines.push("END:VEVENT", "END:VCALENDAR", "");
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([lines.join("\r\n")], { type: "text/calendar" }));
+  a.download = "hive-reminder.ics"; a.click();
+}
+
+async function prepare(file) {
+  let blob = file;
+  if (file.type.startsWith("image/")) {
+    const m = await createImageBitmap(file), k = Math.min(1, 1600 / Math.max(m.width, m.height));
+    const c = document.createElement("canvas"); c.width = m.width * k; c.height = m.height * k;
+    const x = c.getContext("2d"); x.fillStyle = "#fff"; x.fillRect(0, 0, c.width, c.height); x.drawImage(m, 0, 0, c.width, c.height);
+    blob = await new Promise(ok => c.toBlob(ok, "image/jpeg", .85));
+  }
+  if (blob.size > 3e6) throw new Error("That file is too big. Use one under 3 MB.");
+  const url = await new Promise((ok, no) => { const f = new FileReader(); f.onload = () => ok(f.result); f.onerror = no; f.readAsDataURL(blob); });
+  return { fileBase64: url.split(",")[1], mimeType: blob.type };
+}
+
+$("read").onclick = async () => {
+  const text = $("text").value.trim(), file = $("file").files[0];
+  if (!text && !file) return say("Paste text or choose a file first.");
+  $("read").disabled = true; $("read").textContent="Reading…"; say("Reading…");
+  try {
+    const { data: { session } } = await sb.auth.getSession();
+    const res = await fetch("/api/extract", { method: "POST",
+      headers: { "Content-Type": "application/json", Authorization: "Bearer " + session?.access_token },
+      body: JSON.stringify({ text, ...(file ? await prepare(file) : {}) }) });
+    const d = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error(d.error || "Server error " + res.status);
+    $("title").value = d.title || ""; $("type").value = d.document_type || "other";
+    $("date_").value = d.expiry_date || ""; $("fee").value = d.amount ?? "";
+    $("who").value = d.family_member || ""; $("notes").value = d.notes || "";
+    say("Check the details, then save.");
+  } catch (e) { say(e instanceof TypeError ? "Could not read that. Check your internet, or enter the details yourself." : e.message); }
+  $("read").disabled = false; $("read").textContent="Read it for me";
+};
+
+let editId = null, editTask = null;
+function editRenewal(r) {
+  fresh(); editId = r.id; $("addTitle").textContent = "Edit renewal";
+  $("title").value = r.title || ""; $("type").value = r.document_type || "other"; $("date_").value = r.expiry_date || "";
+  $("fee").value = r.estimated_fee_aed ?? ""; $("who").value = r.family_member || ""; $("notes").value = r.notes || "";
+}
+$("form").onsubmit = async e => {
+  e.preventDefault(); if (savingRenewal) return; savingRenewal=true; const saveButton=$("form").querySelector("button[type=submit],button.main"); saveButton.disabled=true;saveButton.textContent="Saving…";
+  const row = { title: $("title").value.trim(), document_type: $("type").value, expiry_date: $("date_").value,
+    estimated_fee_aed: $("fee").value ? Number($("fee").value) : null,
+    family_member: $("who").value.trim() || "Self", notes: $("notes").value.trim() || null };
+  const { data, error } = editId
+    ? await sb.from("renewals").update(row).eq("id", editId).select()
+    : await sb.from("renewals").insert({ ...row, user_id: user.id, reminder_lead_days: LEADS }).select();
+  savingRenewal=false;saveButton.disabled=false;saveButton.textContent="Save";
+  if (error) return say(error.message);
+  if (!data?.length) return say("Nothing was saved. Please try again.");
+  const edited = editId; editId = null; show(edited ? "vault" : "home");
+  say(edited ? "Renewal updated. If the date changed, replace the old calendar reminder." : "Renewal saved ✓");
+};
+document.querySelectorAll("[data-toggle-password]").forEach(b=>b.addEventListener("click",()=>{
+  const input=$(b.dataset.togglePassword), visible=input.type==="password";
+  input.type=visible?"text":"password";
+  b.setAttribute("aria-pressed",String(visible));b.setAttribute("aria-label",visible?"Hide password":"Show password");
+  b.textContent=visible?"🙈":"👁️";
+}));
+const creds = () => ({ email: $("email").value.trim(), password: $("pass").value });
+$("auth").onsubmit = async e => { e.preventDefault(); const { error } = await sb.auth.signInWithPassword(creds()); if (error) say(error.message); };
+$("up").onclick = async () => { const { data, error } = await sb.auth.signUp(creds()); say(error ? error.message : data.session ? "" : "Check your email to confirm."); };
+$("forgot").onclick = async () => {
+  const email=$("email").value.trim();if (!email) return say("Enter your email address first.");
+  $("forgot").disabled=true;
+  const {error}=await sb.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname});
+  $("forgot").disabled=false;
+  say(error ? "Unable to send reset email: "+error.message : "If that account exists, check your inbox for a password reset link.");
+};
+$("resetForm").onsubmit=async e=>{e.preventDefault();const p=$("resetPass").value;
+  if(p.length<12) return say("Use at least 12 characters.");
+  if(p!==$("resetConfirm").value)return say("Passwords do not match.");
+  const button=$("resetForm").querySelector("button");button.disabled=true;
+  const {error}=await sb.auth.updateUser({password:p});button.disabled=false;
+  if(error)return say(error.message);
+  recoveryMode=false;$("resetPass").value=$("resetConfirm").value="";
+  await sb.auth.signOut();show("auth");say("Password updated. Please sign in with your new password.");
+};
+$("magic").onclick = async () => { const { error } = await sb.auth.signInWithOtp({ email: creds().email, options: { emailRedirectTo: location.origin } }); say(error ? error.message : "Link sent. Check your email."); };
+$("attach").onclick = () => fresh();
+$("refreshApp").onclick = () => {
+  if (!confirm("Refresh HIVE_ now? Unsaved text or edits will be lost.")) return;
+  const url = new URL(location.href);
+  url.searchParams.set("hive_refresh", String(Date.now()));
+  url.hash = "";
+  location.replace(url.href);
+};
+$("export").onclick = async () => {
+  const [r, t] = await Promise.all([sb.from("renewals").select("*").order("expiry_date"), sb.from("tasks").select("*").order("due_date")]);
+  if (r.error || t.error) return say((r.error || t.error).message);
+  const cell = v => { let x = String(v ?? ""); if (/^[=+\-@]/.test(x)) x = "'" + x; return '"' + x.replace(/"/g, '""') + '"'; };
+  const rowsOut = [["Kind", "Title", "Date", "Time", "Fee AED", "For", "Notes", "Done"],
+    ...r.data.map(x => ["Renewal", x.title, x.expiry_date, "", x.estimated_fee_aed, x.family_member, x.notes, ""]),
+    ...t.data.map(x => ["Task", x.title, x.due_date, x.due_time, "", "", "", x.done ? "Yes" : "No"])];
+  download("hive-data.csv", "text/csv", "\ufeff" + rowsOut.map(x => x.map(cell).join(",")).join("\r\n"));
+};
+$("delacct").onclick = async () => {
+  if ($("delword").value.trim().toUpperCase() !== "DELETE") return say("Type DELETE in the box first.");
+  $("delacct").disabled = true;
+  const { error } = await sb.rpc("delete_my_account");
+  $("delacct").disabled = false;
+  if (error) return say(error.message);
+  $("delword").value = ""; await sb.auth.signOut({ scope: "local" }); say("Your account was deleted.");
+};
+$("out").onclick = async () => {
+  try { // stop notifications for this account on this phone
+    const sub = await (await navigator.serviceWorker?.getRegistration())?.pushManager.getSubscription();
+    if (sub) { await sb.rpc("remove_push", { p_endpoint: sub.endpoint }); await sub.unsubscribe(); }
+  } catch {}
+  sb.auth.signOut();
+};
+const fresh = () => { editId = null; $("addTitle").textContent = "Add a renewal"; $("form").reset(); $("text").value = ""; $("file").value = ""; show("add"); };
+$("askform").onsubmit = e => { e.preventDefault(); const q = $("ask").value.trim(); $("ask").value = ""; q ? chat(q) : show("brain"); };
+$("chatform").onsubmit = e => { e.preventDefault(); const q = $("q").value.trim(); $("q").value = ""; if (q) chat(q); };
+document.querySelectorAll("[data-ask]").forEach(b => b.onclick = () => chat(b.dataset.ask));
+document.querySelectorAll("[data-page]").forEach(b => b.onclick = () => show(b.dataset.page));
+$("avatar").onclick = () => show("settings");
+$("bell").onclick = () => show("vault");
+  
+$("saveName").onclick = async () => { const { data, error } = await sb.auth.updateUser({ data: { name: $("name").value.trim() } }); if (error) return say(error.message); user = data.user; show("home"); };
+const resetTask = () => { editTask = null; $("taskform").reset(); $("taskbtn").textContent = "Add task"; $("taskcancel").hidden = true; };
+$("taskcancel").onclick = resetTask;
+$("taskform").onsubmit = async e => {
+  e.preventDefault(); if (savingTask) return; savingTask=true;$("taskbtn").disabled=true;$("taskbtn").textContent="Saving…";
+  const repeat = $("trepeat").value || null;
+  const row = { title: $("task").value.trim(), due_date: $("tdate").value || (repeat ? today() : null), due_time: $("ttime").value || null, repeat };
+  const { error } = editTask ? await sb.from("tasks").update(row).eq("id", editTask) : await sb.from("tasks").insert({ ...row, user_id: user.id });
+  savingTask=false;$("taskbtn").disabled=false;
+  if (error) {$("taskbtn").textContent=editTask?"Save task":"Add task";return say(error.message);}
+  resetTask(); await load();say("Task saved ✓");
+};
+$("new").onclick = fresh;
+$("file").addEventListener("change",()=>{$("selectedFile").textContent=$("file").files[0]?.name || "";});
+document.querySelectorAll("[data-filter]").forEach(b=>b.onclick=()=>{taskFilter=b.dataset.filter;document.querySelectorAll("[data-filter]").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));load();});
+document.querySelectorAll("[data-status]").forEach(b=>b.onclick=()=>{taskFilter=b.dataset.status==="completed"?"completed":b.dataset.status==="today"?"today":"all";show("planner");});
+$("search").oninput = search;
+document.querySelectorAll("nav button").forEach(n => n.onclick = () => n.dataset.go === "add" ? fresh() : show(n.dataset.go));
+$("back").onclick = () => show("home");
+
+sb.auth.onAuthStateChange((event, session) => {
+  if(event === "PASSWORD_RECOVERY") {recoveryMode=true;setTimeout(()=>show("resetScreen"),0);return;}
+  const was = user?.id; user = session?.user || null;
+  if (was !== user?.id) { history = []; rows = []; tasks = []; $("chat").textContent = ""; }
+  if (!recoveryMode && (event === "INITIAL_SESSION" || was !== user?.id)) setTimeout(() => show(user ? (new URLSearchParams(location.search).get("page") === "vault" ? "vault" : "home") : "auth"), 0);
+});
+// Seven-segment digits: every bar is a separate tapered piece
+const H = (x, y) => `M${x} ${y}l1.2-1.2h2.4l1.2 1.2-1.2 1.2h-2.4Z`;
+const V = (x, y) => `M${x} ${y}l1.2 1.2v3.2l-1.2 1.2-1.2-1.2v-3.2Z`;
+const BARS = { a: H(2.6, 1.2), g: H(2.6, 9), d: H(2.6, 16.8), f: V(1.2, 2.1), b: V(8.8, 2.1), e: V(1.2, 10.3), c: V(8.8, 10.3) };
+const DIGITS = ["abcdef", "bc", "abged", "abgcd", "fgbc", "afgcd", "afgedc", "abc", "abcdefg", "abcdfg"];
+let shown = "";
+function drawClock(hhmm) {
+  if (hhmm === shown) return;
+  shown = hhmm;
+  if (!$("nums")) return; $("nums").innerHTML = [...hhmm].map((n, i) =>
+    `<path transform="translate(${[1, 13.5, 33.5, 46][i]}) skewX(-7)" d="${[...DIGITS[n]].map(k => BARS[k]).join("")}"/>`).join("");
+}
+
+function tick() {
+  const n = new Date(), p = v => String(v).padStart(2, "0");
+  drawClock(p(n.getHours()) + p(n.getMinutes()));
+  $("clock").textContent = p(n.getHours()) + ":" + p(n.getMinutes());
+  $("date").textContent = n.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" });
+}
+tick(); setInterval(tick, 30000); document.addEventListener("visibilitychange",()=>{if(!document.hidden)tick();});
+// Push notifications
+const VAPID = "BFgYSNGrP45Ia6_j5ww-65Uwv4kFw5DRITAb2KT_YMHBvH09a91S6P5OJFwuhPK98TlZttNAbzE50t8xwxW_u6w";
+const canPush = "serviceWorker" in navigator && "PushManager" in window && "Notification" in window;
+if (canPush) navigator.serviceWorker.register("/sw.js").catch(() => {});
+
+async function savePush() {
+  const reg = await navigator.serviceWorker.ready;
+  const key = Uint8Array.from(atob(VAPID.replace(/-/g, "+").replace(/_/g, "/")), c => c.charCodeAt(0));
+  const sub = await reg.pushManager.getSubscription() || await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: key });
+  const j = sub.toJSON();
+  const { error } = await sb.rpc("save_push", { p_endpoint: j.endpoint, p_p256dh: j.keys.p256dh, p_auth: j.keys.auth });
+  if (error) throw error;
+  document.querySelectorAll(".notify").forEach(b=>b.textContent="🔔 Notifications enabled on this device");
+}
+function notifyButtons() {
+  const on = canPush && Notification.permission === "granted";
+  document.querySelectorAll(".notify").forEach(b => { b.hidden = on && !!b.closest("#home"); b.textContent = on ? "🔔 Check notification setup" : "🔔 Turn on notifications"; });
+}
+document.querySelectorAll(".notify").forEach(b => b.onclick = async () => {
+  if (!canPush) return say("On iPhone: tap Share, Add to Home Screen, then open HIVE_ from that icon and try again.");
+  try {
+    if (await Notification.requestPermission() !== "granted") return say("Notifications are blocked. Allow them for HIVE_ in your phone’s Settings.");
+    await savePush(); notifyButtons(); say("Notifications are on for this phone.");
+  } catch (e) { say("Could not turn on notifications: " + e.message); }
+});
+sb.auth.onAuthStateChange((event, session) => setTimeout(() => {
+  notifyButtons();
+  if (session && canPush && Notification.permission === "granted") savePush().catch(() => {});
+}, 0));
+// Light and dark theme: follows the phone until the user taps the button
+const lightPhone = matchMedia("(prefers-color-scheme: light)");
+function paintTheme(t) {
+  document.documentElement.dataset.theme = t;
+  $("theme").textContent = t === "light" ? "🌙" : "☀️";
+  $("theme").setAttribute("aria-label", t === "light" ? "Switch to dark mode" : "Switch to light mode");
+  document.querySelector('meta[name="theme-color"]').content = t === "light" ? "#F4F7F9" : "#0B1120";
+}
+paintTheme(document.documentElement.dataset.theme);
+$("theme").onclick = () => {
+  const t = document.documentElement.dataset.theme === "light" ? "dark" : "light";
+  try { localStorage.setItem("hive-theme", t); } catch {}
+  paintTheme(t);
+};
+lightPhone.addEventListener("change", e => {
+  let saved; try { saved = localStorage.getItem("hive-theme"); } catch {}
+  if (!saved) paintTheme(e.matches ? "light" : "dark");
+});
+$("alarmHelp").hidden = !/iPhone|iPad|iPod/.test(navigator.userAgent);
+$("alarmReady").onclick = () => { try { localStorage.setItem("hive-alarm-ok", "1"); } catch {} $("alarmHelp").open = false; say("Now tap ⏰ on your task."); };
+</script><script src="./hive-dashboard-icon.js" defer></script>
+<!-- Legacy Brain icon injector removed: new heading logo is in HTML. -->
+
+<script src="./brain-live.js" defer></script>
+<script src="./hive-combined.js" defer></script><script defer src="./hive-home-v2.js"></script>
+<script defer src="./brain-layout-neural.js"></script>
+<script defer src="./hive-fuel-metal.js"></script>
+
+
+<script defer src="./hive-voice-controller.js"></script>
+
+
+
+<script defer src="./hive-home-brain.js"></script><script>
+(function(){
+const box=document.querySelector('#home .glance');if(!box)return;
+const panel=document.createElement('section');panel.id='hive-glance-details';panel.hidden=true;panel.setAttribute('aria-live','polite');panel.className='box';box.insertAdjacentElement('afterend',panel);
+function dateValue(v){if(!v)return null;const d=new Date(String(v).slice(0,10)+'T12:00:00');return Number.isNaN(d.getTime())?null:d;}
+box.addEventListener('click',e=>{const b=e.target.closest('[data-glance]');if(!b)return;
+const kind=b.dataset.glance;if(!['week','month','fees'].includes(kind))return;
+const now=new Date();now.setHours(0,0,0,0);const end=new Date(now);
+if(kind==='week')end.setDate(now.getDate()+6);else if(kind==='month')end.setMonth(now.getMonth()+1,0);else end.setDate(now.getDate()+30);
+const matches=[];
+if(typeof rows!=='undefined')for(const r of rows){if(r.completed_at)continue;const d=dateValue(r.expiry_date);if(d&&d>=now&&d<=end)matches.push({name:r.title||'Renewal',date:d,fee:Number(r.estimated_fee_aed)||0});}
+if(kind!=='fees'&&typeof tasks!=='undefined')for(const t of tasks){if(t.done)continue;const d=dateValue(t.due_date);if(d&&d>=now&&d<=end)matches.push({name:t.title||'Task',date:d});}
+panel.replaceChildren();const title=document.createElement('h3');title.textContent=kind==='week'?'Due in 7 days':kind==='month'?'Due this month':'AED fees in 30 days';panel.append(title);
+if(!matches.length){const p=document.createElement('p');p.textContent='No matching items.';panel.append(p);}else for(const item of matches.sort((a,b)=>a.date-b.date)){const p=document.createElement('p');p.textContent=item.name+' · '+item.date.toLocaleDateString()+(kind==='fees'?' · AED '+item.fee.toFixed(2):'');panel.append(p);}
+const close=document.createElement('button');close.type='button';close.textContent='Close';close.addEventListener('click',()=>{panel.hidden=true;});panel.append(close);panel.hidden=false;panel.scrollIntoView({behavior:'smooth',block:'nearest'});
+});
+})();
+</script><script defer src="./hive-emergency-neural.js"></script></body></html>
