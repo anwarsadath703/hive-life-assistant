@@ -1,0 +1,10 @@
+/* HIVE_ final Home visual interaction layer. Does not alter layout or records. */
+#home.hive-home-listening .hero, #home.hive-home-listening .hive-v22-hero {box-shadow:inset 0 0 0 1px rgba(34,211,238,.7),0 0 16px rgba(34,211,238,.25)}
+#home.hive-home-thinking .hero, #home.hive-home-thinking .hive-v22-hero {animation:hiveHomePulse 1.4s ease-in-out infinite alternate}
+#home.hive-home-thinking .greet .bot, #home.hive-home-thinking .hive-v22-hero img {filter:drop-shadow(0 0 14px rgba(168,85,247,.65))}
+#home.hive-home-success .hero, #home.hive-home-success .hive-v22-hero {box-shadow:0 0 13px rgba(52,211,153,.4)}
+#home.hive-home-listening input, #home.hive-home-thinking input {outline:1px solid rgba(34,211,238,.55);outline-offset:2px}
+#home .hive-smart-overdue {border-color:rgba(248,113,113,.75)!important}
+#home .hive-smart-due-soon {border-color:rgba(251,191,36,.65)!important}
+@keyframes hiveHomePulse {from{box-shadow:0 0 5px rgba(34,211,238,.2)}to{box-shadow:0 0 17px rgba(168,85,247,.55)}}
+@media(prefers-reduced-motion:reduce){#home.hive-home-thinking .hero,#home.hive-home-thinking .hive-v22-hero{animation:none!important}}
