@@ -253,9 +253,9 @@ header .hive-header-brand{display:flex;align-items:center;gap:9px;font-size:1.6r
   <!-- Notification permission setup is available in Profile; Home banner removed. -->
   <div class="daily-stats" aria-label="Your day"><button data-status="overdue"><b id="statOverdue">0</b><span>Overdue</span></button><button data-status="today"><b id="statToday">0</b><span>Due Today</span></button><button data-status="completed"><b id="statCompleted">0</b><span>Completed</span></button></div>
 <div class="glance">
-    <button data-ask="What is due this week?"><b id="gWeek">0</b>Due in 7 days</button>
-    <button data-ask="What is due this month?"><b id="gMonth">0</b>Due this month</button>
-    <button data-ask="Calculate renewal expenses due soon"><b id="gFees">0</b>AED fees, 30 days</button>
+    <button data-glance="week"><b id="gWeek">0</b>Due in 7 days</button>
+    <button data-glance="month"><b id="gMonth">0</b>Due this month</button>
+    <button data-glance="fees"><b id="gFees">0</b>AED fees, 30 days</button>
   </div>
   <div class="box"><div class="bar"><h3>Today’s Priorities</h3><button class="link" data-page="planner">View all →</button></div><div id="todayList"></div></div>
   <div class="box"><div class="bar"><h3>Upcoming Renewals</h3><button class="link" data-page="vault">View all →</button></div><div id="upcomingList"></div></div>
@@ -717,15 +717,7 @@ document.querySelectorAll("[data-ask]").forEach(b => b.onclick = () => chat(b.da
 document.querySelectorAll("[data-page]").forEach(b => b.onclick = () => show(b.dataset.page));
 $("avatar").onclick = () => show("settings");
 $("bell").onclick = () => show("vault");
-$("mic").onclick = () => {
-  const R = window.SpeechRecognition || window.webkitSpeechRecognition;
-  const manual = () => { $("ask").focus(); say("Voice is not available here. Use the microphone on your keyboard."); };
-  if (!R) return manual();
-  const rec = new R(); rec.lang = navigator.language;
-  rec.onresult = e => { $("ask").value = e.results[0][0].transcript; say("Tap send to ask."); };
-  rec.onerror = manual;
-  try { rec.start(); say("Listening…"); } catch { manual(); }
-};
+  (()=>{const b=$("mic"),input=$("ask"),R=window.SpeechRecognition||window.webkitSpeechRecognition;let rec=null,timer=null;const label=b.querySelector('.mic-caption');function reset(){if(timer)clearTimeout(timer);timer=null;rec=null;b.setAttribute('aria-pressed','false');if(label)label.textContent='Speak';}b.setAttribute('aria-pressed','false');b.onclick=()=>{if(rec){const r=rec;reset();try{r.stop()}catch{}return;}if(!R){input.focus();say('Voice recognition is unavailable here. Use keyboard dictation.');return;}let r;try{r=new R();r.lang=navigator.language||'en-US';r.interimResults=false;r.continuous=false;r.onresult=e=>{const t=e.results?.[0]?.[0]?.transcript;if(t)input.value=t;say('Review your words, then tap Send.');};r.onerror=e=>{say('Microphone: '+(e.error||'unavailable')+'. You can type instead.');reset()};r.onend=reset;r.start();rec=r;b.setAttribute('aria-pressed','true');if(label)label.textContent='Stop';say('Listening…');timer=setTimeout(()=>{try{r.abort()}catch{}reset()},15000)}catch{reset();input.focus();say('Could not start voice input. Check microphone permission.')}};document.addEventListener('visibilitychange',()=>{if(document.hidden&&rec){const r=rec;reset();try{r.abort()}catch{}}});})();
 $("saveName").onclick = async () => { const { data, error } = await sb.auth.updateUser({ data: { name: $("name").value.trim() } }); if (error) return say(error.message); user = data.user; show("home"); };
 const resetTask = () => { editTask = null; $("taskform").reset(); $("taskbtn").textContent = "Add task"; $("taskcancel").hidden = true; };
 $("taskcancel").onclick = resetTask;
@@ -882,4 +874,5 @@ $("alarmReady").onclick = () => { try { localStorage.setItem("hive-alarm-ok", "1
 <script defer src="./brain-layout-neural.js"></script>
 <script defer src="./hive-fuel-metal.js"></script>
 <script defer src="./hive-v224-ux.js"></script>
+<script defer src="./hive-v234-stability.js"></script>
 </body></html>
