@@ -3,7 +3,7 @@ const brain=document.getElementById('brain'),home=document.getElementById('home'
 const grid=brain.querySelector('.hive-uae-grid');
 if(!document.getElementById('hiveEmergency')){
 const card=document.createElement('section');card.id='hiveEmergency';card.className='hive-emergency';
-card.innerHTML='<button type="button" class="hive-emergency-head" aria-expanded="false" aria-controls="hiveEmergencyDetails"><span class="hive-siren">🚨</span><span class="hive-emergency-title"><b>Emergency</b><strong>999 · 998 · 997</strong><small>Police · Ambulance · Fire</small></span><span aria-hidden="true">➜</span></button><div id="hiveEmergencyDetails" hidden></div>';
+card.innerHTML='<button type="button" class="hive-emergency-head" aria-expanded="false" aria-controls="hiveEmergencyDetails"><span class="hive-siren" aria-hidden="true">🛡️</span><span class="hive-emergency-title"><b>Emergency</b><strong>999 · 998 · 997</strong><small>Police · Ambulance · Fire</small></span><span aria-hidden="true">➜</span></button><div id="hiveEmergencyDetails" hidden></div>';
 const upcoming=home.querySelector('#upcomingList')?.closest('.box');if(upcoming)upcoming.insertAdjacentElement('afterend',card);else home.append(card);
 const services=[['👮 Police','999'],['🚑 Ambulance','998'],['🚒 Fire / Civil Defence','997']];
 const detail=card.querySelector('#hiveEmergencyDetails');for(const [name,number] of services){const row=document.createElement('div');row.className='hive-emergency-row';const label=document.createElement('span');label.textContent=name;const link=document.createElement('a');link.href='tel:'+number;link.textContent=number+' · Call';link.setAttribute('aria-label','Call '+name+' at '+number);row.append(label,link);detail.append(row)}

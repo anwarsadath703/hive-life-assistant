@@ -824,4 +824,8 @@ $("alarmReady").onclick = () => { try { localStorage.setItem("hive-alarm-ok", "1
 
 <script defer src="./hive-voice-controller.js"></script>
 <script defer src="./hive-selected-labels.js"></script>
+
+<script>/* HIVE V2.3.6 local live visor clock */
+(()=>{const home=document.getElementById('home');if(!home)return;const hero=home.querySelector('.greet');if(!hero)return;const face=document.createElement('time');face.className='hive-v236-live-clock';face.setAttribute('aria-label','Local time');hero.style.position='relative';hero.append(face);function update(){const d=new Date();face.textContent=d.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit',hour12:false});face.dateTime=d.toISOString()}update();setInterval(update,15000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)update()})})();
+</script>
 </body></html>
