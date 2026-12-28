@@ -286,7 +286,7 @@ header .hive-header-brand{display:flex;align-items:center;gap:9px;font-size:1.6r
 </section>
 
 <section id="brain" hidden>
-  <div class="hive-brain-heading"><img class="hive-brain-logo" src="./hive-brain-logo.jpg" alt="" width="72" height="72"><h1>HIVE Brain</h1></div>
+  <div class="hive-brain-heading"><img class="hive-brain-logo" src="./hive-brain-logo-transparent.png" alt="" width="72" height="72"><h1>HIVE Brain</h1></div>
   <p class="sub">Your futuristic UAE knowledge hub.</p>
   <div id="chat"></div>
   <form id="chatform" class="two"><button type="button" id="attach" aria-label="Attach photo or PDF" style="width:52px;flex:none">📎</button><input id="q" placeholder="Type a message" aria-label="Message" required><button type="button" id="brainVoice" aria-label="Speak to Brain" title="Speak to Brain" style="width:48px;flex:none">🎙️</button><button class="main" style="width:56px;flex:none" aria-label="Send">➜</button></form>
@@ -717,7 +717,7 @@ document.querySelectorAll("[data-ask]").forEach(b => b.onclick = () => chat(b.da
 document.querySelectorAll("[data-page]").forEach(b => b.onclick = () => show(b.dataset.page));
 $("avatar").onclick = () => show("settings");
 $("bell").onclick = () => show("vault");
-  (()=>{const b=$("mic"),input=$("ask"),R=window.SpeechRecognition||window.webkitSpeechRecognition;let rec=null,timer=null;const label=b.querySelector('.mic-caption');function reset(){if(timer)clearTimeout(timer);timer=null;rec=null;b.setAttribute('aria-pressed','false');if(label)label.textContent='Speak';}b.setAttribute('aria-pressed','false');b.onclick=()=>{if(rec){const r=rec;reset();try{r.stop()}catch{}return;}if(!R){input.focus();say('Voice recognition is unavailable here. Use keyboard dictation.');return;}let r;try{r=new R();r.lang=navigator.language||'en-US';r.interimResults=false;r.continuous=false;r.onresult=e=>{const t=e.results?.[0]?.[0]?.transcript;if(t)input.value=t;say('Review your words, then tap Send.');};r.onerror=e=>{say('Microphone: '+(e.error||'unavailable')+'. You can type instead.');reset()};r.onend=reset;r.start();rec=r;b.setAttribute('aria-pressed','true');if(label)label.textContent='Stop';say('Listening…');timer=setTimeout(()=>{try{r.abort()}catch{}reset()},15000)}catch{reset();input.focus();say('Could not start voice input. Check microphone permission.')}};document.addEventListener('visibilitychange',()=>{if(document.hidden&&rec){const r=rec;reset();try{r.abort()}catch{}}});})();
+  
 $("saveName").onclick = async () => { const { data, error } = await sb.auth.updateUser({ data: { name: $("name").value.trim() } }); if (error) return say(error.message); user = data.user; show("home"); };
 const resetTask = () => { editTask = null; $("taskform").reset(); $("taskbtn").textContent = "Add task"; $("taskcancel").hidden = true; };
 $("taskcancel").onclick = resetTask;
@@ -815,64 +815,13 @@ $("alarmHelp").hidden = !/iPhone|iPad|iPod/.test(navigator.userAgent);
 $("alarmReady").onclick = () => { try { localStorage.setItem("hive-alarm-ok", "1"); } catch {} $("alarmHelp").open = false; say("Now tap ⏰ on your task."); };
 </script><script src="./hive-dashboard-icon.js" defer></script>
 <!-- Legacy Brain icon injector removed: new heading logo is in HTML. -->
-<script>
-(()=>{
-  const button=document.getElementById('brainVoice');
-  const input=document.getElementById('q');
-  if(!button||!input)return;
-  const Recognition=window.SpeechRecognition||window.webkitSpeechRecognition;
-  let recognition=null, listening=false, watchdog=null;
-  function reset(){
-    listening=false;
-    recognition=null;
-    if(watchdog){clearTimeout(watchdog);watchdog=null;}
-    button.textContent='🎙️';
-    button.setAttribute('aria-pressed','false');
-    button.setAttribute('aria-label','Speak to Brain');
-    button.title='Speak to Brain';
-  }
-  button.setAttribute('aria-pressed','false');
-  button.onclick=()=>{
-    if(listening){
-      const current=recognition;
-      reset();
-      try{current?.stop();}catch{}
-      return;
-    }
-    if(!Recognition){reset();input.focus();button.title='Use keyboard dictation';return;}
-    let instance;
-    try{instance=new Recognition();}catch{reset();input.focus();return;}
-    recognition=instance;
-    instance.lang=navigator.language||'en-US';
-    instance.continuous=false;
-    instance.interimResults=false;
-    instance.onresult=e=>{
-      const transcript=e.results?.[0]?.[0]?.transcript;
-      if(transcript)input.value=transcript;
-      input.focus();
-      reset();
-    };
-    instance.onerror=()=>{reset();input.focus();};
-    instance.onend=reset;
-    try{
-      instance.start();
-      listening=true;
-      button.textContent='⏹';
-      button.setAttribute('aria-pressed','true');
-      button.setAttribute('aria-label','Stop listening');
-      button.title='Tap to stop listening';
-      watchdog=setTimeout(()=>{try{instance.abort();}catch{}reset();},15000);
-    }catch{reset();input.focus();}
-  };
-  document.addEventListener('visibilitychange',()=>{
-    if(document.hidden&&listening){const current=recognition;reset();try{current?.abort();}catch{}}
-  });
-})();
-</script>
+
 <script src="./brain-live.js" defer></script>
 <script src="./hive-combined.js" defer></script><script defer src="./hive-home-v2.js"></script>
 <script defer src="./brain-layout-neural.js"></script>
 <script defer src="./hive-fuel-metal.js"></script>
-<script defer src="./hive-v224-ux.js"></script>
-<script defer src="./hive-v234-stability.js"></script>
+
+
+<script defer src="./hive-voice-controller.js"></script>
+<script defer src="./hive-selected-labels.js"></script>
 </body></html>

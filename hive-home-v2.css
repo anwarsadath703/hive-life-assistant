@@ -97,3 +97,24 @@
 #brain .hive-brain-logo{width:84px!important;height:84px!important;object-fit:contain!important;mix-blend-mode:screen}
 [data-theme=light] #brain .hive-brain-logo{mix-blend-mode:multiply}
 #home .hive-v234-emergency{margin:14px 0!important;width:100%!important;max-width:100%!important;min-height:94px!important}
+
+/* V2.3.5 integrated fixes */
+#home #hiveEmergency{display:block!important;position:relative!important;min-height:0!important;margin:12px 0 20px!important;padding:12px 14px!important;border-radius:18px!important;border:1px solid #e36b86!important;background:linear-gradient(110deg,#521b3d,#28162f)!important;color:#fff!important;overflow:visible!important}
+#home #hiveEmergency .hive-emergency-head{display:grid!important;grid-template-columns:32px minmax(0,1fr) 22px!important;gap:9px!important;align-items:center!important;width:100%!important;min-height:70px!important;margin:0!important;padding:4px!important;border:0!important;background:none!important;color:#fff!important;text-align:left!important}
+#home #hiveEmergency .hive-emergency-title{display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:2px!important;min-width:0!important;white-space:normal!important}
+#home #hiveEmergency .hive-emergency-title b{font-size:1rem!important;line-height:1.1!important}
+#home #hiveEmergency .hive-emergency-title strong{font-size:1.05rem!important;line-height:1.2!important;letter-spacing:.02em!important}
+#home #hiveEmergency .hive-emergency-title small{font-size:.72rem!important;line-height:1.2!important;color:#ffe3e9!important}
+#home #hiveEmergency .hive-siren{font-size:1.35rem!important}
+#home #hiveEmergency #hiveEmergencyDetails[hidden]{display:none!important}
+#home #hiveEmergency #hiveEmergencyDetails:not([hidden]){display:grid!important;gap:8px!important;padding:12px 0 3px!important}
+#home #hiveEmergency .hive-emergency-row{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:8px!important;flex-wrap:wrap!important}
+#home #hiveEmergency a{color:#fff!important;text-decoration:underline!important}
+[data-theme=light] #home #hiveEmergency{background:#fff1f4!important;color:#7f1d35!important}
+[data-theme=light] #home #hiveEmergency .hive-emergency-head,[data-theme=light] #home #hiveEmergency a{color:#7f1d35!important}
+[data-theme=light] #home #hiveEmergency .hive-emergency-title small{color:#9b314b!important}
+#brain .hive-v221-select{opacity:1!important;color:var(--ink)!important;-webkit-text-fill-color:var(--ink)!important;min-height:42px!important;appearance:menulist!important;-webkit-appearance:menulist!important}
+#brain .hive-v235-selected{display:block!important;font-size:.75rem!important;color:var(--ink)!important;line-height:1.4!important;font-weight:700!important}
+#brain .hive-brain-logo{background:transparent!important;mix-blend-mode:normal!important;width:84px!important;height:84px!important}
+#brain #chatform,#brain #q{position:relative!important;z-index:5!important;pointer-events:auto!important}
+#brain #hiveBrainLivingCanvas{pointer-events:none!important}
