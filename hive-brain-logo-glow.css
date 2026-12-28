@@ -1,7 +1,6 @@
-/* HIVE_ Brain logo glow: supplied artwork, compact heading only */
-#brain .hive-brain-heading{display:flex;align-items:center;gap:12px;margin:0 0 8px;min-width:0}
-#brain .hive-brain-heading h1{margin:0;font-size:clamp(1.55rem,6vw,2.1rem);line-height:1.1}
-#brain .hive-brain-logo{width:72px;height:72px;flex:0 0 72px;object-fit:contain;mix-blend-mode:screen;animation:hive-brain-glow 2.8s ease-in-out infinite;filter:drop-shadow(0 0 6px #22d3ee)}
-@keyframes hive-brain-glow{0%,100%{filter:drop-shadow(0 0 4px #22d3ee) drop-shadow(0 0 8px #a855f7);opacity:.8}50%{filter:drop-shadow(0 0 12px #22d3ee) drop-shadow(0 0 20px #a855f7);opacity:1}}
-@media(prefers-reduced-motion:reduce){#brain .hive-brain-logo{animation:none;filter:drop-shadow(0 0 6px #22d3ee);opacity:1}}
-@media(max-width:360px){#brain .hive-brain-logo{width:60px;height:60px;flex-basis:60px}}
+/* V2.2.6: keep V2.2.5 Brain heading image and size. */
+#brain .hive-brain-logo { width:72px; height:72px; object-fit:contain; border-radius:14px; filter:drop-shadow(0 0 7px rgba(34,211,238,.4)); transition:filter .25s ease; }
+#brain.hive-ai-thinking .hive-brain-logo { animation:hiveThinkingGlow 1.25s ease-in-out infinite alternate; }
+@keyframes hiveThinkingGlow { from {filter:drop-shadow(0 0 7px rgba(34,211,238,.5));} to {filter:drop-shadow(0 0 18px rgba(168,85,247,.95)) drop-shadow(0 0 7px #22d3ee);} }
+body.light #brain .hive-brain-logo, [data-theme="light"] #brain .hive-brain-logo {background:rgba(9,24,50,.10); outline:1px solid rgba(25,93,157,.38); filter:drop-shadow(0 0 5px rgba(40,70,160,.35));}
+@media(prefers-reduced-motion:reduce){#brain.hive-ai-thinking .hive-brain-logo{animation:none;filter:drop-shadow(0 0 10px #22d3ee)}}
