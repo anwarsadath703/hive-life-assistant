@@ -5,9 +5,9 @@ if(grid&&!document.getElementById('hiveEmergency')){
 const card=document.createElement('section');card.id='hiveEmergency';card.className='hive-emergency';
 card.innerHTML='<button type="button" class="hive-emergency-head" aria-expanded="false" aria-controls="hiveEmergencyDetails"><span class="hive-siren">🚨</span><span class="hive-emergency-title"><b>Emergency</b><strong>999 · 998 · 997</strong><small>Police · Ambulance · Fire</small></span><span aria-hidden="true">➜</span></button><div id="hiveEmergencyDetails" hidden></div>';
 grid.insertAdjacentElement('afterend',card);
-const services=[['👮 Police','999'],['🚑 Ambulance','998'],['🚒 Fire / Civil Defence','997'],['🌊 Coast Guard','996'],['🚁 Search & Rescue','995'],['⚡ Electricity failure','991']];
+const services=[['👮 Police','999'],['🚑 Ambulance','998'],['🚒 Fire / Civil Defence','997'],['🌊 Coast Guard','996'],['🚁 Search & Rescue','995']];
 const detail=card.querySelector('#hiveEmergencyDetails');for(const [name,number] of services){const row=document.createElement('div');row.className='hive-emergency-row';const label=document.createElement('span');label.textContent=name;const link=document.createElement('a');link.href='tel:'+number;link.textContent=number+' · Call';link.setAttribute('aria-label','Call '+name+' at '+number);row.append(label,link);detail.append(row)}
-const water=document.createElement('p');water.className='hive-water-note';water.textContent='💧 Water failure: check your emirate’s utility provider for the correct hotline.';detail.append(water);
+
 const source=document.createElement('a');source.href='https://u.ae/en/information-and-services/justice-safety-and-the-law/Safety/handling-emergencies';source.target='_blank';source.rel='noopener';source.textContent='UAE Government emergency directory ↗';detail.append(source);
 const btn=card.querySelector('button');btn.addEventListener('click',()=>{detail.hidden=!detail.hidden;btn.setAttribute('aria-expanded',String(!detail.hidden))});}
 const select=document.getElementById('hiveCurrency');if(select){
