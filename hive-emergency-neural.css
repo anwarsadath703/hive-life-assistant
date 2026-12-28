@@ -7,3 +7,17 @@
 #brain [data-intel="petrol"],#brain [data-intel="gold"]{min-height:0!important;height:auto!important;align-self:stretch!important;padding-bottom:14px!important;gap:8px!important}
 #brain [data-intel="petrol"] .hive-choice-wrap,#brain [data-intel="gold"] .hive-choice-wrap{margin-top:4px!important;margin-bottom:0!important;position:static!important}
 #brain [data-intel="petrol"] .hive-choice-wrap select,#brain [data-intel="gold"] .hive-choice-wrap select{height:42px!important;min-height:42px!important;max-width:100%!important}
+
+/* HIVE final Home order and single floating brain */
+#home .greet.hive-new-brain-home{position:relative!important;overflow:hidden!important;isolation:isolate!important}
+#home .greet.hive-new-brain-home .hive-home-brain-image{position:absolute!important;inset:auto!important;left:60%!important;top:4%!important;width:38.4%!important;height:67.2%!important;max-width:none!important;object-fit:contain!important;opacity:.78!important;z-index:1!important;pointer-events:none!important;animation:hiveGreetingOrbit 60s linear infinite!important}
+#home .greet.hive-new-brain-home>div{position:relative!important;z-index:3!important}
+@keyframes hiveGreetingOrbit{0%,100%{left:60%;top:4%}25%{left:60%;top:28%}50%{left:1%;top:28%}75%{left:1%;top:4%}}
+@media(prefers-reduced-motion:reduce){#home .greet.hive-new-brain-home .hive-home-brain-image{animation:none!important;left:60%!important;top:14%!important}}
+#home .hive-em-neural .hive-em-floating-brain{display:none!important}
+#home .hive-em-neural .em-canvas{pointer-events:none!important}
+/* Compact price cards: keep content and dropdowns inside equal-height grid cells. */
+#brain .hive-uae-grid{align-items:stretch}
+#brain [data-intel="petrol"],#brain [data-intel="gold"]{height:auto!important;min-height:0!important;max-height:none!important;align-self:stretch!important;overflow:hidden!important;display:flex!important;flex-direction:column!important;gap:8px!important;padding-bottom:14px!important}
+#brain [data-intel="petrol"] .hive-choice-wrap,#brain [data-intel="gold"] .hive-choice-wrap{margin-top:6px!important;margin-bottom:0!important;flex-shrink:0!important;position:relative!important}
+#brain [data-intel="petrol"] .hive-choice-wrap select,#brain [data-intel="gold"] .hive-choice-wrap select{box-sizing:border-box!important;min-height:42px!important;height:42px!important}
