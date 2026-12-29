@@ -844,4 +844,30 @@ if(!matches.length){const p=document.createElement('p');p.textContent='No matchi
 const close=document.createElement('button');close.type='button';close.textContent='Close';close.addEventListener('click',()=>{panel.hidden=true;});panel.append(close);panel.hidden=false;panel.scrollIntoView({behavior:'smooth',block:'nearest'});
 });
 })();
-</script><script defer src="./hive-emergency-neural.js"></script></body></html>
+</script><script defer src="./hive-emergency-neural.js"></script><script>
+/* HIVE Home order: greeting, Emergency, Ask HIVE, status tiles, priorities. */
+(() => {
+  'use strict';
+  const home = document.getElementById('home');
+  if (!home || window.__hiveStatusAfterAskInstalled) return;
+  window.__hiveStatusAfterAskInstalled = true;
+  let pending = false;
+  function arrange() {
+    pending = false;
+    const status = home.querySelector('.glance');
+    const ask = home.querySelector('.hero');
+    if (!status || !ask || status === ask) return;
+    // Move the original row, retaining its click handlers and live values.
+    if (ask.nextElementSibling !== status) ask.insertAdjacentElement('afterend', status);
+  }
+  function schedule() {
+    if (pending) return;
+    pending = true;
+    requestAnimationFrame(arrange);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', schedule, {once:true});
+  else schedule();
+  new MutationObserver(schedule).observe(home, {childList:true, subtree:false});
+})();
+
+</script></body></html>
